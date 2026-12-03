@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+
+<html data-layout="cap3" lang="it"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="#213b50" name="theme-color"/><title>Capitolo 3 · Between-person e within-person</title><link href="style.css" rel="stylesheet"/></head><body data-chapter="3"><header class="masthead"><a class="brand" href="#inizio"><span aria-hidden="true" class="brandmark">M</span><span>Metodologia longitudinale<br/><small style="color:#c3d6e0">Prof. Davide Marocco - Università degli studi di Napoli Federico II</small></span></a><div class="mast-actions"><button aria-controls="sidebar" aria-expanded="false" class="ghost menu-toggle" id="menu-toggle">Indice</button><button aria-pressed="false" class="ghost" id="theme">Scuro</button></div></header><div class="layout"><aside class="sidebar" id="sidebar"><div class="side-header">MANUALE DIGITALE · 03 / 10</div><div class="side-title">Between-person<br/>e within-person</div><nav aria-label="Indice del capitolo" class="side-links"><a href="#overview">Overview</a><a href="#due-livelli">3.1 Due livelli, due domande</a><a href="#centratura">3.2 Centratura personale</a><a href="#icc">3.3 Varianza e ICC</a><a href="#associazioni">3.4 Associazioni</a><a href="#laboratorio">3.5 Laboratorio e R</a><a href="#qualita">3.6 Valutazione quantitativa</a><a href="#articolo">3.7 Anatomia di un articolo</a><a href="#griglia">3.8 Griglia di lettura</a><a href="#verifica">3.9 Autovalutazione</a><a href="#schede">Schede formali 3.A–3.H</a><a href="#riferimenti">Riferimenti</a><a href="#materiali">Materiali scaricabili</a><a class="xref" href="capitolo2.html#qualita">Riferimento · Valutare un modello</a></nav><hr/><a class="download" download="Capitolo_3_Between_Within_Autonomo.pdf" href="materiali/Capitolo_3_Between_Within.pdf">↓ Scarica la dispensa PDF</a><span class="small">Manuale autonomo · capitoli 0–9 nel sito completo.</span></aside><main class="main" id="inizio"><div class="hero"><span class="eyebrow">Unità 03 · Misura e variabilità</span><h1>Between-person<br/>e within-person</h1><p class="subtitle">Il problema fondamentale: dal confronto tra persone allo studio dei processi individuali.</p><div class="hero-actions"><a class="button" href="#overview">Inizia la lettura</a><a class="secondary" download="Capitolo_3_Between_Within_Autonomo.pdf" href="materiali/Capitolo_3_Between_Within.pdf">↓ Dispensa PDF</a><a class="secondary" href="#laboratorio">Laboratorio ↗</a></div><div class="pathway"><a href="#overview"><strong>01 · Orientarsi</strong>Overview e domanda psicologica</a><a href="#due-livelli"><strong>02 · Comprendere</strong>Testo, esempi e 4 mini-simulatori</a><a href="#schede"><strong>03 · Approfondire</strong>8 schede matematiche facoltative</a><a href="#articolo"><strong>04 · Valutare criticamente</strong>Articolo, risultati e griglia di lettura</a></div><div class="chapter-nav" style="margin-top:18px"><a href="index.html">Indice del manuale</a><a href="capitolo2.html">← Capitolo 2</a><a href="capitolo4.html">Capitolo 4 →</a></div></div><section class="chapter-section" id="overview"><span class="eyebrow section-tag">Livello 1 · Orientarsi</span><h2>Overview</h2>
+<p>I modelli di regressione, path analysis e SEM rappresentano relazioni tra variabili osservate e costrutti latenti (capitolo 2, §§ 2.2–2.6). Ma prima di specificare queste relazioni bisogna chiedersi da dove provenga la variabilità che il modello cerca di spiegare. In psicologia, una parte riguarda le differenze tra persone; un’altra riguarda le variazioni della stessa persona nel corso del tempo. Le due strutture possono essere molto diverse.</p>
+<p>Immaginiamo di studiare il sonno e la salute percepita. Possiamo
+chiederci se le persone che riferiscono mediamente più sonno riportino
+anche una salute migliore. Oppure possiamo chiederci se, nelle settimane
+in cui una persona riferisce più sonno rispetto al proprio solito, la
+sua salute sia migliore rispetto al proprio solito. Nel primo caso
+confrontiamo persone; nel secondo confrontiamo occasioni della stessa
+persona. Una relazione positiva nel primo caso non garantisce una
+relazione positiva nel secondo.</p>
+<figure class="figure" id="figura-3-1"><img alt="Figura 3.1. Dati settimanali Bailón: tre rappresentazioni bivariate della stessa coppia di variabili. Le rette sono calcolate sui dati incorporati nel laboratorio SEM vs. MSEM; il jitter nella prima vista è soltanto grafico." loading="lazy" src="c3/media/rId20.png"/><figcaption>Figura 3.1. Dati settimanali Bailón: tre rappresentazioni bivariate
+della stessa coppia di variabili. Le rette sono calcolate sui dati
+incorporati nel laboratorio SEM vs. MSEM; il jitter nella prima vista è
+soltanto grafico.</figcaption><a class="zoom" href="c3/media/rId20.png" rel="noopener" target="_blank">Ingrandisci figura ↗</a></figure>
+<p>Questa distinzione, centrale nei contributi di Molenaar (2004) e
+Curran e Bauer (2011), riguarda il livello a cui una teoria psicologica
+intende spiegare i fenomeni. Non rende inutile il confronto tra persone:
+richiede di non confonderlo con lo studio del cambiamento
+individuale.</p>
+<h3 id="come-leggere-il-capitolo">Come leggere il capitolo</h3>
+<p>Il testo principale spiega nidificazione, scomposizione dei punteggi, ICC e associazioni. Le sezioni 3.6–3.8 sviluppano i criteri quantitativi, la lettura critica di uno studio sulla depressione e la griglia operativa. Quattro mini-simulatori e un laboratorio guidato permettono di sperimentare. Le schede 3.A–3.H approfondiscono gli aspetti formali; le autovalutazioni comprendono le soluzioni commentate.</p>
+<div class="recall"><strong>Riferimento metodologico comune.</strong> Unità di analisi, campione e precisione: la guida SEM distingue le informazioni disponibili dai giudizi sulla qualità della soluzione. <a class="xref" href="capitolo2.html#qualita">Riprendi la guida del capitolo 2 ↗</a></div><p class="recall xref-box"><strong>Percorsi:</strong> <a class="xref" href="#qualita">§ 3.6 – qualità della soluzione</a> · <a class="xref" href="#articolo">§ 3.7 – articolo applicativo</a> · <a class="xref" href="#griglia">§ 3.8 – griglia operativa</a>.</p></section><section class="chapter-section" id="due-livelli"><span class="eyebrow section-tag">Livello 2 · Comprendere</span><h2>3.1. Due livelli, due domande
+| Livello 2</h2>
+<p>Un punteggio psicologico è un indicatore, non il costrutto stesso.
+Quando somministriamo un test a cento studenti in un unico momento, la
+variabilità osservata ci permette di studiare le differenze tra loro.
+Una correlazione tra ansia e rendimento descrive quanto i punteggi delle
+due variabili tendano a differire congiuntamente tra studenti. Non
+descrive necessariamente ciò che avviene quando l’ansia di uno studente
+cambia.</p>
+<p>Consideriamo tre formulazioni della stessa area di ricerca.</p>
+<div aria-label="Tabella scorrevole" class="tablewrap" role="region" tabindex="0"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Ipotesi</th>
+<th>Livello e disegno</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Gli studenti mediamente più ansiosi hanno voti più bassi.</td>
+<td>Between: confrontare studenti.</td>
+</tr>
+<tr class="even">
+<td>Nelle occasioni in cui uno studente è più ansioso del solito, rende
+peggio del solito.</td>
+<td>Within contemporaneo: misure ripetute della stessa persona.</td>
+</tr>
+<tr class="odd">
+<td>L’ansia di oggi predice il rendimento di domani.</td>
+<td>Within temporale: misure ripetute ordinate, con intervalli
+appropriati.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Le prime due ipotesi non richiedono un effetto temporale lagged. La
+terza richiede di conservare l’ordine delle osservazioni e distinguere
+il contributo dell’ansia dalla persistenza del rendimento stesso
+(capitolo 7). In nessuno dei casi un’associazione, da sola, dimostra
+causalità.</p>
+<h3 id="il-contributo-di-molenaar">Il contributo di Molenaar</h3>
+<p>Nel Manifesto del 2004, Molenaar mette in discussione la
+generalizzazione automatica dalle strutture della variabilità
+interindividuale (IEV) a quelle della variabilità intraindividuale
+(IAV). In particolare, la struttura fattoriale ottenuta confrontando
+persone non coincide necessariamente con quella ottenuta dalle misure
+ripetute di una persona. L’ergodicità fornisce il quadro teorico per
+comprendere quando statistiche nel tempo e statistiche di insieme
+possano coincidere (<a class="xref" href="#scheda-3d">scheda 3.D</a>).</p>
+<p>La prospettiva nomotetica cerca regolarità generali; quella
+idiografica studia l’organizzazione dei processi del singolo. Non sono
+necessariamente alternative: un modello multilivello può stimare
+regolarità medie e, quando i dati lo consentono, differenze individuali
+nei processi. Un coefficiente within medio, tuttavia, non è
+automaticamente il coefficiente di ciascuna persona.</p>
+<h3 id="due-errori-di-livello">Due errori di livello</h3>
+<p>La fallacia ecologica consiste nell’inferire una relazione a livello
+individuale da una relazione aggregata; nel nostro contesto il salto
+problematico è dal between al within. La fallacia atomistica compie il
+salto inverso. Per evitarle, occorre specificare chi o che cosa varia
+nella teoria e nel modello statistico, prima di interpretare i
+coefficienti.</p>
+</section><section class="chapter-section" id="centratura"><span class="eyebrow section-tag">Livello 2 · Comprendere</span><h2>3.2. La
+struttura dei dati e la centratura personale</h2>
+<p>Con misure ripetute ogni riga rappresenta un’occasione di una
+persona. Usiamo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+per indicare la persona e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+per l’occasione. L’ID collega tutte le osservazioni della stessa
+persona, mentre la variabile tempo ne conserva l’ordine. Questo formato
+si chiama <em>long</em>. Una persona è un contesto di misura: le sue
+risposte possono somigliarsi più di quelle di persone differenti.</p>
+<p>Consideriamo un esempio didattico di stress su tre occasioni. La
+media personale è il livello medio osservato nel periodo; lo scarto
+indica quanto l’osservazione è sopra o sotto quella media.</p>
+<div aria-label="Tabella scorrevole" class="tablewrap" role="region" tabindex="0"><table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Persona</th>
+<th>Occasioni: 1, 2, 3</th>
+<th>Media</th>
+<th>Scarti: 1, 2, 3</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>2, 4, 6</td>
+<td>4</td>
+<td>−2, 0, +2</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>6, 8, 10</td>
+<td>8</td>
+<td>−2, 0, +2</td>
+</tr>
+</tbody>
+</table></div>
+<p aria-label="Formula matematica" class="math-scroll" role="region" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>=</mo><msub><mover><mi>X</mi><mo accent="true">¯</mo></mover><mi>i</mi></msub><mo>+</mo><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>X</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>−</mo><msub><mover><mi>X</mi><mo accent="true">¯</mo></mover><mi>i</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">X_{it} = {\overline{X}}_{i} + \left( X_{it} - {\overline{X}}_{i} \right)</annotation></semantics></math></p>
+<p>Il valore 6 ha un significato diverso: per A è due punti sopra il
+proprio livello medio; per B è due punti sotto. Il punteggio assoluto è
+identico, la posizione nella traiettoria individuale no. La differenza
+tra le medie personali è 4; gli scarti within sono invece identici nelle
+due persone. La centratura personale (<em>person-mean centering</em>)
+rende visibile questa distinzione.</p><section aria-labelledby="cent-title" class="mini"><div class="eyebrow">Prova tu · 01</div><h3 id="cent-title">Lo stesso punteggio, significati diversi</h3><p class="lead">Scenario didattico della sezione 3.2: livelli medi di riferimento fissi, 4 per A e 8 per B. Muovi il punteggio ipotetico di entrambe le persone.</p><div class="control"><label for="score-x">Punteggio di stress X</label><output for="score-x" id="score-val"></output><input id="score-x" max="10" min="0" step="0.5" type="range" value="6"/></div><svg aria-label="Punteggio di stress e medie di riferimento delle due persone" class="chart" id="cent-chart" role="img" viewbox="0 0 400 145"></svg><div class="legend"><span><i style="background:#496b8a"></i>Media A</span><span><i style="background:#247c7b"></i>Media B</span><span><i style="background:#d48745"></i>Punteggio osservato</span></div><div class="metric-grid two"><div class="metric"><span>Scarto di A</span><strong id="dev-a">—</strong></div><div class="metric"><span>Scarto di B</span><strong id="dev-b">—</strong></div></div><p aria-live="polite" class="explain" id="cent-msg"></p><p class="small">I livelli medi restano fissi: il cursore non modifica le tre osservazioni da cui erano stati ricavati.</p><button class="secondary" id="center-reset">Ripristina esempio</button></section>
+<h3 id="una-traiettoria-reale">Una traiettoria reale</h3>
+<figure class="figure" id="figura-3-2"><img alt="Figura 3.2. Salute percepita del partecipante P023 nei dati incorporati nel laboratorio. La linea tratteggiata collega le occasioni osservate; non imputa la settimana 5." loading="lazy" src="c3/media/rId28.png"/><figcaption>Figura 3.2. Salute percepita del partecipante P023 nei dati
+incorporati nel laboratorio. La linea tratteggiata collega le occasioni
+osservate; non imputa la settimana 5.</figcaption><a class="zoom" href="c3/media/rId28.png" rel="noopener" target="_blank">Ingrandisci figura ↗</a></figure>
+<p>P023 ha 11 risposte osservate, con media 49/11 = 4,45. Alla settimana
+6 la salute è 3, quindi lo scarto è circa −1,45. Alla settimana 8 la
+salute è 5, dunque lo scarto è +0,55. La componente between può essere
+rappresentata descrittivamente dalla media individuale; nel MSEM sarà
+stimata come componente latente. Una media su poche occasioni non è una
+misura perfetta di un tratto stabile.</p>
+<p class="recall xref-box"><strong>Approfondisci:</strong> <a class="xref" href="#scheda-3a">Scheda 3.A – decomposizione</a> · <a class="xref" href="#scheda-3f">Scheda 3.F – precisione delle medie</a>.</p></section><section class="chapter-section" id="icc"><span class="eyebrow section-tag">Livello 2 · Comprendere</span><h2>3.3. Quanta
+variabilità appartiene a ciascun livello?</h2>
+<p>Per una variabile possiamo distinguere la variabilità delle medie o
+dei livelli abituali tra persone e la variabilità degli scarti entro
+persona. Nel modello a intercetta casuale più semplice, la varianza
+totale è la somma di due componenti non correlate: la varianza between e
+la varianza within.</p>
+<p aria-label="Formula matematica" class="math-scroll" role="region" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mi>a</mi><mi>r</mi><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>X</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><msubsup><mi>σ</mi><mi>B</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>σ</mi><mi>W</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">Var\left( X_{it} \right) = \sigma_{B}^{2} + \sigma_{W}^{2}</annotation></semantics></math></p>
+<p>Il coefficiente di correlazione intraclasse (ICC) misura la
+proporzione di varianza attribuita alle differenze tra persone, sotto le
+assunzioni del modello:</p>
+<p aria-label="Formula matematica" class="math-scroll" role="region" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mi>C</mi><mi>C</mi><mo>=</mo><mfrac><msubsup><mi>σ</mi><mi>B</mi><mn>2</mn></msubsup><mrow><msubsup><mi>σ</mi><mi>B</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>σ</mi><mi>W</mi><mn>2</mn></msubsup></mrow></mfrac></mrow><annotation encoding="application/x-tex">ICC = \frac{\sigma_{B}^{2}}{\sigma_{B}^{2} + \sigma_{W}^{2}}</annotation></semantics></math></p>
+<p>Se
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>σ</mi><mi>B</mi><mn>2</mn></msubsup><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\sigma_{B}^{2} = 3</annotation></semantics></math>
+e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>σ</mi><mi>W</mi><mn>2</mn></msubsup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sigma_{W}^{2} = 1</annotation></semantics></math>,
+l’ICC è 0,75. Tre quarti della varianza sono between, un quarto within.
+Nel modello a intercetta casuale con residui indipendenti, l’ICC è anche
+la correlazione tra due misure distinte della stessa persona. Se i
+residui sono autocorrelati, questa seconda interpretazione richiede di
+considerare il lag.</p><section aria-labelledby="icc-title" class="mini"><div class="eyebrow">Prova tu · 02</div><h3 id="icc-title">Quanta varianza è between?</h3><p class="lead">Modello a intercetta casuale: componenti non correlate. Varia le due varianze (non le deviazioni standard).</p><div class="control"><label for="var-b">Varianza between σ²<sub>B</sub></label><output for="var-b" id="var-b-val"></output><input id="var-b" max="8" min="0" step="0.25" type="range" value="3"/></div><div class="control"><label for="var-w">Varianza within σ²<sub>W</sub></label><output for="var-w" id="var-w-val"></output><input id="var-w" max="8" min="0" step="0.25" type="range" value="1"/></div><div aria-hidden="true" class="bar"><div id="bar-b"></div><div id="bar-w"></div></div><div class="legend"><span><i style="background:var(--blue)"></i>Between</span><span><i style="background:var(--teal)"></i>Within</span></div><div class="metric-grid"><div class="metric"><span>Varianza totale</span><strong id="total-var">—</strong></div><div class="metric"><span>ICC</span><strong id="icc-val">—</strong></div><div class="metric"><span>Quota within</span><strong id="share-w">—</strong></div></div><p aria-live="polite" class="explain" id="icc-msg"></p><p class="small">Prova a raddoppiare entrambe le varianze: l’ICC resta invariato, ma la variabilità assoluta cambia.</p><button class="secondary" id="icc-reset">Ripristina 3 e 1</button></section>
+<figure class="figure" id="figura-3-3"><img alt="Figura 3.3. Quote di varianza between e within nel laboratorio SEM vs. MSEM (ICC ML riportati nell’HTML)." loading="lazy" src="c3/media/rId33.png"/><figcaption>Figura 3.3. Quote di varianza between e within nel laboratorio SEM
+vs. MSEM (ICC ML riportati nell’HTML).</figcaption><a class="zoom" href="c3/media/rId33.png" rel="noopener" target="_blank">Ingrandisci figura ↗</a></figure>
+<p>Nei dati Bailón l’attività fisica presenta la quota between maggiore
+(79,7%), mentre i contatti sociali hanno una quota within del 76,0%. La
+salute percepita e il sonno mostrano variabilità a entrambi i livelli.
+Un ICC alto non implica che la variabile sia immutabile; un ICC basso
+non implica necessariamente che sia un buon indicatore di cambiamento.
+La varianza within può includere errore di misura, cambiamento
+sistematico e fluttuazioni contestuali.</p>
+<p>Le 319 righe non equivalgono a 319 partecipanti indipendenti.
+Ignorare la dipendenza può alterare gli errori standard, oltre a
+confondere le associazioni di livello diverso. Correggere gli errori
+standard per cluster non basta a separare i coefficienti within e
+between (<a class="xref" href="#scheda-3c">scheda 3.C</a>).</p>
+<p class="recall xref-box"><strong>Dalla definizione alla lettura:</strong> <a class="xref" href="#icc-critico">§ 3.6.2</a> · <a class="xref" href="#articolo-matrice">§ 3.7.3 – ICC pubblicati</a> · <a class="xref" href="#scheda-3c">Scheda 3.C – effetto disegno</a>.</p></section><section class="chapter-section" id="associazioni"><span class="eyebrow section-tag">Livello 2 · Comprendere</span><h2>3.4. Quando le
+associazioni cambiano livello</h2>
+<p>La stessa scomposizione può essere applicata a due variabili, X e Y.
+Si può così correlare le medie personali (between) oppure gli scarti
+dalla media personale (within). La relazione aggregata, ottenuta
+mettendo tutte le righe insieme, riflette entrambe le fonti di
+covarianza. Non è in generale la media aritmetica delle due
+correlazioni.</p><section aria-labelledby="sim-title" class="mini"><div class="eyebrow">Prova tu · 03</div><h3 id="sim-title">Quando il pooled inganna</h3><p class="lead">Sei persone, otto occasioni ciascuna (48 osservazioni sintetiche). Pendenze uguali entro persona; nessun rumore aggiunto, per isolare il meccanismo della scomposizione.</p><div class="control"><label for="beta-b">Pendenza between β<sub>B</sub></label><output for="beta-b" id="beta-b-val"></output><input id="beta-b" max="1" min="-1" step="0.05" type="range" value="-0.9"/></div><div class="control"><label for="beta-w">Pendenza within β<sub>W</sub></label><output for="beta-w" id="beta-w-val"></output><input id="beta-w" max="1" min="-1" step="0.05" type="range" value="0.65"/></div><div aria-label="Vista del grafico" class="viewbuttons" role="group"><button aria-pressed="true" data-view="all">Tutte le osservazioni</button><button aria-pressed="false" data-view="between">Medie between</button><button aria-pressed="false" data-view="within">Scarti within</button></div><svg aria-label="Scatterplot interattivo di dati sintetici tra e entro persone" class="chart" id="scatter-chart" role="img" viewbox="0 0 425 295"></svg><p class="small" id="scatter-msg"></p><div class="metric-grid"><div class="metric"><span>b pooled</span><strong id="b-pool">—</strong></div><div class="metric"><span>b between</span><strong id="b-between">—</strong></div><div class="metric"><span>b within</span><strong id="b-within">—</strong></div></div><p aria-live="polite" class="explain" id="sim-msg"></p><p class="small">Pendenze non standardizzate, ricalcolate sulle tre rappresentazioni. Le persone hanno uguale numerosità; non sono i dati Bailón. Prova a invertire il segno delle pendenze oppure a impostare β<sub>B</sub> = β<sub>W</sub>.</p><button class="secondary" id="sim-reset">Ripristina esempio</button></section>
+<p>Nel dataset Bailón, il laboratorio mette a disposizione quattro
+variabili osservate: salute percepita, attività fisica, contatti sociali
+e sonno. Il sonno è codificato da −2 a +2 (variazione riferita della
+quantità di sonno); non è una misura in ore né un indice diretto di
+qualità del sonno. Abbiamo ricalcolato le associazioni bivariate dai 319
+record inclusi nell’HTML.</p>
+<div aria-label="Tabella scorrevole" class="tablewrap" role="region" tabindex="0"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Analisi descrittiva</th>
+<th>r</th>
+<th>Pendenza b</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pooled (319 righe)</td>
+<td>0,421</td>
+<td>0,321</td>
+</tr>
+<tr class="even">
+<td>Medie osservate (49 persone)</td>
+<td>0,522</td>
+<td>0,429</td>
+</tr>
+<tr class="odd">
+<td>Scarti personali (319 righe)</td>
+<td>−0,016</td>
+<td>−0,013</td>
+</tr>
+</tbody>
+</table></div>
+<p>La relazione positiva tra le medie personali non si ritrova negli
+scarti settimanali. Non è una contraddizione: sono domande differenti.
+Non è nemmeno prova che il sonno non abbia conseguenze per la salute. La
+relazione è contemporanea, bivariata e riferita a una scala settimanale.
+Le pendenze non vanno confuse con i path standardizzati del modello
+multivariato che incontreremo nel capitolo 6. Inoltre, la regressione
+delle medie con un peso uguale per persona e quella pooled attribuiscono
+pesi diversi ai partecipanti quando il numero di occasioni è
+diseguale.</p>
+<h3 id="dalla-decomposizione-alla-regressione">Dalla decomposizione alla
+regressione</h3>
+<p aria-label="Formula matematica" class="math-scroll" role="region" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>=</mo><mi>α</mi><mo>+</mo><msub><mi>β</mi><mi>B</mi></msub><msub><mover><mi>X</mi><mo accent="true">¯</mo></mover><mi>i</mi></msub><mo>+</mo><msub><mi>β</mi><mi>W</mi></msub><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>X</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>−</mo><msub><mover><mi>X</mi><mo accent="true">¯</mo></mover><mi>i</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow><mo>+</mo><msub><mi>u</mi><mi>i</mi></msub><mo>+</mo><msub><mi>ε</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">Y_{it} = \alpha + \beta_{B}{\overline{X}}_{i} + \beta_{W}\left( X_{it} - {\overline{X}}_{i} \right) + u_{i} + \varepsilon_{it}</annotation></semantics></math></p>
+<p>Questa è una possibile regressione multilivello con intercetta
+casuale. Il coefficiente
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mi>B</mi></msub><annotation encoding="application/x-tex">\beta_{B}</annotation></semantics></math>
+confronta persone con medie osservate differenti;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mi>W</mi></msub><annotation encoding="application/x-tex">\beta_{W}</annotation></semantics></math>
+confronta occasioni con scarti diversi dalla media personale. Il termine
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>i</mi></msub><annotation encoding="application/x-tex">u_{i}</annotation></semantics></math>
+rappresenta le differenze residue tra persone e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ε</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><annotation encoding="application/x-tex">\varepsilon_{it}</annotation></semantics></math>
+quelle tra occasioni. La formula richiede assunzioni sulle componenti
+residue; non è una specificazione dinamica.</p>
+<p>Curran e Bauer (2011) mostrano che la disaggregazione è cruciale, ma
+anche che la centratura semplice può essere inadeguata quando il
+predittore varia sistematicamente con il tempo. Si approfondisce questo
+punto nella <a class="xref" href="#scheda-3e">scheda 3.E</a>.</p>
+<p class="recall xref-box"><strong>Approfondisci:</strong> <a class="xref" href="#scheda-3g">Scheda 3.G – pendenze e pesi</a> · <a class="xref" href="#articolo-risultati">§ 3.7.5 – leggere i coefficienti</a>.</p></section><section class="chapter-section" id="laboratorio"><span class="eyebrow section-tag">Applicazione · Esplorare</span><h2>3.5. Laboratorio
+guidato e traduzione nel software</h2><div class="mini print-hide"><div class="eyebrow">Laboratorio originale · Dati Bailón</div><h3>SEM vs. MSEM</h3><p class="lead">49 partecipanti · 319 osservazioni settimanali. Apri il laboratorio e segui le attività guidate della dispensa riportate qui sotto.</p><div class="actions"><button aria-controls="lab-frame" aria-expanded="false" class="button" id="lab-toggle">Apri qui il laboratorio</button><a class="secondary" href="laboratori/sem_vs_msem_ema.html" id="lab-open" rel="noopener" target="_blank">Apri a schermo intero ↗</a><a class="secondary" download="sem_vs_msem_ema.html" href="laboratori/sem_vs_msem_ema.html">Scarica HTML</a></div><iframe class="lab-frame" hidden="" id="lab-frame" title="Laboratorio interattivo SEM vs MSEM"></iframe><p class="small">Su smartphone può essere più comodo aprire il laboratorio in una scheda separata. Il laboratorio è riproposto senza modifiche.</p></div>
+<p>Aprire <code>sem_vs_msem_ema.html</code> nel browser. Il file
+contiene un dataset longitudinale settimanale (49 partecipanti, 319
+osservazioni, 3–12 rilevazioni per persona). Il titolo del laboratorio
+usa la sigla EMA, ma la densità delle misure è inferiore a quella tipica
+di un protocollo EMA intensivo. In questa attività non occorre ancora
+stimare un MSEM.</p>
+<p><strong>Attività 1 – Nidificazione e ICC (Modulo 1, 5
+minuti).</strong> Alternare «Cosa vede il SEM» e «Cosa vede l’MSEM»;
+scegliere Salute Percepita, selezionare P023 e confrontare il punteggio
+della settimana 6 con la sua media. Poi confrontare le barre ICC per
+Attività Fisica e Contatti Sociali. Quale variabile presenta
+relativamente più variazione within? Annotare la settimana mancante: non
+è uno zero.</p>
+<p><strong>Attività 2 – Laboratorio scatterplot (Modulo 3, 7
+minuti).</strong> Selezionare Sonno e passare in ordine per SEM
+Aggregato, Between (L2), Within (L1) e Sovrapposizione Multilivello.
+Evidenziare P023 o P356. Confrontare le pendenze bivariate; distinguere
+il comportamento delle medie da quello degli scarti. Il jitter può
+essere disattivato: non cambia i dati analizzati.</p>
+<p>Attività 3 – Interpretare il risultato (3 minuti). Nel Modulo 3 confronta ancora i due scatterplot delle medie e degli scarti: scrivi una frase per ciascun livello, senza inferire causalità o una relazione valida per tutti. Il Modulo 2 (diagrammi e path) sarà utilizzato nel capitolo 6; non è necessario qui.</p>
+<h3 id="dal-dato-al-codice-r">Dal dato al codice R</h3>
+<p>Con un dataset <code>d</code> in formato long, privo di valori
+mancanti nelle colonne usate, e variabili <code>id</code>,
+<code>sonno</code>, <code>salute</code> opportunamente rinominate e
+codificate:</p>
+<button class="secondary copy" type="button">Copia codice</button><pre><code>d$sonno_b &lt;- ave(d$sonno, d$id, FUN = mean)
+d$sonno_w &lt;- d$sonno - d$sonno_b
+d$salute_b &lt;- ave(d$salute, d$id, FUN = mean)
+d$salute_w &lt;- d$salute - d$salute_b
+cor(d$sonno_w, d$salute_w)</code></pre>
+<p>Le colonne <code>_b</code> contengono la stessa media ripetuta su
+ogni riga della persona; le colonne <code>_w</code> contengono scarti.
+Per la correlazione between descrittiva non pesata occorre conservare
+una sola riga per ID (ad esempio
+<code>m &lt;- d[!duplicated(d$id), ]</code> e
+<code>cor(m$sonno_b, m$salute_b)</code>). In jamovi si possono importare
+le colonne già preparate e usare il filtro di una riga per persona. Le
+correlazioni qui sono descrittive, non test inferenziali che tengano
+conto della dipendenza.</p>
+</section><section class="chapter-section" id="qualita"><span class="eyebrow section-tag">Livello 2 · Valutare criticamente</span><h2>3.6. Valutare quantitativamente la separazione dei
+livelli</h2><p>La distinzione tra between e within è anzitutto una scelta teorica.
+Ma una volta stabilito il livello della domanda, bisogna verificare che
+i dati permettano di stimare la quantità che interessa. La <a class="xref" href="capitolo2.html#qualita">griglia generale del SEM (capitolo 2, §
+2.10)</a> distingue disegno, identificazione, stima, adattamento,
+qualità locale e solidità delle conclusioni. Questi giudizi restano
+necessari; non tutti gli indici del SEM classico, però, sono disponibili
+o appropriati per una regressione multilivello.</p><h3 id="unita">3.6.1. Quante unità indipendenti e quanta informazione
+entro persona?</h3><p>Un articolo deve indicare sia il numero di persone
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>
+sia il numero di osservazioni
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>J</mi></msubsup><msub><mi>T</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">N=\sum_{i=1}^{J}T_i</annotation></semantics></math>,
+dove
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>i</mi></msub><annotation encoding="application/x-tex">T_i</annotation></semantics></math>
+è il numero di occasioni osservate per la persona
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>.
+Una media di occasioni non basta: sono utili minimo, massimo, mediana,
+quantili, numero di persone con una sola osservazione, durata e
+intervalli effettivi. Una sola osservazione non informa sulla variazione
+entro quella persona. Il numero di persone sostiene soprattutto la stima
+delle differenze between; la quantità e la distribuzione delle occasioni
+informano soprattutto le relazioni within. Entrambe contano per la
+precisione delle stime multilivello. Non esiste una soglia di numerosità
+valida per ogni modello.</p><p>Esempio del dataset settimanale del <a class="xref" href="#laboratorio">§ 3.5</a>: 319 righe, 49 persone e
+3–12 occasioni. Il rapporto 319/49 = 6,51 è una media, non un protocollo
+con 6,51 settimane per persona. Per stimare differenze between non si
+dispone di 319 persone. Per analizzare cambiamenti non basta sapere che
+ci sono 319 righe: occorre osservare quanti partecipanti cambiano
+davvero sulle variabili considerate.</p><p>Se
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+è dicotomica (ad esempio giorno con o senza un evento), una persona che
+risponde sempre 0 oppure sempre 1 non fornisce contrasti within per
+quella variabile. Può tuttavia contribuire ad altre parti del modello.
+Prima di stimare un effetto within, chiediamo quanti partecipanti hanno
+entrambi gli stati, non soltanto quante risposte sono state raccolte.
+Con predittori continui, esaminiamo la distribuzione delle deviazioni
+standard personali e i profili nel tempo: variabilità quasi nulla rende
+poco informativo il relativo contrasto.</p><p><strong>Missing.</strong> Cercare osservazioni previste e
+disponibili, criteri di esclusione, eventuali differenze tra inclusi ed
+esclusi, trattamento degli item e delle occasioni mancanti. Una media
+personale calcolata sui soli giorni osservati può non rappresentare il
+periodo previsto, per esempio se nei giorni più stressanti si risponde
+meno. La stima ML può utilizzare dati parziali sull’esito sotto
+appropriate assunzioni sul meccanismo di mancanza e sul modello, ma non
+risolve automaticamente la mancanza del predittore o la selezione delle
+occasioni utilizzate per calcolare le medie. Il problema del disegno di
+campionamento sarà sviluppato nel capitolo 4.</p><h3 id="icc-critico">3.6.2. ICC, componenti di varianza e precisione
+della misura</h3><p>Cerchiamo un modello nullo (senza predittori) o un’altra
+decomposizione descritta esplicitamente. Nel modello nullo a intercetta
+casuale del <a class="xref" href="#icc">§ 3.3</a>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>σ</mi><mi>B</mi><mn>2</mn></msubsup><annotation encoding="application/x-tex">\sigma_B^2</annotation></semantics></math>
+e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>σ</mi><mi>W</mi><mn>2</mn></msubsup><annotation encoding="application/x-tex">\sigma_W^2</annotation></semantics></math>
+sono varianze sulla stessa scala, non deviazioni standard. Se il
+ricercatore pubblica deviazioni standard, le eleviamo al quadrato prima
+di calcolare l’ICC. Per esempio, SD between = 2 e SD within = 1 danno
+ICC = 4/5 = 0,80, non 2/3. Un ICC calcolato dopo l’inserimento dei
+predittori può essere molto diverso dall’ICC del modello nullo; i due
+non rispondono alla stessa domanda.</p><p>Per giudicare la solidità della decomposizione, chiediamo anche
+intervalli di confidenza delle componenti e dell’ICC (per esempio con
+profilo di verosimiglianza o bootstrap a livello di persona), metodo di
+stima e possibili stime al limite zero. Un intervallo ampio indica
+incertezza sulla quota di varianza, non necessariamente assenza di
+differenze tra persone. Con varianza totale nulla l’ICC non è definito.
+Con residui correlati nel tempo, la quota between non coincide in
+generale con la correlazione tra qualunque coppia di rilevazioni.</p><p><strong>La media osservata è precisa?</strong> Nel <a class="xref" href="#centratura">§ 3.2</a> abbiamo
+usato la media personale come rappresentazione descrittiva. Se il
+processo segue il modello semplice
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>=</mo><mi>μ</mi><mo>+</mo><msub><mi>B</mi><mi>i</mi></msub><mo>+</mo><msub><mi>W</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">X_{it}=\mu+B_i+W_{it}</annotation></semantics></math>
+con deviazioni entro persona indipendenti e varianze comuni, allora la
+varianza della media è
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>σ</mi><mi>B</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>σ</mi><mi>W</mi><mn>2</mn></msubsup><mi>/</mi><msub><mi>T</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\sigma_B^2+\sigma_W^2/T_i</annotation></semantics></math>.
+La quota di questa varianza attribuibile al livello abituale latente
+è</p><p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>T</mi><mi>i</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mfrac><msubsup><mi>σ</mi><mi>B</mi><mn>2</mn></msubsup><mrow><msubsup><mi>σ</mi><mi>B</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>σ</mi><mi>W</mi><mn>2</mn></msubsup><mi>/</mi><msub><mi>T</mi><mi>i</mi></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><msub><mi>T</mi><mi>i</mi></msub><mspace width="0.167em"></mspace><mi>I</mi><mi>C</mi><mi>C</mi></mrow><mrow><mn>1</mn><mo>+</mo><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>T</mi><mi>i</mi></msub><mo>−</mo><mn>1</mn><mo form="postfix" stretchy="true">)</mo></mrow><mi>I</mi><mi>C</mi><mi>C</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">R(T_i)=\frac{\sigma_B^2}{\sigma_B^2+\sigma_W^2/T_i}=\frac{T_i\,ICC}{1+(T_i-1)ICC}.</annotation></semantics></math></div></p><p>Questa è l’affidabilità teorica della media come stima del livello
+abituale <strong>nel modello specificato</strong>, non l’alpha o l’omega
+di un test. Con ICC = 0,25 e 3 occasioni vale 0,50; con 12 occasioni
+vale 0,80. Non confondiamo dunque una buona affidabilità della media
+personale con una buona misura del cambiamento within. Autocorrelazione,
+trend e non risposta selettiva possono invalidare questa formula
+semplice (<a class="xref" href="#scheda-3f">scheda 3.F</a>). Un ICC basso non è da solo una ragione per
+escludere una variabile: potrebbe essere proprio il segnale di una
+marcata variazione temporale.</p><section aria-labelledby="rel-title" class="mini"><div class="eyebrow">Prova tu · 04</div><h3 id="rel-title">Quanto è precisa la media personale?</h3><p class="lead">Modello nullo, occasioni indipendenti e livello abituale costante. Modifica l’ICC e il numero di occasioni osservate della persona.</p><div class="control"><label for="rel-icc">ICC</label><output for="rel-icc" id="rel-icc-val"></output><input id="rel-icc" max="1" min="0" step="0.05" type="range" value="0.25"/></div><div class="control"><label for="rel-t">Numero di occasioni T</label><output for="rel-t" id="rel-t-val"></output><input id="rel-t" max="30" min="1" step="1" type="range" value="3"/></div><svg aria-label="Affidabilità teorica della media al variare delle occasioni" class="chart" id="rel-chart" role="img" viewbox="0 0 420 230"></svg><div class="metric-grid two"><div class="metric"><span>Affidabilità della media</span><strong id="rel-r">—</strong></div><div class="metric"><span>Quota non attribuita al livello abituale</span><strong id="rel-other">—</strong></div></div><p aria-live="polite" class="explain" id="rel-msg"></p><p class="small">Imposta 12 occasioni lasciando ICC = 0,25. Poi riduci l’ICC. Il grafico non rappresenta una stima dai dati empirici; assume che la varianza totale sia positiva.</p><button class="secondary" id="rel-reset">Ripristina esempio</button></section><h3 id="contrasti">3.6.3. Associazioni, pesi e incertezza</h3><p>Il <a class="xref" href="#associazioni">§ 3.4</a> distingue correlazioni delle medie e degli scarti. È
+importante capire come siano state calcolate: una correlazione between
+delle medie osservate non pesate, una covarianza between stimata con un
+modello latente e una correlazione pooled non sono lo stesso oggetto.
+Con
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>i</mi></msub><annotation encoding="application/x-tex">T_i</annotation></semantics></math>
+variabile, un’analisi di tutte le righe attribuisce più peso alle
+persone con più dati; un’analisi con una sola media per persona
+attribuisce a ciascuna lo stesso peso. Né un metodo è sempre migliore:
+il peso deve essere coerente con la domanda e il meccanismo di
+osservazione.</p><p>Nel modello di regressione del <a class="xref" href="#associazioni">§ 3.4</a>, la pendenza within è
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mi>W</mi></msub><annotation encoding="application/x-tex">\beta_W</annotation></semantics></math>
+e quella between è
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mi>B</mi></msub><annotation encoding="application/x-tex">\beta_B</annotation></semantics></math>.
+In un modello equivalente a predittore non centrato e media personale
+inclusa, il coefficiente del predittore è ancora
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mi>W</mi></msub><annotation encoding="application/x-tex">\beta_W</annotation></semantics></math>,
+ma quello della media è
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mi>B</mi></msub><mo>−</mo><msub><mi>β</mi><mi>W</mi></msub></mrow><annotation encoding="application/x-tex">\beta_B-\beta_W</annotation></semantics></math>,
+non
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mi>B</mi></msub><annotation encoding="application/x-tex">\beta_B</annotation></semantics></math>.
+Questa differenza è detta effetto contestuale. Non si può leggere una
+tabella di regressione senza ricostruire la parametrizzazione. La scheda
+3.G mostra il passaggio algebrico.</p><p>Il confronto between/within ha senso sulla stessa scala di misura e a
+parità di specificazione. Un coefficiente standardizzato within divide e
+moltiplica per deviazioni standard within, uno standardizzato between
+usa le deviazioni standard between: una differenza numerica può quindi
+riflettere anche una diversa dispersione. Per confrontare pendenze non
+standardizzate in un unico modello, definiamo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><msub><mi>β</mi><mi>B</mi></msub><mo>−</mo><msub><mi>β</mi><mi>W</mi></msub></mrow><annotation encoding="application/x-tex">d=\beta_B-\beta_W</annotation></semantics></math>.
+Come nel capitolo 2 (§ 2.10.6 e scheda 2.I), la sua precisione dipende
+anche dalla covarianza delle stime:</p><p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>E</mi><mrow><mo form="prefix" stretchy="true">(</mo><mover><mi>d</mi><mo accent="true">̂</mo></mover><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><msqrt><mrow><msub><mi>V</mi><mrow><mi>B</mi><mi>B</mi></mrow></msub><mo>+</mo><msub><mi>V</mi><mrow><mi>W</mi><mi>W</mi></mrow></msub><mo>−</mo><mn>2</mn><msub><mi>V</mi><mrow><mi>B</mi><mi>W</mi></mrow></msub></mrow></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">SE(\hat d)=\sqrt{V_{BB}+V_{WW}-2V_{BW}}.</annotation></semantics></math></div></p><p>Esempio didattico:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>β</mi><mo accent="true">̂</mo></mover><mi>B</mi></msub><mo>=</mo><mn>0</mn><mo>,</mo><mn>40</mn></mrow><annotation encoding="application/x-tex">\hat\beta_B=0,40</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>β</mi><mo accent="true">̂</mo></mover><mi>W</mi></msub><mo>=</mo><mn>0</mn><mo>,</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">\hat\beta_W=0,10</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><msub><mi>E</mi><mi>B</mi></msub><mo>=</mo><mn>0</mn><mo>,</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">SE_B=0,12</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><msub><mi>E</mi><mi>W</mi></msub><mo>=</mo><mn>0</mn><mo>,</mo><mn>08</mn></mrow><annotation encoding="application/x-tex">SE_W=0,08</annotation></semantics></math>
+e covarianza stimata 0,0048. La differenza è 0,30, il suo SE è
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mn>0</mn><mo>,</mo><mn>0144</mn><mo>+</mo><mn>0</mn><mo>,</mo><mn>0064</mn><mo>−</mo><mn>0</mn><mo>,</mo><mn>0096</mn></mrow></msqrt><mo>=</mo><mn>0</mn><mo>,</mo><mn>106</mn></mrow><annotation encoding="application/x-tex">\sqrt{0,0144+0,0064-0,0096}=0,106</annotation></semantics></math>
+circa. L’IC 95% di Wald è circa [0,093; 0,507]. Non è ottenuto
+sottraendo gli estremi degli intervalli marginali. Se l’articolo non
+riporta la covarianza o un test del contrasto non possiamo ricostruire
+quel test soltanto dai due SE. La significatività di un coefficiente e
+la non significatività dell’altro non costituiscono un test della loro
+differenza. Per correlazioni o coefficienti ottenuti con modelli
+differenti occorre una procedura congiunta appropriata.</p><h3 id="diagnostica">3.6.4. Qualità del modello: quali criteri del SEM
+si trasferiscono?</h3><p>Una regressione multilivello a intercetta casuale può essere stimata
+direttamente sulle osservazioni con massima verosimiglianza (ML), o con
+verosimiglianza ristretta (REML). Non è necessariamente un modello di
+equazioni strutturali con una matrice di covarianza campionaria da
+riprodurre. Non ha senso pretendere CFI e RMSEA da ogni analisi. Si deve
+invece controllare che le assunzioni del modello di regressione siano
+ragionevoli.</p><div aria-label="Tabella scorrevole" class="tablewrap" role="region" tabindex="0"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Giudizio del capitolo 2</th>
+<th>Applicazione alla distinzione between/within</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dati e disegno</td>
+<td>J, distribuzione di T, variabilità dei predittori entro persona,
+missing, scala temporale</td>
+</tr>
+<tr class="even">
+<td>Identificazione e ammissibilità</td>
+<td>Separabilità delle componenti; varianze non negative; matrice di
+covarianza valida; sufficiente variabilità a ogni livello</td>
+</tr>
+<tr class="odd">
+<td>Convergenza e precisione</td>
+<td>Stimatore, convergenza numerica, avvisi, SE e IC; attenzione alle
+varianze sul limite zero</td>
+</tr>
+<tr class="even">
+<td>Adattamento globale</td>
+<td>Per regressione mixed: residui, verosimiglianza, AIC/BIC e confronti
+appropriati; per SEM multilivello: indici di fit se definiti e
+disponibili, da distinguere per livello (cap. 5–6)</td>
+</tr>
+<tr class="odd">
+<td>Adattamento locale</td>
+<td>Residui vs predizioni e tempo, dispersione per persona, outlier e
+persone influenti, eventuale autocorrelazione residua</td>
+</tr>
+<tr class="even">
+<td>Solidità delle conclusioni</td>
+<td>Coefficienti nelle unità originali, contrasto tra livelli,
+sensibilità a trend, pesi, missing e specificazione; limiti della
+generalizzazione</td>
+</tr>
+</tbody>
+</table></div><p><strong>Residui e tempo.</strong> Se la dispersione cresce al
+crescere della previsione, un’unica varianza residua può essere
+inadeguata. Se residui successivi tendono ad avere lo stesso segno,
+l’indipendenza condizionata delle occasioni è dubbia. Si possono
+esaminare grafici dei residui per persona e per tempo e confrontare
+modelli con struttura residua alternativa, senza confondere questo
+controllo con un modello causale dei processi. Un coefficiente within
+contemporaneo non prova un effetto nel tempo. La dinamica sarà oggetto
+del capitolo 7.</p><p><strong>Confronto.</strong> AIC e BIC (capitolo 2, § 2.10.7) sono
+confronti relativi, non certificati di fit assoluto. Confrontare modelli
+ML stimati sugli stessi dati, con lo stesso esito e verosimiglianza
+compatibile. Per modelli che differiscono negli effetti fissi, non
+confrontare direttamente le verosimiglianze REML; rifittare con ML. Per
+confronti di componenti di varianza al limite zero il consueto test
+chi-quadrato del rapporto di verosimiglianza non è automaticamente
+valido (<a class="xref" href="#scheda-3h">scheda 3.H</a>). Anche se un modello con due pendenze descrive
+meglio i dati, la conclusione riguarda le associazioni e non la
+direzione causale.</p></section><section class="chapter-section" id="articolo"><span class="eyebrow section-tag">Lettura critica · Articolo applicativo</span><h2>3.7. Anatomia di un articolo scientifico</h2><p><strong>Mukherjee, D., Lee, S. A., &amp; Almeida, D. (2023).</strong>
+<em>Daily Affective Dynamics in Major Depressive Disorder: The Role of
+Daily Stressors and Positive Events.</em> Affective Science, 4, 757–769.
+<a href="https://doi.org/10.1007/s42761-023-00209-x">Articolo e DOI</a>
+· <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10751287/">Testo
+consultabile in PubMed Central</a>.</p><p>L’obiettivo di questa lettura non è replicare tutte le analisi
+dell’articolo. Studieremo come la distinzione tra persone e occasioni
+cambia l’interpretazione quantitativa di una domanda clinica. I modelli
+più complessi di eterogeneità delle pendenze saranno ripresi nel
+capitolo 6. I valori che seguono sono riportati nelle tabelle indicate;
+i calcoli e le valutazioni sono nostri, non risultati di una nuova stima
+sui dati MIDUS.</p><h3 id="articolo-disegno">3.7.1. Dalla domanda clinica al disegno</h3><p>Gli autori confrontano le esperienze affettive quotidiane di adulti
+con e senza diagnosi di depressione maggiore nell’ultimo anno (MDD),
+utilizzando diari telefonici per otto giorni consecutivi. Tabella 1:
+1.970 persone (202 MDD, 1.768 non-MDD), 12.225 osservazioni analizzate
+(1.186 MDD, 11.039 non-MDD).</p><div aria-label="Tabella scorrevole" class="tablewrap" role="region" tabindex="0"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Quantità</th>
+<th>Come leggerla</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>12.225 / 1.970 = 6,21</td>
+<td>Righe analizzate per persona, in media</td>
+</tr>
+<tr class="even">
+<td>1.186 / 202 = 5,87</td>
+<td>Media nel gruppo MDD</td>
+</tr>
+<tr class="odd">
+<td>11.039 / 1.768 = 6,24</td>
+<td>Media nel gruppo non-MDD</td>
+</tr>
+<tr class="even">
+<td>1.970 × 8 = 15.760</td>
+<td>Occasioni teoriche se tutti fossero osservati ogni giorno</td>
+</tr>
+</tbody>
+</table></div><p>La differenza 15.760 − 12.225 = 3.535 è una differenza rispetto a un
+massimo teorico, <strong>non</strong> una misura verificata delle
+mancate risposte. Il conteggio analitico può dipendere anche da
+esclusioni e variabili richieste nel modello. Per confrontare l’adesione
+servirebbero i denominatori effettivi e il flusso delle occasioni. I
+gruppi hanno diversa numerosità; la precisione di un confronto non si
+deduce dalla sola dimensione complessiva del campione.</p><p>Domanda between: chi ha una storia recente di depressione riporta in
+media affetto negativo più alto? Domanda within: nei giorni in cui
+avviene uno stressor, l’affetto della stessa persona è diverso rispetto
+ai suoi giorni senza stressor? Sono domande distinte; una differenza tra
+gruppi non dimostra una diversa sensibilità allo stress entro
+persona.</p><h3 id="articolo-misura">3.7.2. La misura e il significato delle
+unità</h3><p>Gli esiti sono punteggi medi di affetto positivo (PA) e negativo
+(NA); la presenza di almeno uno stressor quotidiano è codificata 0/1
+(Methods, Daily Stressors). La media personale di una variabile 0/1 è la
+proporzione di giorni osservati con quell’evento. Per la persona che ha
+eventi in 2 giorni su 8 vale 0,25; la deviazione nel giorno con evento è
+0,75 e nel giorno senza evento è −0,25. La differenza tra i due tipi di
+giorno è sempre 1, non 0,75.</p><p>Gli autori riportano per PA alpha within = 0,91 e alpha between =
+0,96; per NA 0,84 e 0,75 (Methods, misure dell’affetto). Questi valori
+sono un’informazione sulla coerenza degli item a livelli distinti,
+<strong>non</strong> una dimostrazione di uguale struttura fattoriale.
+Il problema della misura multilivello sarà discusso nel capitolo 5.
+Prima di interpretare i coefficienti, verificare scala dei punteggi,
+codifica, finestra temporale e possibile errore di misura. La diagnosi
+relativa all’ultimo anno non equivale necessariamente a depressione
+attuale nel giorno osservato.</p><h3 id="articolo-matrice">3.7.3. Imparare a leggere una matrice a due
+livelli</h3><div class="article-quote">
+<span class="eyebrow">Estratto originale · nota alla tabella 2</span>
+<p lang="en">
+“Numbers above diagonals show within-person correlation coefficients,
+and below diagonals are between-person correlation coefficients.”
+</p>
+<p class="caption">
+Mukherjee et al. (2023), Table 2.
+</p>
+</div><p>Prima di leggere il numero controlliamo il triangolo della matrice.
+La diagonale non è una correlazione della variabile con se stessa: in
+questa tabella contiene gli ICC. Ecco una rielaborazione didattica di
+alcuni valori, trasposti in colonne separate per evitare equivoci.</p><div aria-label="Tabella scorrevole" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Variabile</th>
+<th style="text-align: right;">ICC</th>
+<th style="text-align: right;">Quota within, 1 − ICC (calcolata)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PA</td>
+<td style="text-align: right;">0,77</td>
+<td style="text-align: right;">0,23</td>
+</tr>
+<tr class="even">
+<td>NA</td>
+<td style="text-align: right;">0,53</td>
+<td style="text-align: right;">0,47</td>
+</tr>
+<tr class="odd">
+<td>Stressor</td>
+<td style="text-align: right;">0,25</td>
+<td style="text-align: right;">0,75</td>
+</tr>
+<tr class="even">
+<td>Evento positivo</td>
+<td style="text-align: right;">0,41</td>
+<td style="text-align: right;">0,59</td>
+</tr>
+</tbody>
+</table></div><div aria-label="Tabella scorrevole" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Coppia</th>
+<th style="text-align: right;">r between</th>
+<th style="text-align: right;">r within</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PA e NA</td>
+<td style="text-align: right;">−0,56</td>
+<td style="text-align: right;">−0,49</td>
+</tr>
+<tr class="even">
+<td>PA e stressor</td>
+<td style="text-align: right;">−0,31</td>
+<td style="text-align: right;">−0,21</td>
+</tr>
+<tr class="odd">
+<td>NA e stressor</td>
+<td style="text-align: right;">0,41</td>
+<td style="text-align: right;">0,35</td>
+</tr>
+<tr class="even">
+<td>Stressor ed evento positivo</td>
+<td style="text-align: right;">0,29</td>
+<td style="text-align: right;">0,11</td>
+</tr>
+</tbody>
+</table></div><p>Fonte dei valori: tabella 2. La quota within è un calcolo, non un
+nuovo risultato degli autori. L’ICC dello stressor va interpretato sulla
+scala della codifica utilizzata; non è un ICC su una propensione latente
+alla presenza di stress. Il fatto che 75% della varianza sia within non
+significa che 75% dei partecipanti cambi stato, né che l’evento sia
+presente nel 75% dei giorni.</p><p><strong>Esercizio.</strong> Interpreta r = −0,31 e r = −0,21 per PA e
+stressor. Si può dire che l’effetto between è maggiore perché il valore
+assoluto è maggiore? Poi confronta la coppia stressor/evento
+positivo.</p><details class="sheet article-task">
+<summary>
+Mostra il commento
+</summary>
+<div class="sheet-body">
+<p>
+Il primo numero riguarda la relazione tra livelli personali, il secondo
+tra fluttuazioni quotidiane. I valori sono descrittivamente diversi, ma
+non costituiscono un test della differenza. Entrambe le correlazioni
+sono negative per PA e stressor; le scale di variabilità usate per
+standardizzarle differiscono. Stressor ed eventi positivi possono
+coesistere sia tra persone sia entro persona. Non sono necessariamente
+poli opposti di una sola dimensione.
+</p>
+<p>
+Per giudicare la precisione chiederei IC, modalità di decomposizione e
+pesatura, trattamento della dipendenza e numero di persone che
+contribuiscono con variazione. La nota alla tabella definisce le celle e
+fornisce soglie di significatività; non offre un IC della differenza
+between/within. Non possiamo inventarlo.
+</p>
+</div>
+</details><h3 id="articolo-modello">3.7.4. Ricostruire il modello prima di leggere
+i coefficienti</h3><div class="article-quote">
+<span class="eyebrow">Estratto originale · Data Analysis</span>
+<p lang="en">
+“level-1 continuous predictors were person-mean centered”
+</p>
+<p class="caption">
+Mukherjee et al. (2023), Data Analysis.
+</p>
+</div><p>La precisazione <em>continuous</em> è rilevante: gli indicatori di
+evento sono binari e il modello include anche le loro medie personali
+(Covariates; equazioni di Data Analysis). Non bisogna assumere che la
+colonna etichettata «Average daily stressor days» sia direttamente una
+pendenza between senza controllare la parametrizzazione. Riprendi il §
+3.6.3 e la <a class="xref" href="#scheda-3g">scheda 3.G</a>. Gli autori includono inoltre covariate e
+interazioni con MDD; per la lettura di questo capitolo ci concentriamo
+su una relazione within e su un contrasto tra gruppi, senza richiedere
+ancora la stima di pendenze casuali (cap. 6).</p><p>Per isolare il significato del contrasto consideriamo una versione
+ridotta della parte fissa del modello per PA, con
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><annotation encoding="application/x-tex">X_{it}</annotation></semantics></math>
+evento stressante 0/1,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>i</mi></msub><annotation encoding="application/x-tex">D_i</annotation></semantics></math>
+gruppo MDD 0/1 e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>X</mi><mo accent="true">‾</mo></mover><mi>i</mi></msub><annotation encoding="application/x-tex">\bar X_i</annotation></semantics></math>
+proporzione personale. La seguente formula è una ricostruzione algebrica
+didattica, non l’intera specificazione pubblicata:</p><p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>Y</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>∣</mo><msub><mi>X</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>,</mo><msub><mover><mi>X</mi><mo accent="true">‾</mo></mover><mi>i</mi></msub><mo>,</mo><msub><mi>D</mi><mi>i</mi></msub><mo>,</mo><mi>…</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><msub><mi>X</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>+</mo><mi>c</mi><msub><mover><mi>X</mi><mo accent="true">‾</mo></mover><mi>i</mi></msub><mo>+</mo><mi>g</mi><msub><mi>D</mi><mi>i</mi></msub><mo>+</mo><mi>h</mi><msub><mi>X</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><msub><mi>D</mi><mi>i</mi></msub><mo>+</mo><mi>…</mi></mrow><annotation encoding="application/x-tex">E(Y_{it}\mid X_{it},\bar X_i,D_i,\ldots)=a+bX_{it}+c\bar X_i+gD_i+hX_{it}D_i+\ldots</annotation></semantics></math></div></p><p>Il simbolo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>…</mi><annotation encoding="application/x-tex">\ldots</annotation></semantics></math>
+rappresenta gli altri termini mantenuti fissi nel confronto. Per D=0 il
+contrasto tra giorno con e senza stressor è
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>;
+per D=1 è
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>+</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">b+h</annotation></semantics></math>.
+La differenza è
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>.
+L’idea è quella della moderazione: il coefficiente dell’interazione
+quantifica quanto cambia la pendenza nei due gruppi (cap. 1,
+moderazione; <a class="xref" href="#scheda-3g">scheda 3.G</a>). Non serve attribuire ai gruppi coefficienti
+causali per interpretare questa differenza.</p><h3 id="articolo-risultati">3.7.5. Leggere la stima e l’incertezza, non
+soltanto le stelle</h3><p>Dalla tabella 4 (esito PA) selezioniamo quattro coefficienti e i loro
+errori standard. Aggiungiamo a destra gli IC 95% di Wald approssimati,
+calcolati come stima ± 1,96 SE sui valori arrotondati pubblicati.</p><div aria-label="Tabella scorrevole" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Termine</th>
+<th style="text-align: right;">Stima</th>
+<th style="text-align: right;">SE</th>
+<th>IC 95% approssimato</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Stressor quotidiano</td>
+<td style="text-align: right;">−0,131</td>
+<td style="text-align: right;">0,009</td>
+<td>[−0,149; −0,113]</td>
+</tr>
+<tr class="even">
+<td>Evento positivo quotidiano</td>
+<td style="text-align: right;">0,072</td>
+<td style="text-align: right;">0,010</td>
+<td>[0,052; 0,092]</td>
+</tr>
+<tr class="odd">
+<td>Stressor × MDD</td>
+<td style="text-align: right;">−0,068</td>
+<td style="text-align: right;">0,035</td>
+<td>[−0,137; 0,001]</td>
+</tr>
+<tr class="even">
+<td>Evento positivo × MDD</td>
+<td style="text-align: right;">0,181</td>
+<td style="text-align: right;">0,038</td>
+<td>[0,107; 0,255]</td>
+</tr>
+</tbody>
+</table></div><p>I termini principali delle interazioni riguardano il gruppo di
+riferimento (non-MDD). Per MDD la pendenza stressor è −0,131 − 0,068 =
+−0,199, e quella evento positivo è 0,072 + 0,181 = 0,253; sono anche i
+valori riportati dagli autori per le pendenze semplici. La figura
+seguente rappresenta i quattro coefficienti selezionati, non stime
+indipendenti per tutti i gruppi.</p><figure class="figure" id="figura-3-4"><svg aria-label="Coefficienti e intervalli approssimati: stressor, evento positivo e interazioni con MDD" class="chart" role="img" viewbox="0 0 440 210" width="100%" xmlns="http://www.w3.org/2000/svg"><line opacity="0.13" stroke="currentColor" stroke-dasharray="0" x1="172.0" x2="172.0" y1="10" y2="167"></line><text fill="currentColor" font-size="11" text-anchor="middle" x="172.0" y="186">-0.2</text><line opacity="0.13" stroke="currentColor" stroke-dasharray="0" x1="220.0" x2="220.0" y1="10" y2="167"></line><text fill="currentColor" font-size="11" text-anchor="middle" x="220.0" y="186">-0.1</text><line opacity="0.55" stroke="currentColor" stroke-dasharray="4" x1="268.0" x2="268.0" y1="10" y2="167"></line><text fill="currentColor" font-size="11" text-anchor="middle" x="268.0" y="186">0.0</text><line opacity="0.13" stroke="currentColor" stroke-dasharray="0" x1="316.0" x2="316.0" y1="10" y2="167"></line><text fill="currentColor" font-size="11" text-anchor="middle" x="316.0" y="186">0.1</text><line opacity="0.13" stroke="currentColor" stroke-dasharray="0" x1="364.0" x2="364.0" y1="10" y2="167"></line><text fill="currentColor" font-size="11" text-anchor="middle" x="364.0" y="186">0.2</text><line opacity="0.13" stroke="currentColor" stroke-dasharray="0" x1="412.0" x2="412.0" y1="10" y2="167"></line><text fill="currentColor" font-size="11" text-anchor="middle" x="412.0" y="186">0.3</text><text fill="currentColor" font-size="11" text-anchor="end" x="160" y="32">Stressor</text><line stroke="#496b8a" stroke-width="2.5" x1="196.6528" x2="213.5872" y1="28" y2="28"></line><circle cx="205.12" cy="28" fill="#247c7b" r="4.6"></circle><text fill="currentColor" font-size="11" text-anchor="end" x="160" y="72">Evento positivo</text><line stroke="#496b8a" stroke-width="2.5" x1="293.152" x2="311.96799999999996" y1="68" y2="68"></line><circle cx="302.56" cy="68" fill="#247c7b" r="4.6"></circle><text fill="currentColor" font-size="11" text-anchor="end" x="160" y="112">Stressor × MDD</text><line stroke="#496b8a" stroke-width="2.5" x1="202.43200000000002" x2="268.288" y1="108" y2="108"></line><circle cx="235.36" cy="108" fill="#247c7b" r="4.6"></circle><text fill="currentColor" font-size="11" text-anchor="end" x="160" y="152">Evento positivo × MDD</text><line stroke="#496b8a" stroke-width="2.5" x1="319.1296" x2="390.6304" y1="148" y2="148"></line><circle cx="354.88" cy="148" fill="#247c7b" r="4.6"></circle><text fill="currentColor" font-size="11" text-anchor="middle" x="292" y="207">Punti sulla scala PA</text></svg><figcaption>Figura 3.4. Rielaborazione della tabella 4 di Mukherjee et al. (2023): stime e IC 95% di Wald approssimati dai SE arrotondati. Non sono intervalli pubblicati dagli autori.</figcaption></figure><p><strong>Giudizio.</strong> L’interazione stressor × MDD ha p = 0,054
+(Results). È un risultato incerto rispetto al contrasto nullo, non una
+dimostrazione che i gruppi siano uguali. La presenza di una pendenza
+negativa in entrambi i gruppi non è prova di una differenza tra gruppi.
+Per l’evento positivo il contrasto è invece più preciso e l’intervallo
+approssimato non comprende zero. In entrambi i casi il significato
+clinico di una differenza di punteggio richiede informazioni sulla
+scala, non soltanto il p-value. Il confronto è osservazionale: umore e
+percezione degli eventi possono influenzarsi reciprocamente, e non sono
+assegnati casualmente.</p><details class="sheet article-task">
+<summary>
+Prova di lettura: si può sommare anche l’errore standard?
+</summary>
+<div class="sheet-body">
+<p>
+No. Per la pendenza b+h occorre Var(b+h)=Var(b)+Var(h)+2Cov(b,h). Gli
+autori pubblicano separatamente le pendenze semplici e i relativi SE;
+non ricaviamo questi ultimi sommando gli SE dei termini della tabella. È
+lo stesso principio della scheda 2.I del capitolo SEM.
+</p>
+</div>
+</details><h3 id="articolo-varianze">3.7.6. Controllare le varianze e il
+resoconto</h3><p>La sezione Results, Daily Affective Variability, riporta varianze
+within di NA 0,131 (MDD) e 0,037 (non-MDD), di PA 0,244 e 0,133. Queste
+sono componenti di dispersione del modello, non pendenze. Per NA il
+rapporto delle varianze è 0,131/0,037 = 3,54; il rapporto delle
+deviazioni standard è invece
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mn>3</mn><mo>,</mo><mn>54</mn></mrow></msqrt><mo>≈</mo><mn>1</mn><mo>,</mo><mn>88</mn></mrow><annotation encoding="application/x-tex">\sqrt{3,54}\approx1,88</annotation></semantics></math>.
+Dire «3,54 volte più variabile» è ambiguo se non si specifica l’unità.
+Per PA il rapporto delle varianze è circa 1,83, quello delle SD circa
+1,35. Un livello medio più alto e una maggiore dispersione sono
+proprietà distinte.</p><p>Gli autori descrivono confronti tra modelli a varianza comune e
+distinta per gruppo mediante AIC e BIC (Data Analysis). Il lettore deve
+verificare se i due modelli sono stimati sui medesimi dati e con
+verosimiglianze confrontabili; un valore inferiore di AIC non basta a
+dimostrare la plausibilità clinica della struttura. Un controllo utile
+riguarda la coerenza di testo, tabelle e didascalie: nella didascalia
+della figura 1 l’abbinamento delle varianze di PA/NA e dei gruppi non
+coincide con il paragrafo dei Results. Qui usiamo esplicitamente i
+numeri del paragrafo, senza correggere per congettura la figura. Per
+riprodurre l’analisi chiederei chiarimento o codice. È un esempio di
+controllo delle fonti, non la prova che la stima sia errata.</p><h3 id="articolo-giudizio">3.7.7. Dal risultato alla valutazione
+scientifica</h3><p><strong>Punti di forza:</strong> disegno a misure ripetute con ampia
+numerosità di persone; esplicita separazione delle correlazioni e della
+varianza; codifica degli eventi dichiarata; stime e SE riportati;
+attenzione alle differenze di dispersione e di risposta affettiva.</p><p><strong>Domande ancora aperte:</strong> quante persone hanno
+variabilità sufficiente negli eventi in ciascun gruppo? Come si
+distribuiscono le occasioni effettivamente analizzate e come sono
+gestiti i valori mancanti? Quale parte della variabilità within dipende
+dalla qualità della misura? I risultati sono robusti a una diversa
+codifica degli eventi o ai giorni osservati? Chiederei diagnostiche di
+convergenza, residui, sensibilità e codice per ricostruire esattamente i
+coefficienti contestuali. Non attribuiamo assunzioni o diagnostiche non
+documentate sulla base di una tabella.</p><p><strong>Conclusione proporzionata:</strong> lo studio informa sulle
+associazioni medie e sulla dispersione quotidiana nel campione
+osservato. Non dimostra che un intervento su eventi positivi abbia lo
+stesso effetto per ogni persona con depressione. Per una conclusione
+individuale o temporale occorrono dati e modelli specifici. È
+precisamente il confine che questo capitolo intende insegnare.</p></section><section class="chapter-section" id="griglia"><span class="eyebrow section-tag">Livello 2 · Valutare criticamente</span><h2>3.8. Scheda operativa per leggere un articolo</h2><p>Compila questa griglia prima di leggere la Discussion. Per ogni voce
+annota il valore, la sezione o tabella che lo riporta e il giudizio
+motivato: adeguato alla domanda, incerto oppure non riportato. Non
+sommare i giudizi in un punteggio automatico.</p><div aria-label="Tabella scorrevole" class="tablewrap" role="region" tabindex="0"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Cosa cercare</th>
+<th>Controllo da effettuare</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>J, N, distribuzione di T</td>
+<td>Qual è l’unità di analisi? Quanta informazione esiste ai due
+livelli?</td>
+</tr>
+<tr class="even">
+<td>Scala, tempo, missing</td>
+<td>I punteggi e le occasioni rispondono alla domanda?</td>
+</tr>
+<tr class="odd">
+<td>Varianze, ICC, IC</td>
+<td>Sono ottenuti dal modello nullo? Quale quota è within? Quanto è
+precisa?</td>
+</tr>
+<tr class="even">
+<td>Medie personali e scarti</td>
+<td>Sono osservati o stimati come componenti latenti? Come si pesano le
+persone?</td>
+</tr>
+<tr class="odd">
+<td>r e coefficienti</td>
+<td>A quale livello, scala e parametrizzazione appartengono?</td>
+</tr>
+<tr class="even">
+<td>SE, IC e contrasti</td>
+<td>È stata verificata la differenza tra livelli o tra gruppi
+direttamente?</td>
+</tr>
+<tr class="odd">
+<td>Stima e diagnostica</td>
+<td>Quali assunzioni su varianze e residui? Convergenza? Fit appropriato
+al metodo?</td>
+</tr>
+<tr class="even">
+<td>Robustezza</td>
+<td>Il risultato cambia con trend, dati mancanti, pesatura o modello
+alternativo?</td>
+</tr>
+<tr class="odd">
+<td>Conclusione</td>
+<td>Si riferisce a persone, occasioni o individui specifici? È
+associativa o causalmente giustificata?</td>
+</tr>
+</tbody>
+</table></div><p>Questa scheda estende la griglia del capitolo 2. Nel capitolo 5 si
+aggiungerà il problema della qualità della misura ai due livelli e nel
+capitolo 6 quello delle relazioni tra variabili nello stesso modello
+multilivello.</p><p class="recall xref-box"><strong>Continua:</strong> <a class="xref" href="capitolo4.html#overview">Capitolo 4 – EMA</a> · <a class="xref" href="capitolo5.html#overview">Capitolo 5 – MCFA</a> · <a class="xref" href="capitolo6.html#overview">Capitolo 6 – MSEM</a>.</p></section><section class="chapter-section" id="verifica"><span class="eyebrow section-tag">Verifica · Mettersi alla prova</span><h2>3.9. Autovalutazione</h2>
+<p>Quando un articolo presenta un modello longitudinale, cercare nel
+metodo il numero di persone e di occasioni, il tipo di misura, la
+gestione dei dati mancanti e l’unità temporale. Verificare se il modello
+distingue i livelli della variabilità, come tratta le medie individuali
+e se assume pendenze uguali per tutti. Un buon fit non risolve un errore
+nella scelta del livello di analisi. Chiedersi infine se gli autori
+traggono conclusioni sul gruppo, sulla persona media o sul singolo
+individuo e se il disegno supporta tali conclusioni.</p>
+<h3 id="autovalutazione">Dai fondamenti alla lettura critica</h3>
+<p class="small">Le prime cinque domande verificano i fondamenti. Le successive verificano il giudizio quantitativo. Seleziona una risposta per ricevere un feedback ragionato. I risultati restano nel browser, se la memoria locale è disponibile.</p><p aria-live="polite" class="score" id="score"></p><fieldset class="question" data-correct="0" id="q1"><legend>1. Due persone hanno entrambe un punteggio di stress pari a 6. Le loro
+medie osservate sono 4 e 8. Quali sono gli scarti within? Perché è
+importante la distinzione?</legend><label class="choice"><input name="q1" type="radio" value="0"/><span>+2 e −2: lo stesso punteggio può avere significati opposti.</span></label><label class="choice"><input name="q1" type="radio" value="1"/><span>0 e 0: hanno lo stesso punteggio assoluto.</span></label><label class="choice"><input name="q1" type="radio" value="2"/><span>−2 e +2: si sottrae il punteggio dalla media.</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong>+2 e −2. Lo stesso valore assoluto può rappresentare scostamenti
+opposti rispetto al livello abituale; la centratura esplicita questa
+informazione.</div></fieldset><fieldset class="question" data-correct="1" id="q2"><legend>2. Una variabile ha ICC = 0,80. Significa che non può cambiare entro
+persona? Che cosa rappresenta il restante 20%?</legend><label class="choice"><input name="q2" type="radio" value="0"/><span>Sì: l’80% delle risposte non cambia.</span></label><label class="choice"><input name="q2" type="radio" value="1"/><span>No: l’80% della varianza è between, il 20% within.</span></label><label class="choice"><input name="q2" type="radio" value="2"/><span>No: l’ICC misura solo l’errore casuale.</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong>No. Nel modello semplice l’80% della varianza è between, il 20%
+within. Quest’ultimo può includere cambiamento, fluttuazioni ed errore;
+l’ICC non misura direttamente la validità della misura.</div></fieldset><fieldset class="question" data-correct="2" id="q3"><legend>3. Nei dati Bailón la correlazione pooled tra sonno e salute è
+positiva, mentre quella within è prossima a zero. Le due stime sono
+incompatibili?</legend><label class="choice"><input name="q3" type="radio" value="0"/><span>Sì: le correlazioni dovrebbero coincidere.</span></label><label class="choice"><input name="q3" type="radio" value="1"/><span>Sì: una delle due analisi è sicuramente errata.</span></label><label class="choice"><input name="q3" type="radio" value="2"/><span>No: la correlazione pooled mescola i livelli, quella within riguarda gli scarti.</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong>No. La correlazione pooled mescola i livelli, mentre quella within
+riguarda esclusivamente gli scarti personali osservati. Non si può
+escludere un effetto a un’altra scala temporale.</div></fieldset><fieldset class="question" data-correct="1" id="q4"><legend>4. Un articolo riporta un coefficiente within medio positivo. Possiamo
+concludere che sia positivo per ogni partecipante? Perché?</legend><label class="choice"><input name="q4" type="radio" value="0"/><span>Sì: il coefficiente medio vale per ogni partecipante.</span></label><label class="choice"><input name="q4" type="radio" value="1"/><span>No: possono esistere differenze individuali nelle pendenze.</span></label><label class="choice"><input name="q4" type="radio" value="2"/><span>Sì: purché il coefficiente medio sia significativo.</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong>No. Il coefficiente medio descrive una regolarità stimata sul
+livello within; possono esistere differenze nelle pendenze individuali.
+Occorrono dati adeguati e modelli che permettano tale eterogeneità.</div></fieldset><fieldset class="question" data-correct="0" id="q5"><legend>5. A che livello può essere testata l’ipotesi «quando una persona è più
+ansiosa del solito, la sua prestazione peggiora il giorno dopo»? Quali
+dati servono?</legend><label class="choice"><input name="q5" type="radio" value="0"/><span>Within temporale: misure ripetute di ansia e prestazione, ID, tempi e prestazione precedente.</span></label><label class="choice"><input name="q5" type="radio" value="1"/><span>Between: un’unica somministrazione a molti studenti.</span></label><label class="choice"><input name="q5" type="radio" value="2"/><span>Within contemporaneo: non serve registrare il tempo.</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong>Within temporale. Servono osservazioni ripetute di ansia e
+prestazione, ID e tempi, con un intervallo coerente con l’ipotesi (un
+giorno); va considerata anche la prestazione precedente.</div></fieldset><fieldset class="question" data-correct="0" id="q6"><legend>6. Le SD between e within sono 2 e 1. Qual è l’ICC?</legend><label class="choice"><input name="q6" type="radio" value="0"/><span>0,80</span></label><label class="choice"><input name="q6" type="radio" value="1"/><span>0,67</span></label><label class="choice"><input name="q6" type="radio" value="2"/><span>0,50</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong>Si usano le varianze: 4/(4+1) = 0,80. Non si dividono direttamente le deviazioni standard.</div></fieldset><fieldset class="question" data-correct="1" id="q7"><legend>7. Con ICC 0,25 e 12 occasioni indipendenti, quale affidabilità teorica ha la media personale?</legend><label class="choice"><input name="q7" type="radio" value="0"/><span>0,25</span></label><label class="choice"><input name="q7" type="radio" value="1"/><span>0,80</span></label><label class="choice"><input name="q7" type="radio" value="2"/><span>0,92</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong>R = 12×0,25 / (1+11×0,25) = 0,80. È una proprietà del modello semplice, non della misura within.</div></fieldset><fieldset class="question" data-correct="2" id="q8"><legend>8. Un modello con X non centrata e media personale include b = 0,10 per X e c = 0,30 per la media. Qual è la pendenza between, in assenza di interazioni?</legend><label class="choice"><input name="q8" type="radio" value="0"/><span>0,30</span></label><label class="choice"><input name="q8" type="radio" value="1"/><span>0,10</span></label><label class="choice"><input name="q8" type="radio" value="2"/><span>0,40</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong>b è la pendenza within, c = βB − βW. Quindi βB = 0,10 + 0,30 = 0,40.</div></fieldset><fieldset class="question" data-correct="1" id="q9"><legend>9. Nella tabella 2 di Mukherjee et al. r(PA, stressor) è −0,31 between e −0,21 within. La differenza è significativa?</legend><label class="choice"><input name="q9" type="radio" value="0"/><span>Sì, perché −0,31 è maggiore in valore assoluto.</span></label><label class="choice"><input name="q9" type="radio" value="1"/><span>Non si può stabilirlo dai soli coefficienti.</span></label><label class="choice"><input name="q9" type="radio" value="2"/><span>No, perché entrambi sono negativi.</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong>I coefficienti hanno scale di variabilità distinte; occorre una procedura che valuti direttamente l’incertezza del contrasto.</div></fieldset><fieldset class="question" data-correct="2" id="q10"><legend>10. L’interazione stressor × MDD è −0,068 con SE 0,035. Cosa possiamo concludere?</legend><label class="choice"><input name="q10" type="radio" value="0"/><span>Il contrasto fra i gruppi è sicuramente diverso da zero.</span></label><label class="choice"><input name="q10" type="radio" value="1"/><span>I due gruppi sono sicuramente uguali.</span></label><label class="choice"><input name="q10" type="radio" value="2"/><span>L’IC 95% approssimato comprende zero; non si dimostra né differenza né uguaglianza.</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong>L’IC approssimato è [−0,137; 0,001]. Le pendenze semplici negative nei due gruppi non dimostrano che differiscano. Il p-value pubblicato è 0,054.</div></fieldset><fieldset class="question" data-correct="0" id="q11"><legend>11. Un modello multilivello stimato con REML è confrontato con un altro che aggiunge un predittore fisso. Come confrontare le verosimiglianze?</legend><label class="choice"><input name="q11" type="radio" value="0"/><span>Rifittare con ML sugli stessi dati.</span></label><label class="choice"><input name="q11" type="radio" value="1"/><span>Usare sempre il CFI.</span></label><label class="choice"><input name="q11" type="radio" value="2"/><span>Sottrarre direttamente le due verosimiglianze REML.</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong>REML elimina gli effetti fissi per stimare le varianze; cambiando la matrice dei predittori, la comparabilità viene meno. ML permette il confronto appropriato quando le altre condizioni sono soddisfatte.</div></fieldset><button class="secondary" id="quiz-reset">Azzera risposte</button>
+<p><strong>Da portare al capitolo successivo.</strong> Se la struttura delle associazioni può differire tra livelli, può differire anche la struttura della misura. Prima di specificare i modelli fattoriali del capitolo 5, il capitolo 4 affronta come progettare e raccogliere misure ripetute nella vita quotidiana (EMA).</p>
+</section><section class="chapter-section" id="schede"><span class="eyebrow section-tag">Livello 3 · Approfondire</span><h2>Approfondimenti
+formali</h2><p>Apri solo le schede che ti interessano: il percorso principale resta indipendente dagli approfondimenti.</p><details class="sheet" id="scheda-3a"><summary>Scheda 3.A.
+Scomposizione osservata e latente</summary><div class="sheet-body">
+<p>Per una persona con
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>i</mi></msub><annotation encoding="application/x-tex">T_{i}</annotation></semantics></math>
+osservazioni, la media personale è
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>X</mi><mo accent="true">¯</mo></mover><mi>i</mi></msub><mo>=</mo><mfrac><mn>1</mn><msub><mi>T</mi><mi>i</mi></msub></mfrac><msubsup><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><msub><mi>T</mi><mi>i</mi></msub></msubsup><msub><mi>X</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">{\overline{X}}_{i} = \frac{1}{T_{i}}\sum_{t = 1}^{T_{i}}X_{it}</annotation></semantics></math>.
+Definiamo lo scarto
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>=</mo><msub><mi>X</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>−</mo><msub><mover><mi>X</mi><mo accent="true">¯</mo></mover><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">W_{it} = X_{it} - {\overline{X}}_{i}</annotation></semantics></math>.
+La sua somma entro persona è necessariamente nulla:</p>
+<p aria-label="Formula matematica" class="math-scroll" role="region" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><msub><mi>T</mi><mi>i</mi></msub></munderover><msub><mi>W</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><msub><mi>T</mi><mi>i</mi></msub></munderover><msub><mi>X</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>−</mo><msub><mi>T</mi><mi>i</mi></msub><msub><mover><mi>X</mi><mo accent="true">¯</mo></mover><mi>i</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sum_{t = 1}^{T_{i}}W_{it} = \sum_{t = 1}^{T_{i}}X_{it} - T_{i}{\overline{X}}_{i} = 0</annotation></semantics></math></p>
+<p>Nel modello a intercetta casuale si scrive invece
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>=</mo><mi>μ</mi><mo>+</mo><msub><mi>B</mi><mi>i</mi></msub><mo>+</mo><msub><mi>W</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">X_{it} = \mu + B_{i} + W_{it}</annotation></semantics></math>,
+con
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>B</mi><mi>i</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">E\left( B_{i} \right) = 0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>W</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>∣</mo><msub><mi>B</mi><mi>i</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">E\left( W_{it} \mid B_{i} \right) = 0</annotation></semantics></math>.
+Qui
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>+</mo><msub><mi>B</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\mu + B_{i}</annotation></semantics></math>
+è il livello individuale implicato dal modello, non la media campionaria
+calcolata per quella persona. La media osservata contiene anche la media
+dei residui delle occasioni e può essere imprecisa se le occasioni sono
+poche. In presenza di trend, un livello abituale costante può essere una
+semplificazione inadeguata.</p>
+</div></details><details class="sheet" id="scheda-3b"><summary>Scheda
+3.B. Scomposizione della varianza e della covarianza</summary><div class="sheet-body">
+<p>Sia
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><msubsup><mo>∑</mo><mi>i</mi><mrow></mrow></msubsup><msub><mi>T</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">N = \sum_{i}^{}T_{i}</annotation></semantics></math>
+e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>X</mi><mo accent="true">¯</mo></mover><annotation encoding="application/x-tex">\overline{X}</annotation></semantics></math>
+la media di tutte le righe (ponderata per
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>i</mi></msub><annotation encoding="application/x-tex">T_{i}</annotation></semantics></math>).
+La somma totale dei quadrati si scompone esattamente:</p>
+<p aria-label="Formula matematica" class="math-scroll" role="region" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∑</mo><mi>i</mi><mrow></mrow></munderover><mrow><munderover><mo>∑</mo><mi>t</mi><mrow></mrow></munderover><msup><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>X</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>−</mo><mover><mi>X</mi><mo accent="true">¯</mo></mover><mo form="postfix" stretchy="true">)</mo></mrow><mn>2</mn></msup></mrow><mo>=</mo><munderover><mo>∑</mo><mi>i</mi><mrow></mrow></munderover><msub><mi>T</mi><mi>i</mi></msub><msup><mrow><mo form="prefix" stretchy="true">(</mo><msub><mover><mi>X</mi><mo accent="true">¯</mo></mover><mi>i</mi></msub><mo>−</mo><mover><mi>X</mi><mo accent="true">¯</mo></mover><mo form="postfix" stretchy="true">)</mo></mrow><mn>2</mn></msup><mo>+</mo><munderover><mo>∑</mo><mi>i</mi><mrow></mrow></munderover><mrow><munderover><mo>∑</mo><mi>t</mi><mrow></mrow></munderover><msup><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>X</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>−</mo><msub><mover><mi>X</mi><mo accent="true">¯</mo></mover><mi>i</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow><mn>2</mn></msup></mrow></mrow><annotation encoding="application/x-tex">\sum_{i}^{}{\sum_{t}^{}\left( X_{it} - \overline{X} \right)^{2}} = \sum_{i}^{}T_{i}\left( {\overline{X}}_{i} - \overline{X} \right)^{2} + \sum_{i}^{}{\sum_{t}^{}\left( X_{it} - {\overline{X}}_{i} \right)^{2}}</annotation></semantics></math></p>
+<p>Il termine incrociato scompare perché gli scarti within sommano a
+zero. Nell’esempio delle due persone della sezione 3.2, la media globale
+è 6: SS between = 24 e SS within = 16, quindi SS totale = 40. Le quote
+descrittive sono 60% e 40%. Non sono necessariamente le componenti di
+varianza stimate da un modello casuale.</p>
+<p>Lo stesso ragionamento vale per i prodotti incrociati di X e Y. A
+livello di popolazione, sotto la decomposizione ortogonale tra i due
+livelli, la legge della covarianza totale permette di scrivere:</p>
+<p aria-label="Formula matematica" class="math-scroll" role="region" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Σ</mi><mi>T</mi></msub><mo>=</mo><msub><mi>Σ</mi><mi>B</mi></msub><mo>+</mo><msub><mi>Σ</mi><mi>W</mi></msub></mrow><annotation encoding="application/x-tex">\Sigma_{T} = \Sigma_{B} + \Sigma_{W}</annotation></semantics></math></p>
+<p>Le matrici hanno le stesse dimensioni; le diagonali contengono
+varianze e le altre celle covarianze. La correlazione pooled si ottiene
+dividendo la covarianza totale per le deviazioni standard totali, non
+sommando le correlazioni. Nel capitolo 5 useremo questa proprietà per
+formulare due modelli fattoriali.</p>
+</div></details><details class="sheet" id="scheda-3c"><summary>Scheda 3.C. ICC ed effetto
+disegno</summary><div class="sheet-body">
+<p>Nel modello a intercetta casuale,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>o</mi><mi>v</mi><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>X</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>,</mo><msub><mi>X</mi><mrow><mi>i</mi><mi>s</mi></mrow></msub><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><msubsup><mi>σ</mi><mi>B</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">Cov\left( X_{it},X_{is} \right) = \sigma_{B}^{2}</annotation></semantics></math>
+per due occasioni distinte, se i residui sono indipendenti tra occasioni
+e dall’intercetta. Dividendo per la varianza marginale si ottiene l’ICC.
+La stima ML nel laboratorio è riferita alle componenti di questo tipo di
+modello, non alla semplice quota di somme dei quadrati.</p>
+<p>Per una media stimata con cluster di uguale numerosità
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>,
+varianze omogenee e correlazione intraclasse comune, l’effetto disegno
+è:</p>
+<p aria-label="Formula matematica" class="math-scroll" role="region" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>E</mi><mi>F</mi><mi>F</mi><mo>=</mo><mn>1</mn><mo>+</mo><mrow><mo form="prefix" stretchy="true">(</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo form="postfix" stretchy="true">)</mo></mrow><mi>I</mi><mi>C</mi><mi>C</mi><mo>,</mo><mspace width="1.0em"></mspace><mspace width="1.0em"></mspace><msub><mi>N</mi><mrow><mi>e</mi><mi>f</mi><mi>f</mi></mrow></msub><mo>=</mo><mfrac><mi>N</mi><mrow><mi>D</mi><mi>E</mi><mi>F</mi><mi>F</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">DEFF = 1 + (m - 1)ICC,\quad\quad N_{eff} = \frac{N}{DEFF}</annotation></semantics></math></p>
+<p>Nel laboratorio, per l’attività fisica si usa la numerosità media
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>319</mn><mi>/</mi><mn>49</mn><mo>=</mo><mn>6</mn><mo>,</mo><mn>51</mn></mrow><annotation encoding="application/x-tex">m = 319/49 = 6,51</annotation></semantics></math>
+e ICC = 0,797. Si ottiene DEFF circa 5,39 e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>N</mi><mrow><mi>e</mi><mi>f</mi><mi>f</mi></mrow></msub><annotation encoding="application/x-tex">N_{eff}</annotation></semantics></math>
+circa 59. È un’approssimazione illustrativa per la precisione della
+media in questo disegno, non una numerosità effettiva universale per
+qualunque coefficiente. Cluster diseguali, covariate e dipendenza
+temporale possono cambiare il risultato.</p>
+</div></details><details class="sheet" id="scheda-3d"><summary>Scheda
+3.D. Ergodicità, stazionarietà ed eterogeneità</summary><div class="sheet-body">
+<p>L’ergodicità di un processo consente, per le quantità a cui si
+applica, di collegare medie temporali di una realizzazione lunga alle
+corrispondenti medie di insieme. Per esempio, per un processo ergodico
+rispetto alla media, la media temporale converge alla media di insieme.
+La stazionarietà debole richiede media costante e covarianza dipendente
+dalla distanza temporale, non dall’istante assoluto. Da sola non
+garantisce ergodicità. Nel caso gaussiano discusso da Molenaar (2004)
+occorrono ulteriori condizioni; inoltre, la generalizzazione tra persone
+richiede che sia giustificato il riferimento a un processo comune. Un
+trend di sviluppo o differenze individuali nei parametri rendono
+problematico questo passaggio. È un problema distinto dall’ICC: anche un
+ICC basso non dimostra l’ergodicità.</p>
+</div></details><details class="sheet" id="scheda-3e"><summary>Scheda 3.E. Centratura,
+trend e limiti</summary><div class="sheet-body">
+<p>Curran e Bauer (2011) mostrano che quando X ha un andamento
+temporale, lo scarto dalla media personale può contenere sia variazione
+sistematica sia fluttuazione intorno alla traiettoria. Per esempio, in
+una terapia l’ansia potrebbe calare progressivamente per molti pazienti.
+Centrare sulla media complessiva confonde la fase della terapia con le
+fluttuazioni locali. Una decomposizione alternativa modella una
+traiettoria individuale attesa
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>X</mi><mo accent="true">̂</mo></mover><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>=</mo><msub><mi>a</mi><mi>i</mi></msub><mo>+</mo><msub><mi>d</mi><mi>i</mi></msub><mi>t</mi></mrow><annotation encoding="application/x-tex">{\widehat{X}}_{it} = a_{i} + d_{i}t</annotation></semantics></math>,
+e usa lo scarto
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>−</mo><msub><mover><mi>X</mi><mo accent="true">̂</mo></mover><mrow><mi>i</mi><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">X_{it} - {\widehat{X}}_{it}</annotation></semantics></math>
+per rappresentare la variazione attorno al trend. La scelta dipende
+dalla domanda teorica; la stima della traiettoria introduce incertezza e
+richiede occasioni sufficienti. Nei modelli autoregressivi con poche
+osservazioni la centratura osservata ha inoltre conseguenze specifiche
+(capitolo 8).</p>
+</div></details><p class="note"><strong>Nota di raccordo con i capitoli successivi.</strong> Nella <a class="xref" href="#scheda-3b">scheda 3.B</a> il simbolo <em>N</em> indica il totale delle righe, che dal capitolo 4 è indicato con <em>M</em>; <em>J</em> indica invece il numero di persone. Nella <a class="xref" href="#scheda-3a">scheda 3.A</a> lo stesso simbolo W compare prima per lo scarto osservato, poi per la componente within del modello: i due concetti sono distinti.</p><details class="sheet" id="scheda-3f"><summary>Scheda 3.F. Precisione delle medie osservate e dipendenza nel tempo</summary><div class="sheet-body"><p>Assumiamo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>=</mo><mi>μ</mi><mo>+</mo><msub><mi>B</mi><mi>i</mi></msub><mo>+</mo><msub><mi>W</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">X_{it}=\mu+B_i+W_{it}</annotation></semantics></math>,
+con
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>B</mi><mi>i</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">E(B_i)=0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>W</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>∣</mo><msub><mi>B</mi><mi>i</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">E(W_{it}\mid B_i)=0</annotation></semantics></math>,
+varianze costanti
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>σ</mi><mi>B</mi><mn>2</mn></msubsup><mo>,</mo><msubsup><mi>σ</mi><mi>W</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">\sigma_B^2,\sigma_W^2</annotation></semantics></math>
+e indipendenza condizionata tra occasioni. Allora</p><p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>X</mi><mo accent="true">‾</mo></mover><mi>i</mi></msub><mo>=</mo><mi>μ</mi><mo>+</mo><msub><mi>B</mi><mi>i</mi></msub><mo>+</mo><msub><mover><mi>W</mi><mo accent="true">‾</mo></mover><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>V</mi><mi>a</mi><mi>r</mi><mrow><mo form="prefix" stretchy="true">(</mo><msub><mover><mi>W</mi><mo accent="true">‾</mo></mover><mi>i</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mfrac><msubsup><mi>σ</mi><mi>W</mi><mn>2</mn></msubsup><msub><mi>T</mi><mi>i</mi></msub></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\bar X_i=\mu+B_i+\bar W_i,\qquad Var(\bar W_i)=\frac{\sigma_W^2}{T_i}.</annotation></semantics></math></div></p><p>Poiché
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>o</mi><mi>v</mi><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>B</mi><mi>i</mi></msub><mo>,</mo><msub><mover><mi>W</mi><mo accent="true">‾</mo></mover><mi>i</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">Cov(B_i,\bar W_i)=0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mi>a</mi><mi>r</mi><mrow><mo form="prefix" stretchy="true">(</mo><msub><mover><mi>X</mi><mo accent="true">‾</mo></mover><mi>i</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><msubsup><mi>σ</mi><mi>B</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>σ</mi><mi>W</mi><mn>2</mn></msubsup><mi>/</mi><msub><mi>T</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">Var(\bar X_i)=\sigma_B^2+\sigma_W^2/T_i</annotation></semantics></math>.
+Se
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>σ</mi><mi>B</mi><mn>2</mn></msubsup><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sigma_B^2&gt;0</annotation></semantics></math>,
+l’affidabilità teorica della media per il livello abituale è la
+correlazione al quadrato tra
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>X</mi><mo accent="true">‾</mo></mover><mi>i</mi></msub><annotation encoding="application/x-tex">\bar X_i</annotation></semantics></math>
+e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>+</mo><msub><mi>B</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\mu+B_i</annotation></semantics></math>:</p><p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>T</mi><mi>i</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mfrac><msubsup><mi>σ</mi><mi>B</mi><mn>2</mn></msubsup><mrow><msubsup><mi>σ</mi><mi>B</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>σ</mi><mi>W</mi><mn>2</mn></msubsup><mi>/</mi><msub><mi>T</mi><mi>i</mi></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><msub><mi>T</mi><mi>i</mi></msub><mi>ρ</mi></mrow><mrow><mn>1</mn><mo>+</mo><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>T</mi><mi>i</mi></msub><mo>−</mo><mn>1</mn><mo form="postfix" stretchy="true">)</mo></mrow><mi>ρ</mi></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>ρ</mi><mo>=</mo><mi>I</mi><mi>C</mi><mi>C</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">R(T_i)=\frac{\sigma_B^2}{\sigma_B^2+\sigma_W^2/T_i}=\frac{T_i\rho}{1+(T_i-1)\rho},\qquad \rho=ICC.</annotation></semantics></math></div></p><p>La relazione mostra perché non possiamo trattare tutte le medie
+osservate come stime ugualmente precise quando
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>i</mi></msub><annotation encoding="application/x-tex">T_i</annotation></semantics></math>
+cambia. Con ICC = 0,25 e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>i</mi></msub><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">T_i=3</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">R=0,50</annotation></semantics></math>;
+con
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>i</mi></msub><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">T_i=12</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>80</mn></mrow><annotation encoding="application/x-tex">R=0,80</annotation></semantics></math>.
+Con ICC = 0 e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>σ</mi><mi>W</mi><mn>2</mn></msubsup><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sigma_W^2&gt;0</annotation></semantics></math>
+il rapporto di varianza vale 0, ma la correlazione con una componente
+abituale costante non è definita; con ICC = 1 e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>σ</mi><mi>B</mi><mn>2</mn></msubsup><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sigma_B^2&gt;0</annotation></semantics></math>
+vale 1. Se entrambe le varianze sono zero non è definito nemmeno il
+rapporto.</p><p>Se gli scarti dal livello abituale sono correlati, non è più vero che
+la varianza della media si riduca come
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msub><mi>T</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">1/T_i</annotation></semantics></math>.
+Per una sequenza regolare di
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>i</mi></msub><annotation encoding="application/x-tex">T_i</annotation></semantics></math>
+osservazioni con autocovarianza stazionaria
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>k</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mi>C</mi><mi>o</mi><mi>v</mi><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>W</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>,</mo><msub><mi>W</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>+</mo><mi>k</mi></mrow></msub><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\gamma(k)=Cov(W_{it},W_{i,t+k})</annotation></semantics></math>,
+otteniamo</p><p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mi>a</mi><mi>r</mi><mrow><mo form="prefix" stretchy="true">(</mo><msub><mover><mi>W</mi><mo accent="true">‾</mo></mover><mi>i</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><msubsup><mi>T</mi><mi>i</mi><mn>2</mn></msubsup></mfrac><mrow><mo form="prefix" stretchy="true">[</mo><msub><mi>T</mi><mi>i</mi></msub><mi>γ</mi><mrow><mo form="prefix" stretchy="true">(</mo><mn>0</mn><mo form="postfix" stretchy="true">)</mo></mrow><mo>+</mo><mn>2</mn><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><msub><mi>T</mi><mi>i</mi></msub><mo>−</mo><mn>1</mn></mrow></munderover><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>T</mi><mi>i</mi></msub><mo>−</mo><mi>k</mi><mo form="postfix" stretchy="true">)</mo></mrow><mi>γ</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>k</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo form="postfix" stretchy="true">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">Var(\bar W_i)=\frac{1}{T_i^2}\left[T_i\gamma(0)+2\sum_{k=1}^{T_i-1}(T_i-k)\gamma(k)\right].</annotation></semantics></math></div></p><p>La formula segue espandendo la varianza della somma e contando le
+coppie per ogni distanza k. Con autocovarianze positive il contributo è
+maggiore di
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>σ</mi><mi>W</mi><mn>2</mn></msubsup><mi>/</mi><msub><mi>T</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\sigma_W^2/T_i</annotation></semantics></math>;
+con autocovarianze nulle per k&gt;0 ritroviamo la formula semplice.
+Esempio: due occasioni, varianza within = 1, covarianza = 0,6. La
+varianza della media vale (1+1+2·0,6)/4 = 0,8, contro 0,5 nel caso
+indipendente. Non occorre già conoscere un modello autoregressivo per
+capire questa conseguenza. La relazione con la dinamica temporale sarà
+sviluppata nel capitolo 7. Per dati irregolari si usa la somma delle
+covarianze effettive tra tutte le coppie, non si assume automaticamente
+la stessa distanza per ogni indice k.</p></div></details><details class="sheet" id="scheda-3g"><summary>Scheda 3.G. Pendenze, pesi e contrasto contestuale</summary><div class="sheet-body"><p>Richiamiamo la decomposizione della <a class="xref" href="#scheda-3b">scheda 3.B</a>. Indichiamo con
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>X</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar X</annotation></semantics></math>
+la media di tutte le righe e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>=</mo><msub><mi>X</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>−</mo><msub><mover><mi>X</mi><mo accent="true">‾</mo></mover><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">W_{it}=X_{it}-\bar X_i</annotation></semantics></math>.
+Allora</p><p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><msub><mi>S</mi><mrow><mi>X</mi><mi>B</mi></mrow></msub><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>T</mi><mi>i</mi></msub><msup><mrow><mo form="prefix" stretchy="true">(</mo><msub><mover><mi>X</mi><mo accent="true">‾</mo></mover><mi>i</mi></msub><mo>−</mo><mover><mi>X</mi><mo accent="true">‾</mo></mover><mo form="postfix" stretchy="true">)</mo></mrow><mn>2</mn></msup><mo>,</mo><mspace width="1.0em"></mspace><mi>S</mi><msub><mi>S</mi><mrow><mi>X</mi><mi>W</mi></mrow></msub><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><munder><mo>∑</mo><mi>t</mi></munder><msubsup><mi>W</mi><mrow><mi>i</mi><mi>t</mi></mrow><mn>2</mn></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">SS_{XB}=\sum_i T_i(\bar X_i-\bar X)^2,\quad SS_{XW}=\sum_i\sum_t W_{it}^2.</annotation></semantics></math></div></p><p>Con definizioni analoghe per le somme dei prodotti
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><msub><mi>P</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">SP_B</annotation></semantics></math>
+e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><msub><mi>P</mi><mi>W</mi></msub></mrow><annotation encoding="application/x-tex">SP_W</annotation></semantics></math>,
+la pendenza OLS pooled con intercetta è</p><p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>P</mi></msub><mo>=</mo><mfrac><mrow><mi>S</mi><msub><mi>P</mi><mi>B</mi></msub><mo>+</mo><mi>S</mi><msub><mi>P</mi><mi>W</mi></msub></mrow><mrow><mi>S</mi><msub><mi>S</mi><mrow><mi>X</mi><mi>B</mi></mrow></msub><mo>+</mo><mi>S</mi><msub><mi>S</mi><mrow><mi>X</mi><mi>W</mi></mrow></msub></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">b_P=\frac{SP_B+SP_W}{SS_{XB}+SS_{XW}}.</annotation></semantics></math></div></p><p>Se entrambe le somme dei quadrati sono positive, ponendo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>b</mi><mi>B</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>T</mi><mo form="postfix" stretchy="true">)</mo></mrow></msubsup><mo>=</mo><mi>S</mi><msub><mi>P</mi><mi>B</mi></msub><mi>/</mi><mi>S</mi><msub><mi>S</mi><mrow><mi>X</mi><mi>B</mi></mrow></msub></mrow><annotation encoding="application/x-tex">b_B^{(T)}=SP_B/SS_{XB}</annotation></semantics></math>
+e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>W</mi></msub><mo>=</mo><mi>S</mi><msub><mi>P</mi><mi>W</mi></msub><mi>/</mi><mi>S</mi><msub><mi>S</mi><mrow><mi>X</mi><mi>W</mi></mrow></msub></mrow><annotation encoding="application/x-tex">b_W=SP_W/SS_{XW}</annotation></semantics></math>
+otteniamo</p><p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>P</mi></msub><mo>=</mo><mfrac><mrow><mi>S</mi><msub><mi>S</mi><mrow><mi>X</mi><mi>B</mi></mrow></msub></mrow><mrow><mi>S</mi><msub><mi>S</mi><mrow><mi>X</mi><mi>B</mi></mrow></msub><mo>+</mo><mi>S</mi><msub><mi>S</mi><mrow><mi>X</mi><mi>W</mi></mrow></msub></mrow></mfrac><msubsup><mi>b</mi><mi>B</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>T</mi><mo form="postfix" stretchy="true">)</mo></mrow></msubsup><mo>+</mo><mfrac><mrow><mi>S</mi><msub><mi>S</mi><mrow><mi>X</mi><mi>W</mi></mrow></msub></mrow><mrow><mi>S</mi><msub><mi>S</mi><mrow><mi>X</mi><mi>B</mi></mrow></msub><mo>+</mo><mi>S</mi><msub><mi>S</mi><mrow><mi>X</mi><mi>W</mi></mrow></msub></mrow></mfrac><msub><mi>b</mi><mi>W</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">b_P=\frac{SS_{XB}}{SS_{XB}+SS_{XW}}b_B^{(T)}+\frac{SS_{XW}}{SS_{XB}+SS_{XW}}b_W.</annotation></semantics></math></div></p><p>Questa è una media ponderata esatta delle <strong>pendenze
+descrittive</strong>, con pesi determinati dalla dispersione di X; il
+termine between è calcolato sulle medie con peso
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>i</mi></msub><annotation encoding="application/x-tex">T_i</annotation></semantics></math>.
+Non vale per la media semplice delle due correlazioni, per le medie non
+pesate quando
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>i</mi></msub><annotation encoding="application/x-tex">T_i</annotation></semantics></math>
+differisce, o in generale per coefficienti multivariati stimati con ML.
+Esempio:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><msub><mi>S</mi><mrow><mi>X</mi><mi>B</mi></mrow></msub><mo>=</mo><mn>24</mn></mrow><annotation encoding="application/x-tex">SS_{XB}=24</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><msub><mi>S</mi><mrow><mi>X</mi><mi>W</mi></mrow></msub><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">SS_{XW}=16</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>b</mi><mi>B</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>T</mi><mo form="postfix" stretchy="true">)</mo></mrow></msubsup><mo>=</mo><mn>0</mn><mo>,</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">b_B^{(T)}=0,5</annotation></semantics></math>
+e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>W</mi></msub><mo>=</mo><mi>−</mi><mn>0</mn><mo>,</mo><mn>25</mn></mrow><annotation encoding="application/x-tex">b_W=-0,25</annotation></semantics></math>;
+allora
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>P</mi></msub><mo>=</mo><mn>0</mn><mo>,</mo><mn>6</mn><mo>⋅</mo><mn>0</mn><mo>,</mo><mn>5</mn><mo>+</mo><mn>0</mn><mo>,</mo><mn>4</mn><mo>⋅</mo><mrow><mo form="prefix" stretchy="true">(</mo><mi>−</mi><mn>0</mn><mo>,</mo><mn>25</mn><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mn>0</mn><mo>,</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">b_P=0,6\cdot0,5+0,4\cdot(-0,25)=0,20</annotation></semantics></math>.
+Si può osservare un’associazione aggregata positiva anche quando la
+pendenza within è negativa.</p><p><strong>Parametrizzazione equivalente.</strong> Per il modello del §
+3.4, senza interazioni e con le stesse componenti residue:</p><p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>=</mo><mi>α</mi><mo>+</mo><msub><mi>β</mi><mi>B</mi></msub><msub><mover><mi>X</mi><mo accent="true">‾</mo></mover><mi>i</mi></msub><mo>+</mo><msub><mi>β</mi><mi>W</mi></msub><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>X</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>−</mo><msub><mover><mi>X</mi><mo accent="true">‾</mo></mover><mi>i</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow><mo>+</mo><msub><mi>u</mi><mi>i</mi></msub><mo>+</mo><msub><mi>ε</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">Y_{it}=\alpha+\beta_B\bar X_i+\beta_W(X_{it}-\bar X_i)+u_i+\varepsilon_{it}</annotation></semantics></math></div></p><p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mi>α</mi><mo>+</mo><msub><mi>β</mi><mi>W</mi></msub><msub><mi>X</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>+</mo><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>β</mi><mi>B</mi></msub><mo>−</mo><msub><mi>β</mi><mi>W</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow><msub><mover><mi>X</mi><mo accent="true">‾</mo></mover><mi>i</mi></msub><mo>+</mo><msub><mi>u</mi><mi>i</mi></msub><mo>+</mo><msub><mi>ε</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">=\alpha+\beta_W X_{it}+(\beta_B-\beta_W)\bar X_i+u_i+\varepsilon_{it}.</annotation></semantics></math></div></p><p>Poniamo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><msub><mi>β</mi><mi>B</mi></msub><mo>−</mo><msub><mi>β</mi><mi>W</mi></msub></mrow><annotation encoding="application/x-tex">c=\beta_B-\beta_W</annotation></semantics></math>.
+Con
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><annotation encoding="application/x-tex">X_{it}</annotation></semantics></math>
+non centrato e media personale inclusa, il coefficiente della media è c;
+la pendenza between è
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mi>B</mi></msub><mo>=</mo><msub><mi>β</mi><mi>W</mi></msub><mo>+</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">\beta_B=\beta_W+c</annotation></semantics></math>.
+Se la media è centrata sulla media generale, cambia anche l’intercetta
+ma non questa relazione. In presenza di interazioni, espandere anche i
+prodotti: un termine
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><msub><mi>D</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">X_{it}D_i</annotation></semantics></math>
+diventa
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><msub><mi>D</mi><mi>i</mi></msub><mo>+</mo><msub><mover><mi>X</mi><mo accent="true">‾</mo></mover><mi>i</mi></msub><msub><mi>D</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">W_{it}D_i+\bar X_i D_i</annotation></semantics></math>.
+Il modello può quindi imporre vincoli sulle pendenze ai due livelli, se
+un solo coefficiente moltiplica entrambi i prodotti. Prima di
+ricostruire gli effetti between di un articolo occorre conoscere tutti i
+termini, inclusi centratura e interazioni.</p><p>Se
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>𝛃</mi><mo accent="true">̂</mo></mover><mo>=</mo><msup><mrow><mo form="prefix" stretchy="true">(</mo><msub><mover><mi>β</mi><mo accent="true">̂</mo></mover><mi>B</mi></msub><mo>,</mo><msub><mover><mi>β</mi><mo accent="true">̂</mo></mover><mi>W</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow><mi>⊤</mi></msup></mrow><annotation encoding="application/x-tex">\hat{\boldsymbol\beta}=(\hat\beta_B,\hat\beta_W)^\top</annotation></semantics></math>
+ha matrice di covarianza V, il contrasto con vettore
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐥</mi><mo>=</mo><msup><mrow><mo form="prefix" stretchy="true">(</mo><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo form="postfix" stretchy="true">)</mo></mrow><mi>⊤</mi></msup></mrow><annotation encoding="application/x-tex">\mathbf l=(1,-1)^\top</annotation></semantics></math>
+ha varianza
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>𝐥</mi><mi>⊤</mi></msup><mi>V</mi><mi>𝐥</mi><mo>=</mo><msub><mi>V</mi><mrow><mi>B</mi><mi>B</mi></mrow></msub><mo>+</mo><msub><mi>V</mi><mrow><mi>W</mi><mi>W</mi></mrow></msub><mo>−</mo><mn>2</mn><msub><mi>V</mi><mrow><mi>B</mi><mi>W</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\mathbf l^\top V\mathbf l=V_{BB}+V_{WW}-2V_{BW}</annotation></semantics></math>.
+Un test di Wald usa
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mover><mi>c</mi><mo accent="true">̂</mo></mover><mi>/</mi><mi>S</mi><mi>E</mi><mrow><mo form="prefix" stretchy="true">(</mo><mover><mi>c</mi><mo accent="true">̂</mo></mover><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">z=\hat c/SE(\hat c)</annotation></semantics></math>
+con approssimazione normale quando giustificata. In piccoli campioni,
+con stima di componenti di varianza o distribuzioni asimmetriche, può
+essere più appropriato un metodo con correzione dei gradi di libertà o
+bootstrap per cluster. La stessa logica vale per una somma, con segno +
+nel termine di covarianza.</p></div></details><details class="sheet" id="scheda-3h"><summary>Scheda 3.H. Verosimiglianza, varianze al limite e diagnostica</summary><div class="sheet-body"><p>Il modello a intercetta casuale gaussiano del <a class="xref" href="#associazioni">§ 3.4</a> può essere
+scritto per il vettore delle osservazioni della persona
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+come
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐲</mi><mi>i</mi></msub><mo>=</mo><msub><mi>D</mi><mi>i</mi></msub><mi>𝛃</mi><mo>+</mo><mn>𝟏</mn><msub><mi>u</mi><mi>i</mi></msub><mo>+</mo><msub><mi>𝛆</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\mathbf y_i=D_i\boldsymbol\beta+\mathbf 1 u_i+\boldsymbol\varepsilon_i</annotation></semantics></math>.
+Qui
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>i</mi></msub><annotation encoding="application/x-tex">D_i</annotation></semantics></math>
+è la matrice dei predittori (non il gruppo MDD della lettura),
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>i</mi></msub><mo>∼</mo><mi>N</mi><mrow><mo form="prefix" stretchy="true">(</mo><mn>0</mn><mo>,</mo><msubsup><mi>σ</mi><mi>u</mi><mn>2</mn></msubsup><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">u_i\sim N(0,\sigma_u^2)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝛆</mi><mi>i</mi></msub><mo>∼</mo><mi>N</mi><mrow><mo form="prefix" stretchy="true">(</mo><mn>𝟎</mn><mo>,</mo><msubsup><mi>σ</mi><mi>e</mi><mn>2</mn></msubsup><msub><mi>I</mi><msub><mi>T</mi><mi>i</mi></msub></msub><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\boldsymbol\varepsilon_i\sim N(\mathbf0,\sigma_e^2 I_{T_i})</annotation></semantics></math>,
+con indipendenza reciproca e tra persone, condizionatamente ai
+predittori. Integrando l’intercetta casuale, la covarianza marginale
+è</p><p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>i</mi></msub><mo>=</mo><msubsup><mi>σ</mi><mi>u</mi><mn>2</mn></msubsup><mn>𝟏</mn><msup><mn>𝟏</mn><mi>⊤</mi></msup><mo>+</mo><msubsup><mi>σ</mi><mi>e</mi><mn>2</mn></msubsup><msub><mi>I</mi><msub><mi>T</mi><mi>i</mi></msub></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">V_i=\sigma_u^2\mathbf1\mathbf1^\top+\sigma_e^2 I_{T_i}.</annotation></semantics></math></div></p><p>Gli elementi diagonali sono
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>σ</mi><mi>u</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>σ</mi><mi>e</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">\sigma_u^2+\sigma_e^2</annotation></semantics></math>,
+gli elementi fuori diagonale
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>σ</mi><mi>u</mi><mn>2</mn></msubsup><annotation encoding="application/x-tex">\sigma_u^2</annotation></semantics></math>.
+Questo rende esplicita la dipendenza che una OLS su tutte le righe
+ignora. Il logaritmo della verosimiglianza (a costanti incluse) è</p><p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ℓ</mo><mo>=</mo><mi>−</mi><mfrac><mn>1</mn><mn>2</mn></mfrac><munder><mo>∑</mo><mi>i</mi></munder><mrow><mo form="prefix" stretchy="true">[</mo><msub><mi>T</mi><mi>i</mi></msub><mo>log</mo><mrow><mo form="prefix" stretchy="true">(</mo><mn>2</mn><mi>π</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>+</mo><mo>log</mo><mrow><mo form="prefix" stretchy="true">|</mo><msub><mi>V</mi><mi>i</mi></msub><mo form="postfix" stretchy="true">|</mo></mrow><mo>+</mo><msubsup><mi>𝐫</mi><mi>i</mi><mi>⊤</mi></msubsup><msubsup><mi>V</mi><mi>i</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><msub><mi>𝐫</mi><mi>i</mi></msub><mo form="postfix" stretchy="true">]</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">\ell=-\frac12\sum_i\left[T_i\log(2\pi)+\log|V_i|+\mathbf r_i^\top V_i^{-1}\mathbf r_i\right],</annotation></semantics></math></div></p><p>con
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐫</mi><mi>i</mi></msub><mo>=</mo><msub><mi>𝐲</mi><mi>i</mi></msub><mo>−</mo><msub><mi>D</mi><mi>i</mi></msub><mi>𝛃</mi></mrow><annotation encoding="application/x-tex">\mathbf r_i=\mathbf y_i-D_i\boldsymbol\beta</annotation></semantics></math>.
+ML stima i parametri fissi e di varianza massimizzando questa funzione.
+REML utilizza combinazioni dei dati che eliminano gli effetti fissi per
+la stima delle varianze: tiene conto della perdita di informazione
+dovuta alla loro stima. Le verosimiglianze REML non sono in generale
+confrontabili se cambia la matrice degli effetti fissi. Non sono formule
+di fit CFI/RMSEA, ma la logica della verosimiglianza è quella del
+capitolo 2, schede 2.E e 2.J.</p><p>Per confrontare un modello nullo che impone
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>σ</mi><mi>u</mi><mn>2</mn></msubsup><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sigma_u^2=0</annotation></semantics></math>
+con uno che ammette
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>σ</mi><mi>u</mi><mn>2</mn></msubsup><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sigma_u^2\geq 0</annotation></semantics></math>,
+lo zero è sul bordo dello spazio dei parametri. Il consueto risultato
+asintotico del test del rapporto di verosimiglianza con distribuzione
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>χ</mi><mn>1</mn><mn>2</mn></msubsup><annotation encoding="application/x-tex">\chi^2_1</annotation></semantics></math>
+non si applica automaticamente. Nel caso semplice di un’unica
+componente, con le altre condizioni di regolarità soddisfatte, la
+distribuzione asintotica può essere una miscela 50:50 di massa a zero e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>χ</mi><mn>1</mn><mn>2</mn></msubsup><annotation encoding="application/x-tex">\chi^2_1</annotation></semantics></math>.
+Con più componenti, correlazioni non identificate sotto il nullo o
+campioni ridotti, la soluzione richiede ulteriore cautela; un bootstrap
+parametrico sotto il modello nullo è una possibilità. Un algoritmo
+convergente a varianza zero non è necessariamente fallito, ma il modello
+può essere sovraspecificato o poco informato dai dati. Non valutare una
+varianza solo con il rapporto stima/SE e una soglia z standard.</p><p><strong>Diagnostica.</strong> Una matrice
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mi>i</mi></msub><annotation encoding="application/x-tex">V_i</annotation></semantics></math>
+non positiva definita, quando richiesta per la densità, impedisce il
+calcolo corretto della verosimiglianza. Con una varianza residua
+strettamente positiva e varianza casuale non negativa, la matrice
+semplice qui sopra è positiva definita. Un modello più complesso può
+presentare problemi di ammissibilità, una Hessiana quasi singolare o
+stime al bordo. Una volta ottenuta una soluzione ammissibile, restano da
+verificare la specificazione della media e della covarianza, la
+dispersione e la dipendenza dei residui, la sensibilità alle persone
+influenti e la congruenza del disegno. La convergenza numerica non
+certifica nessuno di questi aspetti. Un bootstrap non parametrico deve
+ricampionare persone con le loro osservazioni, non righe trattate come
+indipendenti; se le persone sono a loro volta raggruppate occorre
+rispettare anche quel disegno. Tutti questi controlli riguardano la
+solidità della stima, non trasformano un’associazione osservazionale in
+causalità.</p></div></details></section><section class="chapter-section" id="riferimenti"><span class="eyebrow section-tag">Letture</span><h2>Riferimenti e percorso
+applicativo</h2>
+<h3 id="letture-scientifiche">Letture scientifiche</h3>
+<p>Curran, P. J., &amp; Bauer, D. J. (2011). The disaggregation of
+within-person and between-person effects in longitudinal models of
+change. <em>Annual Review of Psychology, 62</em>, 583–619.
+<a href="https://doi.org/10.1146/annurev.psych.093008.100356" rel="noopener" target="_blank">https://doi.org/10.1146/annurev.psych.093008.100356</a></p>
+<p>Lettura consigliata: introduzione e sezioni sulla disaggregazione dei
+predittori che variano nel tempo. Per la <a class="xref" href="#scheda-3e">scheda 3.E</a>, leggere anche la
+discussione sul detrending. Il contributo è utile per capire perché
+disaggregare non significa semplicemente aggiungere una variabile tempo
+al modello.</p>
+<p>Molenaar, P. C. M. (2004). A manifesto on psychology as idiographic
+science: Bringing the person back into scientific psychology, this time
+forever. <em>Measurement: Interdisciplinary Research and Perspectives,
+2</em>(4), 201–218.</p>
+<p>Lettura consigliata: introduzione e illustrazione della differenza
+tra variazione interindividuale e intraindividuale; per
+l’approfondimento, le sezioni sui processi ergodici e le implicazioni
+psicometriche.</p>
+<p>Mukherjee, D., Lee, S. A., &amp; Almeida, D. (2023). <em>Daily Affective Dynamics in Major Depressive Disorder: The Role of Daily Stressors and Positive Events.</em> Affective Science, 4, 757–769. <a href="https://doi.org/10.1007/s42761-023-00209-x">DOI</a>. Articolo applicativo della <a class="xref" href="#articolo">sezione 3.7</a>.</p><p>Self, S. G., &amp; Liang, K.-Y. (1987). Asymptotic properties of maximum likelihood estimators and likelihood ratio tests under nonstandard conditions. <em>Journal of the American Statistical Association, 82</em>, 605–610. <a href="https://doi.org/10.1080/01621459.1987.10478472">DOI</a>. Per i test al bordo (<a class="xref" href="#scheda-3h">scheda 3.H</a>).</p><p>Pinheiro, J. C., &amp; Bates, D. M. (2000). <em>Mixed-Effects Models in S and S-PLUS.</em> Springer. Riferimento per la verosimiglianza dei modelli mixed e REML.</p><h3 id="materiali-del-corso">Risorse complementari e laboratori</h3>
+<p>La presentazione Misura, persone e processi (PDF) e le slide applicative sono materiali complementari disponibili nella sezione Materiali scaricabili; non sono necessarie per comprendere il capitolo.</p>
+<div aria-label="Tabella scorrevole" class="tablewrap" role="region" tabindex="0"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Laboratorio HTML</th>
+<th>Come verrà utilizzato</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>sem_vs_msem_ema.html</code></td>
+<td>Moduli 1 e 3: nidificazione, ICC e scatterplot (cap. 3). Moduli 2, 4
+e 5: path, incertezza e R² ai due livelli (cap. 6).</td>
+</tr>
+<tr class="even">
+<td><code>dsem_ema_guida.html</code></td>
+<td>Moduli su griglia temporale, lag, inerzia e volatilità (cap. 8). I
+risultati numerici del laboratorio riguardano il dataset
+settimanale.</td>
+</tr>
+<tr class="odd">
+<td><code>msem_vs_ctm_simulator.html</code></td>
+<td>Tab 1 e 3: decomposizione e misura come estensione simulata (cap.
+5–6). Tab 2 e 4: intervalli, effetti dinamici e risposta alle
+perturbazioni (cap. 9).</td>
+</tr>
+</tbody>
+</table></div>
+<p>Il primo e il secondo laboratorio includono osservazioni del dataset settimanale Bailón; il terzo genera dati sintetici ispirati al modello di Abplanalp e colleghi (2024). Controlli e approssimazioni sono strumenti didattici, non nuove stime empiriche né una riproduzione integrale dell’analisi pubblicata.</p>
+</section><section class="chapter-section" id="materiali"><span class="eyebrow section-tag">Biblioteca</span><h2>Materiali scaricabili</h2><p>Il PDF è generato dall’HTML e contiene testo, formule, figure, simulatori in forma statica, schede e soluzioni. Presentazioni e laboratorio sono complementari, non prerequisiti.</p><div class="material-grid"><a download="Capitolo_3_Between_Within_Autonomo.pdf" href="materiali/Capitolo_3_Between_Within.pdf"><strong>↓ Dispensa PDF</strong><span>Testo, formule, schede, esercizi e lettura critica</span></a><a download="Capitolo_3_Complemento_Laboratorio.pptx" href="materiali/Capitolo_3_Complemento_Laboratorio.pptx"><strong>↓ Slide applicative</strong><span>PowerPoint · 3 slide</span></a><a download="sem_vs_msem_ema.html" href="laboratori/sem_vs_msem_ema.html"><strong>↓ Laboratorio HTML</strong><span>File originale · eseguibile nel browser</span></a><a href="#overview"><strong>↑ Torna all’inizio</strong><span>Rileggi l’overview</span></a><a download="" href="materiali/lezione1_misura_between_within.pdf"><strong>↓ Presentazione complementare</strong><span>Misura, persone e processi · PDF</span></a><a href="https://doi.org/10.1007/s42761-023-00209-x"><strong>↗ Articolo originale</strong><span>Mukherjee et al. (2023)</span></a></div></section><footer>Metodologia longitudinale in psicologia · Capitolo 3. HTML come fonte editoriale; PDF generato dalla stessa fonte. Autovalutazione locale, senza registro centralizzato.</footer></main></div><script src="app.js"></script></body></html>

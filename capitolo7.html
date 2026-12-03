@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+
+<html lang="it"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="#213b50" name="theme-color"/><title>Capitolo 7 · SEM longitudinali e autoregressione</title><link href="style.css" rel="stylesheet"/></head><body data-chapter="7" data-quiz-key="cap6-quiz-v1"><header class="masthead"><a class="brand" href="#inizio"><span aria-hidden="true" class="brandmark">M</span><span>Metodologia longitudinale<br/><small style="color:#c3d6e0">Prof. Davide Marocco - Università degli studi di Napoli Federico II</small></span></a><div class="mast-actions"><button aria-controls="sidebar" aria-expanded="false" class="ghost menu-toggle" id="menu-toggle">Indice</button><button aria-pressed="false" class="ghost" id="theme">Scuro</button></div></header><div class="layout"><aside class="sidebar" id="sidebar"><div class="side-header">MANUALE DIGITALE · 06 / 10</div><div class="side-title">SEM longitudinali e autoregressione</div><nav aria-label="Indice del capitolo" class="side-links"><a href="#overview">Overview</a><a href="#ar">7.1 Autoregressione</a><a href="#scala">7.2 Crescita e scala temporale</a><a href="#crosslag">7.3 Cross-lag</a><a href="#clpm">7.4 CLPM</a><a href="#stabilita">7.5 Stabilità e inerzia</a><a href="#riclpm">7.6 RI-CLPM</a><a href="#laboratorio">7.7 Laboratorio sui lag</a><a href="#lettura">7.8 Lettura: orientamento</a><a href="#qualita">7.9 Valutazione quantitativa</a><a href="#articolo">7.10 Anatomia di un articolo</a><a href="#griglia">7.11 Griglia di lettura</a><a href="#verifica">7.12 Autovalutazione</a><a href="#schede">Schede formali 7.A–7.I</a><a href="#riferimenti">Riferimenti</a><a href="#materiali">Materiali scaricabili</a><a href="capitolo2.html#qualita">Riferimento · Valutare un modello</a></nav><hr/><a class="download" download="" href="materiali/Capitolo_7_SEM_Longitudinali.pdf">↓ Scarica la dispensa PDF</a><span class="small">Unità autonoma · 3–9 disponibili nel pacchetto del sito.</span></aside><main class="main" id="inizio"><div class="hero"><span class="eyebrow">Unità 07 · Modelli longitudinali</span><h1>SEM longitudinali e autoregressione</h1><p class="subtitle">Dal confronto fra occasioni alla dinamica entro persona: misura, vincoli temporali, qualità della soluzione e lettura critica.</p><div class="hero-actions"><a class="button" href="#overview">Inizia la lettura</a><a class="secondary" download="Capitolo_7_SEM_Longitudinali.pdf" href="materiali/Capitolo_7_SEM_Longitudinali.pdf">↓ Dispensa PDF</a><a class="secondary" href="#laboratorio">Laboratorio ↗</a></div><div class="pathway four-path"><a href="#overview"><strong>01 · Orientarsi</strong>Overview e domanda psicologica</a><a href="#ar"><strong>02 · Comprendere</strong>Testo, esempi e mini-simulatori</a><a href="#articolo"><strong>03 · Valutare criticamente</strong>Articolo, risultati e griglia di lettura</a><a href="#schede"><strong>04 · Approfondire</strong>9 schede matematiche facoltative</a></div><div class="chapter-nav hosting-nav"><a href="index.html">Indice del manuale</a><a href="capitolo6.html">← Capitolo 6</a><a href="capitolo8.html">Capitolo 8 →</a></div></div><section class="chapter-section" id="overview"><span class="eyebrow section-tag">Livello 1 · Orientarsi</span><h2>Overview | Livello 1</h2><div class="recall"><strong>Riprendi il filo.</strong> Capitoli 3 e 6: between riguarda differenze abituali tra persone; within gli scarti dal livello personale. Ora aggiungiamo il tempo: un’associazione tra occasioni successive non è necessariamente una relazione entro persona.</div><p>Nel capitolo 6 abbiamo separato le relazioni tra persone (between) da
+quelle entro persona (within). Ora introduciamo una seconda distinzione:
+le variabili possono essere rilevate nella stessa occasione oppure in
+occasioni successive. Il tempo e il livello dell’associazione sono due
+dimensioni indipendenti.</p><p>Consideriamo ruminazione e depressione. Tre domande apparentemente
+simili richiedono risposte diverse:</p><div aria-label="Tabella scorrevole" class="tablewrap" role="region" tabindex="0"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Domanda psicologica</th>
+<th>Relazione studiata</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Chi rumina di più presenta più sintomi?</td>
+<td>Associazione tra persone</td>
+</tr>
+<tr class="even">
+<td>Chi rumina di più a T1 presenta più sintomi a T2, a parità dei
+sintomi iniziali?</td>
+<td>Predizione longitudinale nel panel</td>
+</tr>
+<tr class="odd">
+<td>Quando una persona rumina più del solito, presenta più sintomi del
+solito dopo?</td>
+<td>Predizione lagged entro persona</td>
+</tr>
+</tbody>
+</table></div><figure class="figure" id="fig-6-1"><img alt="Figura 7.1. Cross-lagged panel model (CLPM) con due variabili osservate, X e Y, a tre occasioni. Le frecce orizzontali sono autoregressive; quelle diagonali sono cross-lagged. Le frecce curve indicano covarianze (iniziale e tra innovazioni)." loading="lazy" src="c7/media/rId20.png"/><figcaption>Figura 7.1. Cross-lagged panel model (CLPM) con due variabili osservate, X e Y, a tre occasioni. Le frecce orizzontali sono autoregressive; quelle diagonali sono cross-lagged. Le frecce curve indicano covarianze (iniziale e tra innovazioni).</figcaption><a class="zoom" href="c7/media/rId20.png" rel="noopener" target="_blank">Ingrandisci figura ↗</a></figure><p>Nel CLPM il tempo entra attraverso frecce che collegano occasioni
+successive; tuttavia i punteggi osservati comprendono ancora differenze
+stabili tra persone e oscillazioni individuali. Il RI-CLPM
+(Random-Intercept Cross-Lagged Panel Model) cerca di separare queste
+componenti prima di studiare le relazioni temporali.</p><p><strong>Idea chiave.</strong> Un coefficiente lagged non è
+automaticamente un effetto within-person. Una predizione temporale non è
+automaticamente causale.</p><h3 id="come-leggere-il-capitolo">Come leggere il capitolo</h3><p>Il percorso principale sviluppa autoregressione, crescita, cross-lag e RI-CLPM. Dopo il laboratorio sui lag settimanali, il <a class="xref" href="#qualita">§ 7.9</a> approfondisce la valutazione quantitativa e il <a class="xref" href="#articolo">§ 7.10</a> accompagna nella lettura critica di una ricerca reale. Seguono una griglia operativa, l’autovalutazione e nove schede formali facoltative (7.A–7.I).</p><div class="recall"><strong>Riferimento metodologico comune.</strong> Identificazione, precisione, fit e confronto di modelli sono criteri condivisi. I vincoli temporali e la misura nel tempo richiedono controlli specifici. <a class="xref" href="capitolo2.html#qualita">Riprendi la guida del capitolo 2 ↗</a></div></section><section class="chapter-section" id="ar"><span class="eyebrow section-tag">Livello 2 · Comprendere</span><h2>7.1.
+Autoregressione: il passato predice il presente | Livello 2</h2><p>Immaginiamo di misurare ogni sera l’affetto negativo di una persona.
+Se ieri il suo punteggio era elevato, è probabile che anche oggi sia
+elevato? Oppure l’esperienza di ieri non ci aiuta a prevedere quella di
+oggi? L’autoregressione esprime questa dipendenza statistica usando la
+stessa variabile in due occasioni successive.</p><p>Nel modello autoregressivo di primo ordine, detto AR(1),
+scriviamo:</p><p aria-label="Formula matematica" class="math-scroll" role="region" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>t</mi></msub><mo>=</mo><mi>α</mi><mo>+</mo><mi>ϕ</mi><msub><mi>Y</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>ε</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">Y_{t} = \alpha + \phi Y_{t - 1} + \varepsilon_{t}</annotation></semantics></math></p><p>Il valore di
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>
+al tempo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+è predetto attraverso un’intercetta
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>
+e il valore precedente
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Y</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">Y_{t - 1}</annotation></semantics></math>.
+Il coefficiente
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϕ</mi><annotation encoding="application/x-tex">\phi</annotation></semantics></math>
+(phi) esprime la persistenza statistica associata a un passo temporale.
+L’innovazione
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ε</mi><mi>t</mi></msub><annotation encoding="application/x-tex">\varepsilon_{t}</annotation></semantics></math>
+rappresenta la parte non prevista dal modello a quel passo. Non coincide
+necessariamente con l’errore di misura di un item: è ciò che rimane
+nella dinamica dopo aver considerato i predittori.</p><h3 id="ragionare-intorno-a-un-livello-di-riferimento">Ragionare intorno
+a un livello di riferimento</h3><p>Se il processo ha un livello di equilibrio costante
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>,
+possiamo riscrivere il modello sugli scostamenti dal livello di
+riferimento:</p><p aria-label="Formula matematica" class="math-scroll" role="region" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>t</mi></msub><mo>−</mo><mi>μ</mi><mo>=</mo><mi>ϕ</mi><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>Y</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>−</mo><mi>μ</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>+</mo><msub><mi>ε</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">Y_{t} - \mu = \phi\left( Y_{t - 1} - \mu \right) + \varepsilon_{t}</annotation></semantics></math></p><p>Supponiamo che l’affetto negativo abituale sia 10 e oggi sia 14. Lo
+scostamento è +4. Con
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>75</mn></mrow><annotation encoding="application/x-tex">\phi = 0,75</annotation></semantics></math>,
+lo scostamento atteso dopo un passo è
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>75</mn><mo>×</mo><mn>4</mn><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">0,75 \times 4 = 3</annotation></semantics></math>
+e il punteggio atteso è 13. Se il passo è un giorno, questa è una
+previsione per domani. In assenza di nuove perturbazioni, il giorno
+successivo lo scostamento atteso sarà 2,25, quindi il punteggio atteso
+12,25.</p><figure class="figure" id="fig-6-2"><img alt="Figura 7.2. Quattro traiettorie attese a partire da uno scostamento di +5. Si assume un AR(1) stabile, senza nuove innovazioni. Le curve sono illustrative, non dati osservati." loading="lazy" src="c7/media/rId25.png"/><figcaption>Figura 7.2. Quattro traiettorie attese a partire da uno scostamento di +5. Si assume un AR(1) stabile, senza nuove innovazioni. Le curve sono illustrative, non dati osservati.</figcaption><a class="zoom" href="c7/media/rId25.png" rel="noopener" target="_blank">Ingrandisci figura ↗</a></figure><p>Con
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\phi = 0</annotation></semantics></math>
+non rimane alcuna persistenza lineare al passo successivo. Con 0,30 il
+rientro atteso è più rapido rispetto a 0,80. Con −0,50 gli scostamenti
+alternano segno e si attenuano. In psicologia si parla spesso di
+<em>inerzia</em> per una persistenza within-person positiva; il
+significato dipende dalla variabile e dal modello, non dalla sola
+grandezza del coefficiente. Una persistenza elevata dell’affetto
+positivo non ha necessariamente le stesse implicazioni di una
+persistenza elevata dell’affetto negativo.</p><section aria-labelledby="ar-sim-title" class="mini" id="ar-sim"><div class="eyebrow">Prova tu · 01</div><h3 id="ar-sim-title">Quanto persiste uno scostamento?</h3><p class="lead">Riprendi l’esempio appena visto: livello di riferimento μ = 10, punteggio attuale 14 (scarto +4). Muovi φ, il coefficiente che moltiplica lo scarto precedente. Il grafico mostra il valore atteso con parametri costanti e innovazioni future di media condizionale zero. Non è una serie osservata.</p><div class="control"><label for="ar-phi">Coefficiente autoregressivo φ</label><output for="ar-phi" id="ar-phi-val"></output><input id="ar-phi" max="0.95" min="-0.9" step="0.05" type="range" value="0.75"/></div><svg aria-label="Previsione autoregressiva per otto passi" class="chart" id="ar-chart" role="img" viewbox="0 0 420 250"></svg><div class="metric-grid two"><div class="metric"><span>Valore atteso dopo 1 passo</span><strong aria-live="polite" id="ar-y1">—</strong></div><div class="metric"><span>Valore atteso dopo 2 passi</span><strong aria-live="polite" id="ar-y2">—</strong></div></div><p class="caption">Prova φ = 0, 0,30, 0,80 e −0,50. Confronta la velocità di rientro e l’eventuale alternanza intorno a 10. Ogni passo ha la stessa durata.</p><p aria-live="polite" class="explain" id="ar-sim-msg"></p><button class="secondary" id="ar-sim-reset">Ripristina esempio</button></section><p class="small">Per la derivazione a più passi: <a class="xref" href="#scheda-7a">scheda 7.A</a>; per l’equilibrio e la varianza: <a class="xref" href="#scheda-7b">7.B</a>.</p></section><section class="chapter-section" id="scala"><span class="eyebrow section-tag">Livello 2 · Comprendere</span><h2>7.2. Crescita,
+persistenza e intervallo temporale</h2><h3 id="crescita-e-autoregressione-non-sono-sinonimi">Crescita e
+autoregressione non sono sinonimi</h3><p>Supponiamo di osservare sei sedute di psicoterapia. Un modello di
+crescita può descrivere la riduzione media dei sintomi durante il
+trattamento e le differenze individuali nel tasso di miglioramento. Un
+modello autoregressivo può invece descrivere quanto una seduta in cui il
+paziente sta peggio del previsto sia seguita da una seduta ancora
+peggiore del previsto. Le domande possono coesistere.</p><figure class="figure" id="fig-6-3"><img alt="Figura 7.3. A sinistra un andamento atteso crescente; a destra il ritorno atteso verso un riferimento dopo una perturbazione. Esempi schematici." loading="lazy" src="c7/media/rId30.png"/><figcaption>Figura 7.3. A sinistra un andamento atteso crescente; a destra il ritorno atteso verso un riferimento dopo una perturbazione. Esempi schematici.</figcaption><a class="zoom" href="c7/media/rId30.png" rel="noopener" target="_blank">Ingrandisci figura ↗</a></figure><p>Un processo con trend non modellato può mostrare un’autoregressione
+apparentemente elevata: valori vicini nel tempo sono simili anche perché
+seguono lo stesso andamento sistematico. Viceversa una serie senza trend
+può avere forte persistenza delle fluttuazioni. In un modello più
+completo si può descrivere un andamento medio e, separatamente, una
+dipendenza autoregressiva degli scarti da quell’andamento. Non basta
+sottrarre la media personale per eliminare ogni trend.</p><h3 id="il-lag-è-legato-alla-scala-temporale">Il lag è legato alla scala
+temporale</h3><p>Il pedice
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t - 1</annotation></semantics></math>
+indica il passo immediatamente precedente della griglia temporale
+scelta. Un giorno non equivale a una settimana. Se un processo segue un
+AR(1) stabile con coefficiente giornaliero 0,80, in assenza di altri
+predittori e sotto le stesse condizioni dinamiche, la persistenza attesa
+su sette giorni è
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><msup><mn>80</mn><mn>7</mn></msup><mo>≈</mo><mn>0</mn><mo>,</mo><mn>21</mn></mrow><annotation encoding="application/x-tex">0,80^{7} \approx 0,21</annotation></semantics></math>.
+Non è 0,80. Se la rilevazione è settimanale, inoltre, non possiamo
+ricostruire automaticamente le oscillazioni che si verificano durante la
+settimana.</p><p>Una coppia di righe successive di un dataset non rappresenta
+necessariamente due tempi separati dallo stesso intervallo. Quando manca
+una rilevazione, una coppia che sembra lag-1 potrebbe in realtà essere
+distante due o più passi della griglia. Il laboratorio 7.7 permette di
+vedere questo problema.</p><div aria-label="Tabella scorrevole" class="tablewrap" role="region" tabindex="0"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Concetto</th>
+<th>Domanda</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Trend / crescita</td>
+<td>Come evolve il livello atteso?</td>
+</tr>
+<tr class="even">
+<td>Autoregressione</td>
+<td>Quanto persiste uno scostamento, a un dato lag?</td>
+</tr>
+<tr class="odd">
+<td>Innovazione</td>
+<td>Quale nuova variabilità non viene predetta?</td>
+</tr>
+<tr class="even">
+<td>Intervallo temporale</td>
+<td>Quanto tempo separa i due valori?</td>
+</tr>
+</tbody>
+</table></div><p>Definire trend e scala temporale prima di interpretare i
+coefficienti: un buon fit non garantisce una domanda temporale
+pertinente.</p><p class="small">Per la verifica empirica dei vincoli temporali: <a class="xref" href="#sec-7-9-4">§ 7.9.4</a> e <a class="xref" href="#sec-7-10-5">§ 7.10.5</a>.</p></section><section class="chapter-section" id="crosslag"><span class="eyebrow section-tag">Livello 2 · Comprendere</span><h2>7.3. Cross-lag: il
+passato di un’altra variabile</h2><p>La ruminazione al tempo 1 potrebbe predire la depressione al tempo 2
+anche dopo aver considerato la depressione iniziale. Questa è la logica
+della regressione cross-lagged (si veda il capitolo 1 per la regressione
+multipla e la path analysis).</p><p aria-label="Formula matematica" class="math-scroll" role="region" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mn>2</mn></msub><mo>=</mo><msub><mi>α</mi><mi>Y</mi></msub><mo>+</mo><msub><mi>ϕ</mi><mi>Y</mi></msub><msub><mi>Y</mi><mn>1</mn></msub><mo>+</mo><msub><mi>β</mi><mrow><mi>Y</mi><mi>X</mi></mrow></msub><msub><mi>X</mi><mn>1</mn></msub><mo>+</mo><msub><mi>ε</mi><mrow><mi>Y</mi><mo>,</mo><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">Y_{2} = \alpha_{Y} + \phi_{Y}Y_{1} + \beta_{YX}X_{1} + \varepsilon_{Y,2}</annotation></semantics></math></p><p>Qui X è la ruminazione e Y è la depressione. Il coefficiente
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ϕ</mi><mi>Y</mi></msub><annotation encoding="application/x-tex">\phi_{Y}</annotation></semantics></math>
+rappresenta l’autoregressione di Y, mentre
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mrow><mi>Y</mi><mi>X</mi></mrow></msub><annotation encoding="application/x-tex">\beta_{YX}</annotation></semantics></math>
+rappresenta la relazione cross-lagged da X a Y. Il primo pedice di
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mrow><mi>Y</mi><mi>X</mi></mrow></msub><annotation encoding="application/x-tex">\beta_{YX}</annotation></semantics></math>
+indica la variabile predetta, il secondo il predittore. La stima
+cross-lag è una pendenza parziale: il confronto avviene a parità di Y
+iniziale.</p><h3 id="un-esempio-numerico">Un esempio numerico</h3><p>Usiamo un’equazione puramente illustrativa con intercetta 2,
+autoregressione 0,60 e cross-lag 0,40. Due pazienti hanno la stessa
+depressione iniziale, pari a 10, ma ruminazione diversa.</p><div aria-label="Tabella scorrevole" class="tablewrap" role="region" tabindex="0"><table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Paziente</th>
+<th>Depressione T1</th>
+<th>Ruminazione T1</th>
+<th>Depressione T2 attesa</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>10</td>
+<td>8</td>
+<td>11,2</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>10</td>
+<td>3</td>
+<td>9,2</td>
+</tr>
+</tbody>
+</table></div><p>Per A:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>+</mo><mn>0</mn><mo>,</mo><mn>60</mn><mo>×</mo><mn>10</mn><mo>+</mo><mn>0</mn><mo>,</mo><mn>40</mn><mo>×</mo><mn>8</mn><mo>=</mo><mn>11</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2 + 0,60 \times 10 + 0,40 \times 8 = 11,2</annotation></semantics></math>.
+Per B:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>+</mo><mn>0</mn><mo>,</mo><mn>60</mn><mo>×</mo><mn>10</mn><mo>+</mo><mn>0</mn><mo>,</mo><mn>40</mn><mo>×</mo><mn>3</mn><mo>=</mo><mn>9</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2 + 0,60 \times 10 + 0,40 \times 3 = 9,2</annotation></semantics></math>.
+La differenza attesa di 2 punti corrisponde a cinque unità di
+ruminazione iniziale moltiplicate per 0,40.</p><p>Controllare Y a T1 non significa necessariamente che si stia
+studiando il cambiamento entro la stessa persona. È possibile riscrivere
+algebricamente l’equazione con la differenza
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mn>2</mn></msub><mo>−</mo><msub><mi>Y</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">Y_{2} - Y_{1}</annotation></semantics></math>
+come esito: il coefficiente di X rimane lo stesso, mentre quello di Y
+iniziale diventa
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mi>Y</mi></msub><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\phi_{Y} - 1</annotation></semantics></math>.
+Anche così, i predittori restano punteggi osservati e la relazione può
+risentire delle differenze stabili tra persone. Inoltre, il controllo
+dell’esito iniziale non elimina automaticamente le cause comuni non
+misurate.</p><section aria-labelledby="cross-sim-title" class="mini" id="cross-sim"><div class="eyebrow">Prova tu · 02</div><h3 id="cross-sim-title">Due pazienti, stessa depressione iniziale</h3><p class="lead">Riprendi la regressione della sezione 7.3: intercetta 2, depressione T1 = 10 per entrambi, ruminazione T1 = 8 per A e 3 per B. Muovi la pendenza autoregressiva φY e il cross-lag βYX (da X a Y). Il confronto è tra previsioni condizionate, non tra effetti causali.</p><div class="control"><label for="cross-ar">Autoregressione φY (depressione T1 → T2)</label><output for="cross-ar" id="cross-ar-val"></output><input id="cross-ar" max="0.9" min="0" step="0.05" type="range" value="0.6"/></div><div class="control"><label for="cross-b">Cross-lag βYX (ruminazione T1 → depressione T2)</label><output for="cross-b" id="cross-b-val"></output><input id="cross-b" max="0.8" min="-0.25" step="0.05" type="range" value="0.4"/></div><svg aria-label="Depressione T2 attesa per i due pazienti" class="chart" id="cross-chart" role="img" viewbox="0 0 420 230"></svg><div class="metric-grid"><div class="metric"><span>A · depressione T2 attesa</span><strong aria-live="polite" id="cross-a">—</strong></div><div class="metric"><span>B · depressione T2 attesa</span><strong aria-live="polite" id="cross-bv">—</strong></div><div class="metric"><span>Differenza A − B</span><strong aria-live="polite" id="cross-d">—</strong></div></div><p class="caption">I valori sono illustrativi e non sono vincolati a una specifica scala clinica. Prova βYX = 0 e poi un valore negativo; cambia φY mantenendo βYX fisso.</p><p aria-live="polite" class="explain" id="cross-sim-msg"></p><button class="secondary" id="cross-sim-reset">Ripristina esempio</button></section><h3 id="direzione-della-freccia-e-causalità">Direzione della freccia e
+causalità</h3><p>Un cross-lag positivo permette di dire che X precedente aggiunge
+informazione per predire Y successiva nel modello specificato. Non
+permette da solo di dire che intervenire su X produrrà un cambiamento in
+Y. Servono teoria, disegno adeguato, misure valide e assunzioni causali
+ulteriori. È possibile, ad esempio, che una difficoltà persistente non
+rilevata influenzi sia la ruminazione a T1 sia la depressione a T2.</p><p>Nel CLPM si stimano normalmente anche la relazione inversa
+(depressione precedente verso ruminazione successiva) e le
+autoregressioni di entrambe le variabili. Questo consente di confrontare
+le predizioni reciproche senza assumere, per il solo fatto che esista
+una freccia, un meccanismo causale.</p></section><section class="chapter-section" id="clpm"><span class="eyebrow section-tag">Livello 2 · Comprendere</span><h2>7.4. Il CLPM: un
+sistema di equazioni longitudinali</h2><p>Nel cross-lagged panel model, le osservazioni delle stesse variabili
+a tempi diversi sono trattate come variabili distinte. Nel formato wide,
+ciascuna riga rappresenta una persona e contiene, ad esempio, X1, Y1,
+X2, Y2, X3 e Y3. Il CLPM mette in relazione simultaneamente i punteggi
+attraverso un sistema di regressioni. Il fatto di avere una sola riga
+per persona consente di rappresentare la dipendenza tra le occasioni
+attraverso le covarianze e i path del modello.</p><figure class="figure" id="fig-6-4"><img alt="Figura 7.4. CLPM a tre tempi: X = ruminazione; Y = depressione. Le covarianze iniziali e tra innovazioni nella stessa occasione sono rappresentate; intercette e varianze sono omesse." loading="lazy" src="c7/media/rId20.png"/><figcaption>Figura 7.4. CLPM a tre tempi: X = ruminazione; Y = depressione. Le covarianze iniziali e tra innovazioni nella stessa occasione sono rappresentate; intercette e varianze sono omesse.</figcaption><a class="zoom" href="c7/media/rId20.png" rel="noopener" target="_blank">Ingrandisci figura ↗</a></figure><p>Le frecce orizzontali rappresentano la stabilità autoregressiva dei
+due punteggi. Le diagonali rappresentano i cross-lag nelle due
+direzioni. A T1 si può stimare la covarianza tra X e Y; a T2 e T3 si
+possono stimare le covarianze tra innovazioni, cioè le associazioni
+contemporanee che rimangono dopo le predizioni lagged. Non sono frecce
+causali reciproche.</p><h3 id="cosa-si-può-vincolare">Cosa si può vincolare?</h3><p>Se T1→T2 e T2→T3 corrispondono allo stesso intervallo e abbiamo
+ragioni teoriche per ipotizzare una dinamica invariata, possiamo imporre
+lo stesso coefficiente nei due passaggi. I vincoli rendono il modello
+più parsimonioso e verificabile; non sono obbligatori. Non vanno
+introdotti automaticamente se l’intervallo o il contesto cambia, per
+esempio prima e dopo l’inizio di un trattamento.</p><h3 id="dal-diagramma-alla-sintassi-lavaan">Dal diagramma alla sintassi
+lavaan</h3><p>Esempio per tre occasioni, punteggi osservati, coefficienti uguali
+nei due intervalli (ipotesi da valutare).</p><button class="secondary copy" type="button">Copia codice</button><pre><code>model &lt;- '
+  X2 ~ ax*X1 + bxy*Y1; Y2 ~ ay*Y1 + byx*X1
+  X3 ~ ax*X2 + bxy*Y2; Y3 ~ ay*Y2 + byx*X2
+  X1 ~~ Y1; X2 ~~ Y2; X3 ~~ Y3
+'
+fit &lt;- lavaan::sem(model, data = wide, fixed.x = FALSE,
+                   meanstructure = TRUE, missing = "fiml")</code></pre><p>Le etichette ripetute impongono uguaglianze. Le covarianze iniziali e
+residue sono esplicitate. La sintassi è illustrativa per dati continui;
+la stima FIML richiede, tra le altre condizioni, ipotesi appropriate sul
+meccanismo di mancanza. Per costrutti misurati da più item si possono
+aggiungere modelli di misura longitudinali, verificando l’invarianza
+rilevante per l’interpretazione.</p><p class="small">Per la rappresentazione matriciale e il conteggio dei gradi di libertà: <a class="xref" href="#scheda-7d">scheda 7.D</a> e <a class="xref" href="#scheda-7f">7.F</a>.</p></section><section class="chapter-section" id="stabilita"><span class="eyebrow section-tag">Livello 2 · Comprendere</span><h2>7.5.
+Il problema del CLPM: stabilità tra persone e inerzia entro persona</h2><p>Immaginiamo due pazienti con livelli abituali di depressione molto
+diversi ma oscillazioni personali piccole. Il paziente A tende ad avere
+un punteggio vicino a 20, il paziente B vicino a 8. Se A ha un punteggio
+più alto di B a T1, è probabile che lo abbia anche a T2. Questa
+predizione può essere elevata anche senza una forte persistenza delle
+oscillazioni individuali.</p><figure class="figure" id="fig-6-5"><img alt="Figura 7.5. Serie illustrative di due persone con livelli abituali diversi. Le linee tratteggiate mostrano le medie personali; i punti mostrano gli scostamenti." loading="lazy" src="c7/media/rId44.png"/><figcaption>Figura 7.5. Serie illustrative di due persone con livelli abituali diversi. Le linee tratteggiate mostrano le medie personali; i punti mostrano gli scostamenti.</figcaption><a class="zoom" href="c7/media/rId44.png" rel="noopener" target="_blank">Ingrandisci figura ↗</a></figure><p>Un esempio concettuale più netto: se il livello personale stabile ha
+varianza 9 e le fluttuazioni indipendenti da un’occasione all’altra
+hanno varianza 1, la correlazione tra i punteggi osservati in due
+occasioni è 9/10 = 0,90. L’inerzia within, però, è zero per costruzione.
+La correlazione osservata è alta perché le persone mantengono la loro
+posizione relativa, non perché le loro deviazioni persistono. La scheda
+7.C formalizza questo risultato.</p><p>Lo stesso problema si pone per i cross-lag. Se le persone che
+ruminano abitualmente di più tendono ad avere anche livelli più elevati
+di depressione, la covarianza tra i due tratti può contribuire alla
+predizione longitudinale. Il CLPM tradizionale non rappresenta
+esplicitamente le due componenti; i coefficienti possono mescolare
+processi between e within e non hanno in generale una semplice
+interpretazione come media delle due pendenze.</p><section aria-labelledby="trait-sim-title" class="mini" id="trait-sim"><div class="eyebrow">Prova tu · 03</div><h3 id="trait-sim-title">Stabilità osservata senza inerzia within</h3><p class="lead">Richiamo dal capitolo 3: la varianza between descrive differenze stabili tra persone, quella within le oscillazioni individuali. In questo esempio del paragrafo 7.5 le oscillazioni sono indipendenti tra occasioni: inerzia within = 0. Variamo solo le due varianze; la correlazione osservata a un passo è il rapporto tra varianza stabile e varianza totale (si veda, facoltativamente, la scheda 7.C).</p><div class="control"><label for="trait-b">Varianza between</label><output for="trait-b" id="trait-b-val"></output><input id="trait-b" max="10" min="0" step="0.5" type="range" value="9"/></div><div class="control"><label for="trait-w">Varianza within</label><output for="trait-w" id="trait-w-val"></output><input id="trait-w" max="10" min="0" step="0.5" type="range" value="1"/></div><div class="metric-grid two"><div class="metric"><span>Correlazione osservata a un passo</span><strong aria-live="polite" id="trait-r">—</strong></div><div class="metric"><span>Inerzia within imposta</span><strong aria-live="polite" id="trait-i">—</strong></div></div><div aria-label="Composizione della varianza totale" class="bar"><div id="trait-bar-b"></div><div id="trait-bar-w"></div></div><div class="legend"><span><i style="background:var(--blue)"></i>Between</span><span><i style="background:var(--teal)"></i>Within</span></div><p class="caption">Esempio teorico univariato con media costante e componenti incorrelate; non una formula generale per correggere un CLPM.</p><p aria-live="polite" class="explain" id="trait-sim-msg"></p><button class="secondary" id="trait-sim-reset">Ripristina esempio</button></section><h3 id="il-caso-bailón-due-autoregressioni-due-interpretazioni">Il caso
+Bailón: due autoregressioni, due interpretazioni</h3><p>Nel dataset settimanale Bailón sono state riportate due regressioni lagged aggiustate su 221 coppie distanti una settimana: coefficiente autoregressivo della salute osservata +0,652; coefficiente sulle deviazioni within +0,184. La differenza illustra quanto la stabilità dei punteggi possa eccedere la persistenza stimata sulle deviazioni. Le stime sono riprese dalla <a class="xref" href="#fonte-bailon">risorsa applicativa complementare</a>; non sono nuove analisi.</p><p>Questi coefficienti appartengono a due regressioni sui punteggi osservati e sulle deviazioni centrate; non sono stime di un RI-CLPM. In particolare, la centratura con medie osservate in serie corte può distorcere l’autoregressione within: la media personale è stimata anche usando osservazioni che appartengono alla coppia predittore-esito. Si tornerà sul problema nel capitolo 8. Non consideriamo +0,184 come il valore vero dell’inerzia individuale. Non sono stime individuali, né prove di causalità.</p><p>La critica di Hamaker, Kuiper e Grasman (2015) al CLPM riguarda
+proprio l’interpretazione dei processi entro persona quando sono
+presenti differenze stabili. Un CLPM può essere utile per una domanda di
+predizione tra punteggi osservati, ma non basta per la domanda «quando
+una persona è sopra il proprio livello abituale, cosa accade dopo?».</p></section><section class="chapter-section" id="riclpm"><span class="eyebrow section-tag">Livello 2 · Comprendere</span><h2>7.6. Il
+RI-CLPM: separare il livello abituale dalla dinamica</h2><p>Il Random-Intercept Cross-Lagged Panel Model introduce per ciascuna
+variabile una componente individuale stabile (random intercept). È
+un’idea affine alla decomposizione del MSEM: la differenza è che qui le
+deviazioni vengono collegate esplicitamente nel tempo. Per la persona i,
+al tempo t:</p><p aria-label="Formula matematica" class="math-scroll" role="region" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>=</mo><msub><mi>μ</mi><mrow><mi>X</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>+</mo><mi>R</mi><msub><mi>I</mi><mrow><mi>X</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>+</mo><mi>w</mi><msub><mi>X</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">X_{it} = \mu_{X,t} + RI_{X,i} + wX_{it}</annotation></semantics></math></p><p aria-label="Formula matematica" class="math-scroll" role="region" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>=</mo><msub><mi>μ</mi><mrow><mi>Y</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>+</mo><mi>R</mi><msub><mi>I</mi><mrow><mi>Y</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>+</mo><mi>w</mi><msub><mi>Y</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">Y_{it} = \mu_{Y,t} + RI_{Y,i} + wY_{it}</annotation></semantics></math></p><p>Le medie
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>μ</mi><mrow><mi>X</mi><mo>,</mo><mi>t</mi></mrow></msub><annotation encoding="application/x-tex">\mu_{X,t}</annotation></semantics></math>
+e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>μ</mi><mrow><mi>Y</mi><mo>,</mo><mi>t</mi></mrow></msub><annotation encoding="application/x-tex">\mu_{Y,t}</annotation></semantics></math>
+possono variare tra occasioni. I random intercept rappresentano gli
+scostamenti stabili delle persone rispetto alle medie di popolazione e
+possono covariare tra loro. Le componenti
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><msub><mi>X</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">wX_{it}</annotation></semantics></math>
+e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><msub><mi>Y</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">wY_{it}</annotation></semantics></math>
+descrivono deviazioni temporanee rispetto al livello atteso per la
+persona in quell’occasione. Il random intercept è una variabile latente
+del modello, non la semplice media campionaria della persona.</p><figure class="figure" id="fig-6-6"><img alt="Figura 7.6. Solo la parte dinamica within del RI-CLPM. I nodi rappresentano le deviazioni latenti wX e wY; la parte between è rappresentata dalle due equazioni di decomposizione sopra. Frecce curve: covarianze iniziale e tra innovazioni." loading="lazy" src="c7/media/rId49.png"/><figcaption>Figura 7.6. Solo la parte dinamica within del RI-CLPM. I nodi rappresentano le deviazioni latenti wX e wY; la parte between è rappresentata dalle due equazioni di decomposizione sopra. Frecce curve: covarianze iniziale e tra innovazioni.</figcaption><a class="zoom" href="c7/media/rId49.png" rel="noopener" target="_blank">Ingrandisci figura ↗</a></figure><p>Ora la freccia da wX1 a wY2 esprime la relazione tra la ruminazione
+sopra (o sotto) il riferimento personale a T1 e la depressione sopra (o
+sotto) il riferimento personale a T2, a parità della deviazione della
+depressione a T1. Questo è un significato diverso dal corrispondente
+path CLPM.</p><p>In un RI-CLPM di base le pendenze sono comuni alle persone, sebbene
+livelli abituali e deviazioni cambino. Servono tipicamente almeno tre
+occasioni per la specificazione standard con indicatori singoli; più
+occasioni possono aiutare, ma non garantiscono identificazione o
+precisione. Quando i punteggi sono assunti misurati senza errore, la
+componente residua della misura osservata è fissata a zero dopo la
+decomposizione. Con più indicatori possiamo modellare anche l’errore di
+misura, con ipotesi e vincoli aggiuntivi.</p><p><strong>Cosa non risolve il RI-CLPM.</strong> Separare differenze
+stabili non elimina i confondenti variabili nel tempo, eventuali trend
+individuali non modellati o problemi di misura. Il modello non dimostra
+causalità e non stima automaticamente pendenze diverse per ogni persona.
+La scheda 7.E mostra la specificazione essenziale.</p><p class="small">Per la sintassi essenziale: <a class="xref" href="#scheda-7e">scheda 7.E</a>; per i modelli di misura nel tempo: <a class="xref" href="#sec-7-9-2">§ 7.9.2</a>; per la stabilità congiunta: <a class="xref" href="#sec-7-9-5">§ 7.9.5</a>.</p></section><section class="chapter-section" id="laboratorio"><span class="eyebrow section-tag">Applicazione · Laboratorio</span><h2>7.7. Laboratorio
+| Quando il lag non è una settimana</h2><div class="mini lab-guide"><div class="eyebrow">Percorso guidato · Solo argomenti del capitolo</div><h3>Esplora la griglia settimanale</h3><p class="lead">Usa soltanto la mappa delle settimane nel modulo 1 («Tempo, Gap &amp; Nickell Bias»). Confronta Lag Ingenuo e Griglia DSEM per contare i gap. Il nome della griglia è quello dell’interfaccia: per ora interessa solo l’indice temporale, non la stima del DSEM. Salta il pannello sull’inerzia, il bias di Nickell e i moduli 2–5: li riprenderemo nel capitolo 8.</p><div class="actions"><a class="secondary lab-link" href="laboratori/dsem_ema_guida.html" id="lab-open" rel="noopener" target="_blank">Apri il laboratorio originale ↗</a><a class="secondary" download="dsem_ema_guida.html" href="laboratori/dsem_ema_guida.html">Scarica HTML originale</a></div><p class="small">Il laboratorio completo resta invariato. Per gli approfondimenti sui modelli dinamici attendi il capitolo 8.</p></div><p><strong>Materiale:</strong> aprire nel browser
+<code>dsem_ema_guida.html</code>, modulo 1 «Tempo, Gap &amp; Nickell
+Bias», sezione della mappa temporale. Durata orientativa: 15 minuti. Per
+ora osserviamo la costruzione dei lag, non i risultati del DSEM.</p><p>Il dataset Bailón esplorato nel laboratorio contiene 49 partecipanti e 319 occasioni settimanali (mediana: 6 occasioni per persona). Ordinando le righe per persona e settimana, otteniamo 270 coppie successive entro persona. Solo 221 distano esattamente una settimana; 49 distano più di una settimana (circa il 18,1% delle coppie). Questo conteggio è riproducibile con i dati incorporati nel laboratorio.</p><figure class="figure" id="fig-6-7"><img alt="Figura 7.7. Esempio del partecipante P014 nei dati incorporati nell’HTML. Le settimane 7, 8 e 10 non sono osservate. Le coppie 6→9 e 9→11 non sono lag di una settimana." loading="lazy" src="c7/media/rId53.png"/><figcaption>Figura 7.7. Esempio del partecipante P014 nei dati incorporati nell’HTML. Le settimane 7, 8 e 10 non sono osservate. Le coppie 6→9 e 9→11 non sono lag di una settimana.</figcaption><a class="zoom" href="c7/media/rId53.png" rel="noopener" target="_blank">Ingrandisci figura ↗</a></figure><h3 id="attività-guidata">Attività guidata</h3><ol type="1">
+<li>Selezionare «Lag Ingenuo (ignora settimane saltate)». Individuare
+una coppia di osservazioni separata da più di una settimana. Quale
+intervallo viene trattato come se fosse un solo passo?</li>
+<li>Selezionare «Griglia DSEM (TINTERVAL = 1 settimana)». Identificare
+le settimane mancanti. Una cella NA non significa zero e non è una
+rilevazione inventata: indica che il dato non è osservato in quella
+posizione della griglia.</li>
+<li>Calcolare 49/270 e discutere perché una regressione lagged che usa
+tutte le coppie senza distinguere gli intervalli abbia un significato
+ambiguo. Considerare la soluzione più semplice: selezionare solo coppie
+realmente a sette giorni. Si perdono informazioni e la selezione può
+essere non casuale; una griglia con stati mancanti modellati è un’altra
+strategia.</li>
+</ol><h3 id="dal-concetto-al-codice-r">Dal concetto al codice R</h3><p>Per un data frame <code>d</code> in formato long con <code>id</code>,
+<code>week</code> e <code>health</code> già codificati (una riga per
+persona e settimana):</p><button class="secondary copy" type="button">Copia codice</button><pre><code>lagged &lt;- d |&gt; dplyr::arrange(id, week) |&gt;
+  dplyr::group_by(id) |&gt;
+  dplyr::mutate(gap = week - dplyr::lag(week),
+                health_lag = dplyr::lag(health)) |&gt;
+  dplyr::ungroup()
+weekly &lt;- dplyr::filter(lagged, gap == 1)</code></pre><p>Il codice costruisce i lag entro persona e conserva solo coppie
+settimanali. Non stima un modello e non risolve la dipendenza seriale o
+i dati mancanti.</p></section><section class="chapter-section" id="lettura"><span class="eyebrow section-tag">Livello 2 · Orientarsi nella ricerca</span><h2>7.8. Come leggere un articolo che utilizza SEM longitudinali</h2><p>Prima di leggere il valore di un cross-lag, ricostruire la domanda
+psicologica: è un confronto tra persone, una predizione a partire da
+punteggi osservati oppure una relazione tra deviazioni entro persona?
+Verificare poi come sono state misurate le variabili, quante occasioni
+sono disponibili, quanto distano e come sono state gestite le mancate
+rilevazioni. Un buon fit non basta a rendere adeguato il modello per la
+domanda.</p><div aria-label="Tabella scorrevole" class="tablewrap" role="region" tabindex="0"><table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Modello</th>
+<th>Livello distinto?</th>
+<th>Lag esplicito?</th>
+<th>Domanda tipica</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SEM a un tempo</td>
+<td>No</td>
+<td>No</td>
+<td>Associazioni tra punteggi o costrutti</td>
+</tr>
+<tr class="even">
+<td>CLPM</td>
+<td>Non esplicitamente</td>
+<td>Sì</td>
+<td>Predizione longitudinale condizionata</td>
+</tr>
+<tr class="odd">
+<td>MSEM contemporaneo</td>
+<td>Sì</td>
+<td>No</td>
+<td>Associazioni distinte ai due livelli</td>
+</tr>
+<tr class="even">
+<td>RI-CLPM</td>
+<td>Sì</td>
+<td>Sì</td>
+<td>Predizioni tra deviazioni personali</td>
+</tr>
+<tr class="odd">
+<td>DSEM a due livelli</td>
+<td>Sì</td>
+<td>Sì</td>
+<td>Dinamica su serie ripetute e possibile eterogeneità dei
+parametri</td>
+</tr>
+</tbody>
+</table></div><p>Chiedersi quali covarianze siano state stimate, quali path siano
+stati vincolati uguali e se il modello abbia tenuto conto dell’errore di
+misura. Leggere le stime con intervalli di confidenza, non solo i
+p-value. Confrontare modelli alternativi solo se rispondono a domande
+comparabili. Una relazione cross-lag di segno positivo non implica che
+l’effetto di un intervento sulla variabile predittiva sarà positivo.</p></section><section class="chapter-section" id="qualita"><span class="eyebrow section-tag">Livello 2 · Valutazione quantitativa</span><h2>7.9. Come
+valutare la solidità di un SEM longitudinale</h2>
+<p>La valutazione di un SEM longitudinale richiede di distinguere
+quattro domande: il costrutto è misurato in modo confrontabile? Il
+modello riproduce le covarianze osservate? La stima identifica la
+relazione temporale di interesse? La predizione è abbastanza precisa e
+interpretabile per lo psicologo? Le risposte non coincidono. Un modello
+con ottimo adattamento globale può avere un cross-lag molto incerto o
+stimare una relazione che non corrisponde alla domanda teorica.</p>
+<div class="recall">
+<p><strong>Riprendi il filo.</strong> I sei giudizi del <a class="xref" href="capitolo2.html#qualita">capitolo 2</a> (dati, specificazione,
+stima, fit globale, fit locale, conclusioni) rimangono il punto di
+partenza. La separazione dei livelli del <a class="xref" href="capitolo3.html#centratura">capitolo 3</a> e la qualità della
+misura del <a class="xref" href="capitolo5.html#qualita">capitolo 5</a> diventano
+condizioni per interpretare correttamente i path temporali. Il <a class="xref" href="capitolo6.html#qualita">capitolo 6</a> ha già distinto precisione
+di un coefficiente ed eterogeneità fra persone.</p>
+</div>
+<div aria-label="Tabella scorrevole" class="tablewrap" role="region" tabindex="0"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Giudizio generale</th>
+<th>Evidenza specifica per un modello longitudinale</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dati</td>
+<td>Numero di persone, occasioni, intervalli reali, attrition,
+distribuzione dei punteggi per occasione e pattern mancanti.</td>
+</tr>
+<tr class="even">
+<td>Specificazione</td>
+<td>Invarianza di misura, scala temporale, ordine autoregressivo,
+componenti stabili, covariate e restrizioni tra tempi.</td>
+</tr>
+<tr class="odd">
+<td>Stima</td>
+<td>Stimatore, convergenza, varianze ammissibili, errori standard,
+eventuale correzione per campionamento gerarchico.</td>
+</tr>
+<tr class="even">
+<td>Fit globale</td>
+<td>Indici SEM classici se disponibili e appropriati, gradi di libertà,
+confronti robusti fra modelli comparabili.</td>
+</tr>
+<tr class="odd">
+<td>Fit locale</td>
+<td>Residui delle covarianze fra occasioni, varianze iniziali e delle
+innovazioni, covarianze contemporanee e varianze degli intercetti
+casuali.</td>
+</tr>
+<tr class="even">
+<td>Conclusioni</td>
+<td>Grandezza e IC dei path, R² per tempo e livello, sensibilità alle
+specificazioni, limiti causali.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="sec-7-9-1">7.9.1. Disegno, occasioni e informazione
+disponibile</h3>
+<p>Un panel a tre rilevazioni su mille persone fornisce molta
+informazione sulle covarianze fra quelle rilevazioni; non fornisce mille
+serie sufficientemente lunghe per stimare mille dinamiche individuali.
+Nel RI-CLPM di base le pendenze sono comuni. Il random intercept
+permette livelli abituali differenti, non implica pendenze casuali. Il
+numero di persone determina gran parte dell’informazione per la stima
+delle covarianze fra variabili del panel; il numero di tempi determina
+anche quali componenti possono essere identificate. Tre occasioni
+costituiscono un minimo usuale per il modello bivariato di base a
+indicatori singoli; non una garanzia di buona precisione (vedi <a href="#scheda-7f">scheda 7.F</a>).</p>
+<p>Un resoconto adeguato include il numero di partecipanti a ogni tempo,
+le persone con tutti i tempi osservati, le ragioni dell’abbandono e le
+differenze iniziali tra chi rimane e chi esce. Un campione finale molto
+numeroso non rende automaticamente irrilevante la selezione. Prima di
+stimare il modello, costruire una tabella con un rigo per occasione e
+indicare data prevista, data effettiva, n osservato, media, SD,
+percentuale di mancanti e correlazioni con le altre occasioni.</p>
+<p>La potenza per il cross-lag dipende anche dalla quota di varianza
+within disponibile, dall’affidabilità e dalla persistenza. Una
+correlazione cross-lag piccola non può essere trattata come una
+correlazione bivariata indipendente: è un parametro condizionale in un
+sistema di equazioni. Una simulazione di potenza specifica per RI-CLPM
+può variare numero di persone, numero di occasioni, ICC, parametri
+dinamici e dati mancanti (Mulder, 2023; software powRICLPM). Non esiste
+un N universale.</p>
+<h3 id="sec-7-9-2">7.9.2. Misurare lo stesso costrutto nel tempo</h3>
+<p>Riprendiamo la CFA del <a class="xref" href="capitolo2.html">capitolo 2</a> e la
+distinzione tra equivalenza fra livelli e nel tempo del <a class="xref" href="capitolo5.html#qualita">capitolo 5</a>. Se la depressione è
+rilevata con tre item, un cambiamento del punteggio può dipendere dal
+costrutto, dalla relazione item-costrutto o dal modo in cui l’item viene
+interpretato. La CFA longitudinale specifica un modello di misura a
+ciascuna occasione:</p>
+<p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mrow><mi>j</mi><mi>i</mi><mi>t</mi></mrow></msub><mo>=</mo><msub><mi>ν</mi><mrow><mi>j</mi><mi>t</mi></mrow></msub><mo>+</mo><msub><mi>λ</mi><mrow><mi>j</mi><mi>t</mi></mrow></msub><msub><mi>η</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>+</mo><msub><mi>ϵ</mi><mrow><mi>j</mi><mi>i</mi><mi>t</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">y_{jit}=\nu_{jt}+\lambda_{jt}\eta_{it}+\epsilon_{jit}.</annotation></semantics></math></div></p>
+<p>Qui
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>
+indica l’item,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+la persona,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+l’occasione. L’intercetta
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ν</mi><mrow><mi>j</mi><mi>t</mi></mrow></msub><annotation encoding="application/x-tex">\nu_{jt}</annotation></semantics></math>
+è il punteggio atteso dell’item quando il fattore vale zero;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>λ</mi><mrow><mi>j</mi><mi>t</mi></mrow></msub><annotation encoding="application/x-tex">\lambda_{jt}</annotation></semantics></math>
+indica quanto l’item cambia per un’unità del fattore;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ϵ</mi><mrow><mi>j</mi><mi>i</mi><mi>t</mi></mrow></msub><annotation encoding="application/x-tex">\epsilon_{jit}</annotation></semantics></math>
+è il residuo. Se gli item sono ordinali, si modellano soglie e risposte
+latenti, con vincoli di identificazione adeguati allo stimatore; non si
+trasferiscono meccanicamente le regole del caso continuo.</p>
+<div aria-label="Tabella scorrevole" class="tablewrap" role="region" tabindex="0"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Modello di misura (continuo)</th>
+<th>Restrizione aggiunta</th>
+<th>A cosa serve</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Configurale</td>
+<td>Stesso schema di loadings liberi/fissi</td>
+<td>Ipotesi di una struttura comune</td>
+</tr>
+<tr class="even">
+<td>Metrico (debole)</td>
+<td>Loadings uguali tra tempi</td>
+<td>Scala comune per relazioni e covarianze latenti</td>
+</tr>
+<tr class="odd">
+<td>Scalare (forte)</td>
+<td>Anche intercette uguali</td>
+<td>Confrontare medie latenti su una metrica comune</td>
+</tr>
+<tr class="even">
+<td>Stretto</td>
+<td>Anche varianze residue uguali</td>
+<td>Comparabilità più forte della parte non spiegata</td>
+</tr>
+</tbody>
+</table></div>
+<p>Esempio didattico: un item ha loading 0,8 e intercetta 2 a T1. Con
+fattore 0, il punteggio atteso è 2. A T2 il fattore rimane 0 ma
+l’intercetta sale a 3: il punteggio atteso cresce di un punto senza
+cambiamento del costrutto. Se cambia il loading, può cambiare anche
+l’unità di misura delle relazioni. La <a href="#scheda-7g">scheda
+7.G</a> formalizza questo problema e la contaminazione della dinamica
+dovuta a errore di misura.</p>
+<p>Per lo stesso item rilevato più volte, è spesso plausibile una
+covarianza residua tra occasioni: il modo personale di rispondere a una
+formulazione può persistere oltre il fattore comune. Va motivata, non
+aggiunta per inseguire indiscriminatamente il fit. Un modello a
+indicatori multipli può rappresentare il fattore e la sua dinamica
+separatamente dai residui degli item. Un RI-CLPM a punteggi compositi
+non corregge automaticamente l’errore di misura: la deviazione può
+includerlo.</p>
+<p><strong>Cosa cercare nell’articolo.</strong> Una CFA separata a ogni
+tempo non equivale a una verifica congiunta dell’invarianza. Anche
+coefficienti omega elevati a tutti i tempi non dimostrano che intercette
+e loadings siano invarianti. Leggere la sequenza dei modelli, gli indici
+e i confronti, eventuali vincoli rilasciati e il significato degli item
+non invarianti. L’invarianza parziale richiede ancore sufficienti per la
+scala e l’origine, giustificate teoricamente. Se la misura non è
+confrontabile, non basta interpretare i path con cautela: occorre
+chiarire quale quantità si sta effettivamente stimando.</p>
+<h3 id="sec-7-9-3">7.9.3. Identificazione, confronto e limiti del
+fit</h3>
+<p>Nel panel bivariato a tre tempi ci sono sei variabili osservate e 21
+momenti di covarianza. Il CLPM di primo ordine non vincolato usa 3
+momenti iniziali, 8 path e 6 momenti delle innovazioni: 17 parametri di
+covarianza, dunque 4 df. Nel RI-CLPM usuale, aggiungendo 3 momenti dei
+random intercept e imponendo le ortogonalità specificate in <a href="#riclpm">7.6</a>, si ottengono 20 parametri e 1 df. Le sei medie
+osservate, se libere, aggiungono sei momenti e sei parametri. Il
+conteggio non prova l’identificazione locale e vale solo per questa
+specificazione.</p>
+<p>Questi numeri spiegano perché una soluzione quasi satura possa avere
+ottimi indici: ha poche restrizioni verificabili. Un RMSEA vicino a zero
+non prova che il meccanismo psicologico sia corretto; con pochi df
+l’indice può essere particolarmente instabile. Ispezionare i residui fra
+punteggi a lag 1, 2 e oltre: una discrepanza sistematica ai lag lontani
+può indicare che il modello di primo ordine non cattura la dipendenza o
+la struttura stabile. Vedi <a href="#scheda-7f">scheda 7.F</a>.</p>
+<p>Il CLPM può essere visto come caso limite del RI-CLPM di base, quando
+la matrice delle varianze/covarianze degli intercetti casuali è nulla.
+Ma le varianze nulle sono al bordo e la covarianza è allora vincolata a
+zero. Il test di differenza chi-quadrato standard con tre df non ha
+necessariamente la distribuzione usuale. Per confronti di questo tipo
+occorrono procedure appropriate al bordo (per esempio chi-bar-quadrato o
+bootstrap parametrico calibrato), compatibili con lo stimatore, oppure
+criteri informativi se le verosimiglianze sono confrontabili. Per un
+vincolo regolare fra path si può invece usare un test robusto di
+differenza appropriato, come discusso nel capitolo 2. Non sottrarre
+semplicemente i due chi-quadrati robusti riportati in tabella.</p>
+<p>Non interpretare SRMR di un panel come SRMR-within di un MSEM: in un
+SEM in formato wide le covarianze campionarie sono fra le variabili
+osservate ai diversi tempi. La separazione dei livelli avviene nel
+modello attraverso i random intercept. Il fit globale valuta la
+struttura congiunta. Un criterio informativo più basso premia il
+compromesso tra verosimiglianza e complessità; non certifica la validità
+dei singoli path e non va confrontato tra modelli stimati su insiemi
+diversi di variabili osservate o campioni incompatibili.</p>
+<h3 id="sec-7-9-4">7.9.4. Vincoli temporali, scala del lag e
+stazionarietà</h3>
+<p>Nel CLPM e nel RI-CLPM possiamo stimare coefficienti diversi per
+ciascuna transizione oppure imporre l’uguaglianza dei path. Il vincolo
+riduce il numero di parametri e può aumentare la precisione se
+plausibile. Ma affermare che due pendenze sono uguali nel tempo non
+equivale ad affermare che il processo è stazionario. La distribuzione
+iniziale, le medie, la varianza e la covarianza delle innovazioni
+possono cambiare anche con una matrice dei coefficienti costante.</p>
+<p>Se due transizioni durano rispettivamente due e tre anni, un vincolo
+di uguaglianza dei coefficienti discreti rappresenta un’ipotesi sui due
+diversi intervalli. Non è automaticamente un’identica velocità di
+cambiamento per unità di tempo. Nel semplice AR(1) positivo con
+parametri costanti e passo unitario, due passi hanno persistenza
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ϕ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\phi^2</annotation></semantics></math>
+e tre passi
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ϕ</mi><mn>3</mn></msup><annotation encoding="application/x-tex">\phi^3</annotation></semantics></math>.
+Se
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">\phi=0,8</annotation></semantics></math>,
+i valori sono 0,64 e 0,512. Nel sistema bivariato la composizione
+richiede invece la potenza della matrice dei coefficienti: non si eleva
+ogni singolo cross-lag al quadrato.</p>
+<p>Un test di uguaglianza non significativo non dimostra l’identità
+delle pendenze: potrebbe mancare la precisione per rilevare una
+differenza rilevante. Valutare test, variazioni di fit, dimensioni dei
+contrasti e incertezza, oltre alla plausibilità teorica dei vincoli. Per
+confrontare due direzioni occorre usare una scala interpretabile e un
+contrasto con covarianza delle stime, come nel capitolo 2. Se un
+coefficiente è standardizzato a ogni tempo, anche la diversa variabilità
+dei punteggi può spiegare la sua variazione.</p>
+<h3 id="sec-7-9-5">7.9.5. Dinamica congiunta, stabilità e previsione a
+più passi</h3>
+<p>La <a href="#scheda-7d">scheda 7.D</a> rappresenta il CLPM mediante
+una matrice; la <a href="#scheda-7e">scheda 7.E</a> applica la stessa
+logica alle deviazioni within. Scriviamo la matrice dei path within come
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝐀</mi><annotation encoding="application/x-tex">\mathbf A</annotation></semantics></math>
+(in questo capitolo è una matrice di transizione discreta, non una
+matrice di drift in tempo continuo):</p>
+<p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐰</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>=</mo><mi>𝐀</mi><msub><mi>𝐰</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>𝛇</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>𝐀</mi><mo>=</mo><mrow><mo form="prefix" stretchy="true">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><msubsup><mi>ϕ</mi><mi>X</mi><mi>W</mi></msubsup></mtd><mtd columnalign="center" style="text-align: center"><msubsup><mi>β</mi><mrow><mi>X</mi><mi>Y</mi></mrow><mi>W</mi></msubsup></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msubsup><mi>β</mi><mrow><mi>Y</mi><mi>X</mi></mrow><mi>W</mi></msubsup></mtd><mtd columnalign="center" style="text-align: center"><msubsup><mi>ϕ</mi><mi>Y</mi><mi>W</mi></msubsup></mtd></mtr></mtable><mo form="postfix" stretchy="true">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbf w_{it}=\mathbf A\mathbf w_{i,t-1}+\boldsymbol\zeta_{it},\qquad
+\mathbf A=\begin{pmatrix}\phi_X^W &amp; \beta_{XY}^W\\\beta_{YX}^W&amp;\phi_Y^W\end{pmatrix}.</annotation></semantics></math></div></p>
+<p>Le righe indicano la variabile predetta, le colonne quella
+predittiva. Con coefficienti costanti e innovazioni di media
+condizionale zero, la previsione a due passi è
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>𝐀</mi><mn>2</mn></msup><msub><mi>𝐰</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\mathbf A^2\mathbf w_{it}</annotation></semantics></math>.
+Anche se entrambe le autoregressioni sono inferiori a 1 in valore
+assoluto, il sistema può essere instabile: due variabili possono
+rinforzarsi reciprocamente. Gli autovalori, introdotti nel capitolo 0 e
+richiamati nella <a href="#scheda-7h">scheda 7.H</a>, descrivono le
+modalità con cui il sistema amplifica o attenua gli scostamenti. Il
+criterio per un sistema lineare omogeneo è che il modulo massimo degli
+autovalori (raggio spettrale) sia minore di 1. Il criterio riguarda il
+modello ipotizzato oltre la finestra osservata; non è un obbligo per
+ogni panel finito con coefficienti variabili.</p>
+<p>Consideriamo due deviazioni, X e Y, con autoregressioni pari a 0,60 e
+path da X a Y pari a 0,35. Un aumento del path di ritorno da Y a X può
+trasformare un sistema che rientra verso zero in uno che amplifica la
+perturbazione iniziale. Il prossimo esperimento mostra la previsione
+teorica, non una serie empirica e non l’effetto identificato di una
+terapia.</p>
+<section aria-labelledby="system-sim-title" class="mini" id="system-sim"><div class="eyebrow">Prova tu · 04</div><h3 id="system-sim-title">Due autoregressioni stabili non bastano</h3><p class="lead">Le autoregressioni di X e Y sono entrambe 0,60; il cross-lag X→Y è 0,35. Lo stato iniziale è X=1, Y=0. Modifica soltanto il path Y→X. Le curve mostrano gli scostamenti attesi a partire da tale stato, a passi uguali e con innovazioni future di media zero.</p><div class="control"><label for="sys-c">Cross-lag Y→X</label><output for="sys-c" id="sys-c-val"></output><input id="sys-c" max="0.80" min="-0.60" step="0.05" type="range" value="0.20"/></div><svg aria-label="Previsione a otto passi delle deviazioni X e Y" class="chart" id="sys-chart" role="img" viewbox="0 0 420 228"></svg><div class="metric-grid four"><div class="metric"><span>Raggio spettrale</span><strong id="sys-rho">—</strong></div><div class="metric"><span>Y dopo 2 passi</span><strong id="sys-y2">—</strong></div><div class="metric"><span>X dopo 8 passi</span><strong id="sys-x8">—</strong></div><div class="metric"><span>Y dopo 8 passi</span><strong id="sys-y8">—</strong></div></div><p aria-live="polite" class="explain" id="sys-msg"></p><p class="small">Prova c = 0,20 e c = 0,80. Poi c = −0,60: il sistema può avere autovalori complessi. La soglia del ritorno positivo è c = 0,16/0,35 ≈ 0,457; il modello a coefficienti costanti è stabile se il modulo massimo è minore di 1. Vedi la <a class="xref" href="#scheda-7h">scheda 7.H</a>.</p><button class="secondary" id="sys-reset">Ripristina esempio</button></section>
+<h3 id="sec-7-9-6">7.9.6. Leggere coefficienti, intervalli e varianza
+spiegata</h3>
+<p>Un coefficiente cross-lag within non standardizzato pari a 0,20
+indica una differenza attesa di 0,20 unità nella deviazione della
+variabile esito al tempo successivo, per un’unità nella deviazione della
+predittiva al tempo precedente, condizionatamente agli altri predittori.
+Non indica un incremento del 20%. Per standardizzare occorrono le SD
+delle componenti within al tempo predittivo e al tempo esito, non le SD
+dei punteggi osservati che mescolano livelli.</p>
+<p>Per la regressione di
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><msub><mi>Y</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">wY_{it}</annotation></semantics></math>
+su
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><msub><mi>X</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">wX_{i,t-1}</annotation></semantics></math>
+e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><msub><mi>Y</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">wY_{i,t-1}</annotation></semantics></math>,
+con innovazioni incorrelate con i predittori, il R² within al tempo t
+è</p>
+<p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>R</mi><mrow><mi>Y</mi><mo>,</mo><mi>t</mi></mrow><mn>2</mn></msubsup><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mo>Var</mo><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>ζ</mi><mrow><mi>Y</mi><mo>,</mo><mi>i</mi><mi>t</mi></mrow></msub><mo form="postfix" stretchy="true">)</mo></mrow></mrow><mrow><mo>Var</mo><mrow><mo form="prefix" stretchy="true">(</mo><mi>w</mi><msub><mi>Y</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo form="postfix" stretchy="true">)</mo></mrow></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">R^2_{Y,t}=1-\frac{\operatorname{Var}(\zeta_{Y,it})}{\operatorname{Var}(wY_{it})}.</annotation></semantics></math></div></p>
+<p>Se la varianza within totale è 4 e la varianza dell’innovazione è 3,
+allora R² = 0,25. Il 25% è la quota spiegata da tutti i predittori del
+modello a quel tempo. Non la quota spiegata esclusivamente da X, né la
+percentuale di cambiamento clinico. Il confronto di R² ha senso quando
+la variabile e la sua decomposizione sono comparabili; il R² del CLPM
+usa invece tipicamente la varianza osservata. Vedi anche <a class="xref" href="capitolo6.html#sec-6-8-5">capitolo 6, R²</a>.</p>
+<p>Per il confronto fra effetti in direzioni opposte, usare una
+differenza stimata sulla stessa metrica, con errore standard
+appropriato. Due intervalli che escludono lo zero non implicano due
+effetti significativamente diversi; una differenza nella significatività
+non implica una differenza significativa. Per una conclusione di
+equivalenza serve un margine di rilevanza psicologica specificato, e un
+intervallo compatibile con tale margine. Una grande numerosità può
+rendere significativo un effetto molto piccolo: riportare la variazione
+prevista per un incremento realistico della predittiva, non soltanto il
+p-value.</p>
+<h3 id="sec-7-9-7">7.9.7. Missing, errore di misura e causalità</h3>
+<p>Nel panel il dato mancante può essere una risposta a un item,
+un’intera occasione o un abbandono definitivo. Con stima ML, FIML
+utilizza la parte osservata del vettore di ciascun soggetto, senza
+riempire deterministicamente i vuoti. La <a href="#scheda-7i">scheda
+7.I</a> esplicita il contributo di verosimiglianza. La validità
+inferenziale dipende dal modello e dall’assunzione che il meccanismo di
+mancanza sia ignorabile, per esempio MAR con parametri distinti. MAR
+significa che, condizionatamente alle informazioni osservate incluse nel
+modello, la probabilità di mancanza non dipende dal valore mancante. Non
+può essere dimostrata semplicemente confrontando chi risponde e chi no.
+Predittori del dropout osservati possono aiutare, ma la morte o un
+peggioramento non osservato possono richiedere analisi di sensibilità e
+ridefinire la popolazione cui si riferisce l’inferenza.</p>
+<p>Il RI-CLPM separa una componente stabile additiva dai punteggi
+osservati. Non elimina automaticamente i confondenti variabili nel
+tempo, la causalità inversa a intervalli più brevi, gli errori di
+misura, i trend individuali o l’effetto di una selezione informativa.
+Una covarianza fra innovazioni allo stesso tempo descrive dipendenza
+residua contemporanea, non ne identifica la direzione causale.
+Controllare covariate può ridurre un confondimento, ma può anche
+introdurre distorsione se si controlla un mediatore o una conseguenza
+comune. Il ruolo teorico della covariata precede la scelta
+statistica.</p>
+<p>L’interpretazione più sicura è predittiva: a parità di storia
+rappresentata nel modello, quale associazione esiste fra la deviazione a
+un tempo e quella successiva? Per affermare che una manipolazione della
+predittiva produrrebbe quel cambiamento occorrono assunzioni causali
+aggiuntive, una definizione dell’intervento, temporalità adeguata e un
+disegno idoneo. In caso di traiettorie individuali sistematiche,
+valutare un modello di crescita con residui strutturati, che separa il
+trend personale dalla dinamica residua: il RI-CLPM con un semplice
+intercetto stabile può non essere sufficiente.</p>
+</section><section class="chapter-section" id="articolo"><span class="eyebrow section-tag">Lettura critica · Articolo applicativo</span><h2>7.10. Anatomia di un
+articolo scientifico</h2>
+<div class="recall">
+<p><strong>Fong, T. C. T., Chan, R. T. H., Wen, M., &amp; Yip, P. S. F.
+(2025).</strong> Bidirectional relationships between cognition and
+depressive symptoms and effects of sociodemographic and lifestyle
+factors: random-intercept, cross-lagged panel model. <em>BJPsych Open,
+11</em>, e144. <a href="https://doi.org/10.1192/bjo.2025.10074">Testo
+originale ad accesso aperto</a>.</p>
+<p>Percorso di lettura: pp. 2–3 (Method), p. 4 (tabella 1), pp. 5–6
+(risultati dei path, figura 2 e tabella 4), pp. 7–8 (Discussione,
+limiti, disponibilità dei dati). Le tabelle qui sotto selezionano dati
+numerici dell’articolo, con calcoli didattici esplicitamente indicati.
+Non sono nuove stime.</p>
+</div>
+<h3 id="sec-7-10-1">7.10.1. Domanda psicologica e scala temporale</h3>
+<p>Lo studio usa il panel CHARLS, con 24.425 adulti di almeno 45 anni
+nel campione analitico, e cinque ondate (2011, 2013, 2015, 2018, 2020).
+La domanda di interesse riguarda le associazioni reciproche fra
+funzionamento cognitivo e sintomi depressivi.</p>
+<figure class="figure" id="fig-6-9"><img alt="Cinque ondate con intervalli due, due, tre, due anni" src="c7/article/ondate.png"/><figcaption>Figura 7.9. Scala temporale dello studio Fong et al. (2025). Dati cronologici dal Method; schema didattico originale.</figcaption><a href="c7/article/ondate.png" target="_blank">Ingrandisci figura ↗</a></figure>
+<p><strong>Commento metodologico.</strong> Non confondere numero
+complessivo dei partecipanti con numero di soggetti completi a tutti i
+tempi. Il campione comprende ingressi successivi; gli intervalli
+previsti sono 2, 2, 3 e 2 anni. L’unità del lag è una transizione tra
+ondate. Una relazione con orizzonte di anni non autorizza inferenze
+sulle fluttuazioni giornaliere o settimanali. Se il meccanismo opera in
+pochi giorni, il panel potrebbe perderne gran parte. Un cambiamento
+delle condizioni storiche, come la pandemia nel 2020, rende inoltre
+rilevante verificare che la dinamica sia comparabile tra
+transizioni.</p>
+<div class="article-task">
+<p><strong>Prima di proseguire:</strong> un cross-lag uguale tra T3→T4 e
+T4→T5 dimostra che la velocità del processo è la stessa?</p>
+<details>
+<summary>
+Mostra il commento
+</summary>
+No. Le transizioni durano rispettivamente tre e due anni. L’uguaglianza
+del coefficiente per transizione non è automaticamente uguaglianza per
+unità di tempo; bisogna specificare un modello della dipendenza dal lag.
+</details>
+</div>
+<h3 id="sec-7-10-2">7.10.2. Misura: non confondere CFA ripetute e
+invarianza</h3>
+<p>Le misure sono punteggi 0–30 di cognizione (componenti del TICS
+modificato) e CESD-10 per la depressione. Omega riportato: 0,69–0,76 e
+0,75–0,81, rispettivamente (Method, Measures, p. 2).</p>
+<p><strong>Commento.</strong> Le CFA a ogni occasione costituiscono un
+controllo utile ma diverso dal test congiunto di invarianza. Dalla
+descrizione principale non si ricava una sequenza completa di test
+configurale, metrico e scalare. Non attribuiamo agli autori un esito
+negativo di test non documentati. Chiederemmo loadings, intercette o
+soglie e loro vincoli fra tempi, eventualmente una verifica a indicatori
+multipli. I path del modello sui punteggi includono le conseguenze della
+misura imperfetta. Il fatto che entrambe le scale abbiano range 0–30 non
+dimostra equivalenza delle unità psicologiche: un punto cognitivo non è
+la stessa quantità clinica di un punto CESD-10.</p>
+<h3 id="sec-7-10-3">7.10.3. Ricostruire la specificazione</h3>
+<div class="article-quote">
+<p><em>«stable between components and changing within components»</em> —
+Fong et al., figura 1, didascalia, p. 3.</p><p class="small">Per confrontare la figura 1 degli autori con il diagramma didattico, riprendi la <a class="xref" href="#fig-6-6">figura 7.6</a> e la decomposizione con loading unitari della <a class="xref" href="#fig-6-8">figura 7.8</a>.</p>
+</div>
+<p>Il modello applicato separa intercetti casuali e scarti a ogni
+ondata. Usa MLR in Mplus 8.11, FIML per dati mancanti e correzione per
+cluster comunitari (Method, Statistical analysis, pp. 2–3). I predittori
+stabili entrano nella parte between; quelli variabili nel tempo nella
+parte within.</p>
+<p>Per orientarsi nella figura originale, C rappresenta la cognizione e
+D la depressione. La freccia da WC al tempo precedente a WD al tempo
+successivo ha origine nella deviazione cognitiva, non nel punteggio
+cognitivo totale. La covarianza dei random intercepts esprime invece una
+relazione tra livelli stabili. Nel modello 3 senza covariate, la
+correlazione tra gli intercetti casuali è −0,40 (Results, p. 4): non è
+un effetto temporale.</p>
+<p><strong>Commento.</strong> Il clustering comunitario è un ulteriore
+livello del disegno di campionamento: correggere gli errori standard per
+cluster non è la stessa cosa che specificare il livello between del
+RI-CLPM. Chiedersi inoltre se le covariate variabili nel tempo siano
+state separate in componenti stabili e variabili o inserite come
+predittori osservati. La sintassi è disponibile su richiesta secondo
+Data availability. Il testo permette di ricostruire la logica generale,
+non di certificare ogni dettaglio di implementazione.</p>
+<h3 id="sec-7-10-4">7.10.4. Leggere la tabella del fit</h3>
+<div aria-label="Tabella scorrevole" class="tablewrap keep-table" role="region" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Modello</th>
+<th style="text-align: right;">χ²</th>
+<th style="text-align: right;">df</th>
+<th style="text-align: right;">CFI</th>
+<th style="text-align: right;">TLI</th>
+<th style="text-align: right;">RMSEA</th>
+<th style="text-align: right;">SRMR</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 CLPM AR(1)</td>
+<td style="text-align: right;">8175,7</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">0,875</td>
+<td style="text-align: right;">0,770</td>
+<td style="text-align: right;">0,118</td>
+<td style="text-align: right;">0,112</td>
+</tr>
+<tr class="even">
+<td>2 CLPM AR(2)</td>
+<td style="text-align: right;">1522,1</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">0,977</td>
+<td style="text-align: right;">0,943</td>
+<td style="text-align: right;">0,058</td>
+<td style="text-align: right;">0,037</td>
+</tr>
+<tr class="odd">
+<td>3 RI-CLPM</td>
+<td style="text-align: right;">700,5</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">0,990</td>
+<td style="text-align: right;">0,978</td>
+<td style="text-align: right;">0,036</td>
+<td style="text-align: right;">0,033</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Fonte: tabella 1, p. 4. Tutti i test χ² sono significativi al
+livello 0,01.</em></p>
+<p>I BIC dei modelli 1, 2 e 3 sono rispettivamente 1.068.443, 1.059.647
+e 1.058.550. Il miglioramento relativo del modello 3 rispetto al modello
+2 è 1.097 punti di BIC, a favore del RI-CLPM. Questi confronti
+riguardano il blocco iniziale di modelli sui due punteggi. Non si può
+sottrarre il BIC del modello 4 (che aggiunge covariate) da quello del
+modello 3 e attribuire il risultato alla qualità della dinamica senza
+controllare che le likelihood siano riferite allo stesso insieme di
+risposte.</p>
+<p><strong>Commento.</strong> Un CLPM con due lag può riprodurre parte
+della dipendenza che il CLPM a un lag non coglie. Il migliore fit del
+RI-CLPM è coerente con la rilevanza delle differenze stabili, ma non
+dimostra che queste siano l’unica causa del misfit precedente. Il
+confronto fra modelli 2 e 3 non è una semplice coppia annidata con tre
+restrizioni; i modelli impongono strutture temporali differenti. La
+combinazione di RMSEA, CFI, TLI, SRMR e BIC è più informativa di un
+singolo cutoff.</p>
+<h3 id="sec-7-10-5">7.10.5. I vincoli fra ondate sono sostenuti?</h3>
+<p>Nel blocco con covariate, gli autori confrontano il modello libero 4
+con i modelli vincolati. Questi sono i risultati dei test robusti
+riportati in Results (p. 4):</p>
+<div aria-label="Tabella scorrevole" class="tablewrap keep-table" role="region" tabindex="0"><table>
+<colgroup>
+<col style="width: 20%"/>
+<col style="width: 26%"/>
+<col style="width: 26%"/>
+<col style="width: 26%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Vincolo aggiunto</th>
+<th style="text-align: right;">Δχ² robusto</th>
+<th style="text-align: right;">Δdf</th>
+<th style="text-align: right;">p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Uguaglianza autoregressioni (mod. 5)</td>
+<td style="text-align: right;">601,3</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">&lt;0,01</td>
+</tr>
+<tr class="even">
+<td>Uguaglianza coefficienti delle covariate variabili (mod. 6)</td>
+<td style="text-align: right;">284,2</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">&lt;0,01</td>
+</tr>
+<tr class="odd">
+<td>Uguaglianza cross-lag nel tempo (mod. 7)</td>
+<td style="text-align: right;">12,5</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0,052</td>
+</tr>
+</tbody>
+</table></div>
+<p>Il modello 7 conserva autoregressioni libere e cross-lag costanti nel
+tempo. La tabella 1 riporta per i modelli 4 e 7 CFI 0,955 e 0,955, TLI
+0,940 e 0,941, RMSEA 0,025 e 0,025, SRMR 0,029 e 0,029. Il BIC scende da
+2.214.720 a 2.214.675.</p>
+<p><strong>Lettura critica.</strong> Il p = 0,052 è appena sopra 0,05,
+non prova una costanza sostanziale dei cross-lag. Rende ragionevole
+considerare il vincolo per parsimonia, insieme al fit, ma gli intervalli
+temporali differiscono. Sarebbe utile vedere le stime libere con i loro
+intervalli e contrasti, non soltanto il test omnibus. Il TLI è inoltre
+sotto 0,95, criterio dichiarato dagli autori. Il modello 8 impone anche
+l’uguaglianza fra direzioni: ha BIC 2.214.665, inferiore di 10 rispetto
+al modello 7. Il testo descrive il 7 come più parsimonioso e il BIC
+dell’8 come simile: la tabella mostra che l’8 è numericamente il più
+basso nel blocco 4–8. Questo non invalida il modello 7, ma sollecita una
+motivazione teorica per lasciare distinte le direzioni. Uguagliare
+coefficienti grezzi di costrutti differenti richiede di motivare l’unità
+di misura.</p>
+<div class="article-task">
+<p><strong>Esercizio.</strong> La differenza fra i χ² pubblicati dei
+modelli 7 e 4 è 3955,9 − 3948,7 = 7,2. Perché il test riportato vale
+12,5?</p>
+<details>
+<summary>
+Mostra il commento
+</summary>
+I χ² robusti hanno correzioni di scala specifiche del modello. Il test
+robusto di differenza non coincide in generale con la sottrazione degli
+indici. Senza fattori di correzione, likelihood e procedura esatta non
+possiamo riprodurlo.
+</details>
+</div>
+<h3 id="sec-7-10-6">7.10.6. Leggere le stime dei path e la loro
+precisione</h3>
+<div aria-label="Tabella scorrevole" class="tablewrap keep-table" role="region" tabindex="0"><table>
+<colgroup>
+<col style="width: 17%"/>
+<col style="width: 17%"/>
+<col style="width: 23%"/>
+<col style="width: 23%"/>
+<col style="width: 17%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Direzione</th>
+<th>Modello</th>
+<th style="text-align: right;">B</th>
+<th style="text-align: right;">SE</th>
+<th>IC 95% Wald*</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cognizione → depressione</td>
+<td>CLPM 2</td>
+<td style="text-align: right;">−0,071</td>
+<td style="text-align: right;">0,004</td>
+<td>[−0,079; −0,063]</td>
+</tr>
+<tr class="even">
+<td>Cognizione → depressione</td>
+<td>RI-CLPM 7</td>
+<td style="text-align: right;">−0,027</td>
+<td style="text-align: right;">0,008</td>
+<td>[−0,043; −0,011]</td>
+</tr>
+<tr class="odd">
+<td>Depressione → cognizione</td>
+<td>CLPM 2</td>
+<td style="text-align: right;">−0,038</td>
+<td style="text-align: right;">0,004</td>
+<td>[−0,046; −0,030]</td>
+</tr>
+<tr class="even">
+<td>Depressione → cognizione</td>
+<td>RI-CLPM 7</td>
+<td style="text-align: right;">−0,024</td>
+<td style="text-align: right;">0,005</td>
+<td>[−0,034; −0,014]</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>B e SE pubblicati in Results, p. 5. IC 95% calcolati qui come B ±
+1,96 SE dai valori arrotondati; non intervalli pubblicati. Coefficienti
+non standardizzati.</em></p>
+<figure class="figure" id="fig-6-10"><img alt="Confronto delle quattro stime cross-lag con intervalli di confidenza Wald" src="c7/article/crosslag_forest.png"/><figcaption>Figura 7.10. Cross-lag pubblicati nei modelli 2 e 7. IC 95% approssimati dai SE arrotondati. Specificazioni differenti: il grafico non rappresenta un test della differenza.</figcaption><a href="c7/article/crosslag_forest.png" target="_blank">Ingrandisci figura ↗</a></figure>
+<p>Una deviazione di cinque punti nella cognizione predice, nel modello
+7, una differenza di
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>×</mo><mrow><mo form="prefix" stretchy="true">(</mo><mi>−</mi><mn>0</mn><mo>,</mo><mn>027</mn><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mi>−</mi><mn>0</mn><mo>,</mo><mn>135</mn></mrow><annotation encoding="application/x-tex">5\times(-0,027)=-0,135</annotation></semantics></math>
+punti nella deviazione depressiva successiva, a parità degli altri
+predittori. Il calcolo rende concreta la scala di un effetto
+significativo. Non è una previsione individuale completa: occorrono
+anche gli altri coefficienti, la storia e l’incertezza predittiva. Non
+significa che un intervento che aumenta la cognizione di cinque punti
+riduca i sintomi di 0,135 punti.</p>
+<p>Il confronto 2 vs 7 non isola l’effetto della separazione
+between/within: il 7 ha covariate e una struttura lagged diversa dal 2.
+La riduzione assoluta delle stime è una descrizione dei risultati
+pubblicati, non una stima del bias del CLPM. Anche gli IC marginali non
+permettono da soli un test della differenza fra stime, ottenute sugli
+stessi dati. Richiedere modelli con struttura e covariate confrontabili
+e un contrasto appropriato per l’estimando. Il segno reciproco negativo
+indica che scarti cognitivi sopra il riferimento predicono scarti
+depressivi sotto il riferimento e viceversa. Non implica necessariamente
+un circolo vizioso nella vita di ogni partecipante.</p>
+<p>Il R² dei random intercept nel modello 7 è 41,7% (cognizione) e 15,8%
+(depressione); il R² within varia, rispettivamente, da 2,1 a 14,0% e da
+14,6 a 17,7% (Results, p. 5). I denominatori sono differenti: non si
+sommano queste percentuali. Le stime delle autoregressioni cognitive
+cambiano nel tempo, da circa −0,07 a 0,29: è un ulteriore motivo per non
+imporre una dinamica costante o usare una singola matrice per proiezioni
+di lungo periodo senza verifiche.</p>
+<h3 id="sec-7-10-7">7.10.7. Sottogruppi, sensibilità e giudizio
+finale</h3>
+<p>Nella tabella 4 (p. 6), per il cross-lag cognizione → depressione, B
+(SE) è −0,012 (0,014) nel gruppo urbano e −0,034 (0,010) nel gruppo
+rurale. Gli intervalli Wald approssimati sono [−0,039; 0,015] e [−0,054;
+−0,014]. Il risultato rurale esclude zero, quello urbano no. Ciò non
+dimostra che i due gruppi differiscano. A titolo didattico, assumendo
+indipendenza delle stime, il contrasto rurale − urbano è −0,022 con SE =
+0,0172 e IC circa [−0,056; 0,012]. È un calcolo condizionale a
+un’assunzione, non il test dell’articolo. Nel modello multigruppo
+effettivo si deve usare la covarianza delle stime o un test dei vincoli
+appropriato, verificando la comparabilità della misura e l’eventuale
+molteplicità dei test.</p>
+<div class="article-quote">
+<p><em>«The present study was not preregistered.»</em> — Fong et al.,
+Acknowledgements.</p>
+</div>
+<p><strong>Giudizio guidato.</strong> Punti di forza: grande panel,
+modelli alternativi espliciti, separazione delle componenti stabili,
+test dei vincoli e riconoscimento del problema del dropout. Da
+approfondire: verifica congiunta della misura, differenza tra
+intervalli, confronto dei path con specificazioni omogenee, selezione
+dovuta a mancata risposta e mortalità, test diretti dei contrasti fra
+gruppi. Gli autori menzionano un’analisi di sensibilità sui casi
+completi e discutono possibili meccanismi MNAR nelle Limitations;
+consultare i materiali supplementari per valutarne il dettaglio. Una
+complete-case analysis non dimostra MAR e non risolve il bias da
+mortalità. La mancata preregistrazione non rende automaticamente
+invalida la ricerca, ma rende più importante distinguere decisioni a
+priori da esplorazioni successive.</p>
+<p><strong>Conclusione proporzionata:</strong> i risultati sono
+compatibili con associazioni predittive negative reciproche fra
+deviazioni cognitive e depressive nell’arco delle ondate, condizionate
+al modello stimato. Non dimostrano l’efficacia di una specifica terapia,
+né una dinamica individuale universale. Il lettore deve motivare quali
+risultati trasferire alla clinica e quali nuove domande richiedono un
+disegno più fine.</p>
+</section><section class="chapter-section" id="griglia"><span class="eyebrow section-tag">Applicazione · Griglia operativa</span><h2>7.11.
+Griglia operativa per leggere un articolo longitudinale</h2>
+<p>Compila una riga per ciascun punto, distinguendo «riportato»,
+«parzialmente riportato», «non reperito» e «non applicabile». L’assenza
+nel testo non dimostra che un’analisi non sia stata eseguita.</p>
+<div aria-label="Tabella scorrevole" class="tablewrap" role="region" tabindex="0"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Dove cercare</th>
+<th>Cosa estrarre</th>
+<th>Quale giudizio formulare</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Metodo e flusso partecipanti</td>
+<td>N totale, N per wave, N completi, date, dropout</td>
+<td>Informazione e selezione adeguate alla domanda?</td>
+</tr>
+<tr class="even">
+<td>Misura</td>
+<td>Item, range, omega, test d’invarianza, errori correlati</td>
+<td>Il significato dei costrutti è comparabile?</td>
+</tr>
+<tr class="odd">
+<td>Diagramma e sintassi</td>
+<td>RI, loading unitari, varianze iniziali, path, residui,
+covariate</td>
+<td>Quale estimando e quali vincoli?</td>
+</tr>
+<tr class="even">
+<td>Stima</td>
+<td>ML/MLR/altro, trattamento dei mancanti, cluster, warning</td>
+<td>Soluzione ammissibile e precisa?</td>
+</tr>
+<tr class="odd">
+<td>Tabella fit</td>
+<td>χ², df, CFI/TLI, RMSEA con IC, SRMR, BIC</td>
+<td>Modelli comparabili? restrizioni verificabili?</td>
+</tr>
+<tr class="even">
+<td>Confronti</td>
+<td>Test robusti, Δdf, Δfit, vincoli temporali, alternative</td>
+<td>Parsimonia motivata? test al bordo appropriato?</td>
+</tr>
+<tr class="odd">
+<td>Parametri</td>
+<td>B, β, SE, IC, varianze RI, innovazioni, R² per tempo</td>
+<td>Quanto grande e quanto preciso è l’effetto?</td>
+</tr>
+<tr class="even">
+<td>Sensibilità</td>
+<td>Misura, trend, missing, covariate, lag, gruppi</td>
+<td>Cosa cambia se cambiano ipotesi ragionevoli?</td>
+</tr>
+<tr class="odd">
+<td>Discussione</td>
+<td>Popolazione, scala temporale, limiti causali</td>
+<td>Quale conclusione è effettivamente sostenuta?</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Attività finale.</strong> Redigi una scheda di una pagina
+sullo studio Fong et al. con una frase sulla domanda, una sul disegno,
+una sulla decomposizione, due risultati numerici con incertezza, un
+punto di forza, due limiti e una proposta verificabile. Non usare «X
+causa Y» come sinonimo di «X predice Y al tempo successivo».</p>
+</section><section class="chapter-section" id="verifica"><span class="eyebrow section-tag">Verifica · Mettersi alla prova</span><h2>7.12. Autovalutazione | Domande e risposte ragionate</h2><p class="small">Scegli una risposta: riceverai un commento ragionato. Il punteggio è locale, non una valutazione ufficiale.</p><p aria-live="polite" class="score" id="score"></p><fieldset class="question" data-correct="1" id="q1"><legend>1. Con equilibrio 10, valore attuale 14 e inerzia
+0,75, quale valore atteso dopo due passi?</legend><label class="choice"><input name="q1" type="radio" value="0"/><span>13,00</span></label><label class="choice"><input name="q1" type="radio" value="1"/><span>12,25</span></label><label class="choice"><input name="q1" type="radio" value="2"/><span>10,00</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mo>+</mo><mn>4</mn><mo>×</mo><mn>0</mn><mo>,</mo><msup><mn>75</mn><mn>2</mn></msup><mo>=</mo><mn>12</mn><mo>,</mo><mn>25</mn></mrow><annotation encoding="application/x-tex">10 + 4 \times 0,75^{2} = 12,25</annotation></semantics></math>,
+se le innovazioni future hanno media condizionale zero e i parametri
+restano costanti.</div></fieldset><fieldset class="question" data-correct="2" id="q2"><legend>2. Un coefficiente autoregressivo positivo implica
+crescita?</legend><label class="choice"><input name="q2" type="radio" value="0"/><span>Sì, ogni coefficiente positivo implica un trend crescente.</span></label><label class="choice"><input name="q2" type="radio" value="1"/><span>Sì, purché il coefficiente sia inferiore a 1.</span></label><label class="choice"><input name="q2" type="radio" value="2"/><span>No: persistenza delle deviazioni e crescita media sono distinte.</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong> No. La persistenza delle deviazioni
+e il cambiamento sistematico del livello medio sono distinti; possono
+coesistere.</div></fieldset><fieldset class="question" data-correct="0" id="q3"><legend>3. Che cosa significa un cross-lag
+ruminazione→depressione nel CLPM?</legend><label class="choice"><input name="q3" type="radio" value="0"/><span>Predizione della depressione successiva a parità di depressione precedente e degli altri predittori.</span></label><label class="choice"><input name="q3" type="radio" value="1"/><span>Una prova che la ruminazione causa la depressione.</span></label><label class="choice"><input name="q3" type="radio" value="2"/><span>Una stima necessariamente within-person.</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong> Predizione
+della depressione successiva a parità del punteggio precedente di
+depressione e degli altri predittori del modello. Non è automaticamente
+una relazione within né una prova causale.</div></fieldset><fieldset class="question" data-correct="1" id="q4"><legend>4. Perché un RI-CLPM può dare stime diverse dal
+CLPM?</legend><label class="choice"><input name="q4" type="radio" value="0"/><span>Perché il RI-CLPM usa solo le medie osservate.</span></label><label class="choice"><input name="q4" type="radio" value="1"/><span>Perché separa differenze stabili e deviazioni temporanee prima di collegarle nel tempo.</span></label><label class="choice"><input name="q4" type="radio" value="2"/><span>Perché impone sempre pendenze diverse per ogni persona.</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong> Perché rappresenta la variabilità
+stabile tra persone e collega nel tempo le deviazioni dal livello
+atteso. I coefficienti dei due modelli non sono necessariamente lo
+stesso parametro.</div></fieldset><fieldset class="question" data-correct="2" id="q5"><legend>5. Una persona risponde alle settimane 6, 9 e 11.
+Quante coppie lag-1 settimanali si ricavano da queste tre righe?</legend><label class="choice"><input name="q5" type="radio" value="0"/><span>Due, perché ci sono due coppie di righe consecutive.</span></label><label class="choice"><input name="q5" type="radio" value="1"/><span>Una, perché almeno una coppia è settimanale.</span></label><label class="choice"><input name="q5" type="radio" value="2"/><span>Nessuna: gli intervalli sono tre e due settimane.</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong> Nessuna: le distanze sono tre e due
+settimane. Una griglia settimanale rende espliciti i tempi non
+osservati.</div></fieldset><fieldset class="question" data-correct="1" id="q6"><legend>6. CFA separate con omega elevati a tutti i tempi dimostrano invarianza?</legend><label class="choice"><input name="q6" type="radio" value="0"/><span>Sì, dimostrano uguaglianza delle intercette.</span></label><label class="choice"><input name="q6" type="radio" value="1"/><span>No: occorre testare congiuntamente le restrizioni di misura.</span></label><label class="choice"><input name="q6" type="radio" value="2"/><span>Sì, se RMSEA è minore di 0,06.</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong> CFA separate valutano la struttura a ogni occasione. L’invarianza richiede un confronto congiunto dei loadings e, per le medie, delle intercette o soglie.</div></fieldset><fieldset class="question" data-correct="0" id="q7"><legend>7. Nel RI-CLPM bivariato a tre tempi non vincolato, quanti df di covarianza ci sono?</legend><label class="choice"><input name="q7" type="radio" value="0"/><span>1</span></label><label class="choice"><input name="q7" type="radio" value="1"/><span>4</span></label><label class="choice"><input name="q7" type="radio" value="2"/><span>21</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong> Ci sono 21 momenti di covarianza e 20 parametri. Il conteggio vale per la specificazione standard senza errore di misura esplicito, non prova da solo l’identificazione.</div></fieldset><fieldset class="question" data-correct="2" id="q8"><legend>8. Che cosa impone un vincolo sui cross-lag uguali nel tempo?</legend><label class="choice"><input name="q8" type="radio" value="0"/><span>Stazionarietà completa del processo.</span></label><label class="choice"><input name="q8" type="radio" value="1"/><span>Stessa velocità per anno anche con intervalli diversi.</span></label><label class="choice"><input name="q8" type="radio" value="2"/><span>Uguaglianza dei coefficienti discreti per transizione, non necessariamente stazionarietà.</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong> Occorrono anche una scala temporale comparabile e ipotesi su medie e covarianze per parlare di stazionarietà. Il modello 7 di Fong et al. mantiene autoregressioni diverse.</div></fieldset><fieldset class="question" data-correct="1" id="q9"><legend>9. Nel sistema del simulatore, con c=0,80 e autoregressioni 0,60, il processo è stabile?</legend><label class="choice"><input name="q9" type="radio" value="0"/><span>Sì, le due diagonali sono inferiori a 1.</span></label><label class="choice"><input name="q9" type="radio" value="1"/><span>No: il raggio spettrale è circa 1,129.</span></label><label class="choice"><input name="q9" type="radio" value="2"/><span>Sì, perché il cross-lag X→Y è 0,35.</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong> Il rinforzo reciproco può amplificare uno scostamento: il raggio spettrale è 0,60+√(0,35×0,80) ≈ 1,129.</div></fieldset><fieldset class="question" data-correct="0" id="q10"><legend>10. Nel modello di Fong et al., B = −0,027, SE = 0,008. Qual è l’IC 95% Wald approssimato?</legend><label class="choice"><input name="q10" type="radio" value="0"/><span>[−0,043; −0,011]</span></label><label class="choice"><input name="q10" type="radio" value="1"/><span>[−0,035; −0,019]</span></label><label class="choice"><input name="q10" type="radio" value="2"/><span>[0,011; 0,043]</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong> −0,027 ± 1,96×0,008 produce [−0,04268; −0,01132]. È un intervallo didattico calcolato da stime arrotondate.</div></fieldset><fieldset class="question" data-correct="2" id="q11"><legend>11. Nel gruppo urbano il cross-lag non è significativo, nel rurale sì. Che cosa concludiamo?</legend><label class="choice"><input name="q11" type="radio" value="0"/><span>La differenza fra gruppi è sicuramente significativa.</span></label><label class="choice"><input name="q11" type="radio" value="1"/><span>Il path urbano è esattamente nullo.</span></label><label class="choice"><input name="q11" type="radio" value="2"/><span>Serve un contrasto diretto fra gruppi.</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong> La differenza fra significatività non è un test della differenza. Servono un contrasto, la sua incertezza e scale confrontabili.</div></fieldset><fieldset class="question" data-correct="1" id="q12"><legend>12. Che cosa fa FIML se manca l’ondata centrale in un panel?</legend><label class="choice"><input name="q12" type="radio" value="0"/><span>Sostituisce le risposte mancanti con zero.</span></label><label class="choice"><input name="q12" type="radio" value="1"/><span>Usa la distribuzione marginale delle componenti osservate, sotto le assunzioni del modello.</span></label><label class="choice"><input name="q12" type="radio" value="2"/><span>Tratta le due ondate osservate come un solo passo.</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong> La verosimiglianza utilizza la sottomatrice dei momenti osservati. Il modello conserva il calendario originale; la validità dipende dalle assunzioni sulla mancanza e sulla specificazione.</div></fieldset><button class="secondary" id="quiz-reset">Azzera risposte</button></section><section class="chapter-section" id="schede"><span class="eyebrow section-tag">Livello 3 · Approfondire</span><h2>Schede di approfondimento |
+Livello 3</h2><p>Apri solo le schede che ti interessano: il percorso principale resta indipendente dagli approfondimenti.</p><details class="sheet" id="scheda-7a"><summary>Scheda 7.A. L’AR(1) e la persistenza a più passi</summary><div class="sheet-body"><p>Riprendiamo l’AR(1) con riferimento costante. Sia
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mi>t</mi></msub><mo>=</mo><msub><mi>Y</mi><mi>t</mi></msub><mo>−</mo><mi>μ</mi></mrow><annotation encoding="application/x-tex">z_{t} = Y_{t} - \mu</annotation></semantics></math>.
+Allora
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mi>t</mi></msub><mo>=</mo><mi>ϕ</mi><msub><mi>z</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>ε</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">z_{t} = \phi z_{t - 1} + \varepsilon_{t}</annotation></semantics></math>.
+Sostituendo ricorsivamente l’equazione nel tempo si ottiene:</p><p aria-label="Formula matematica" class="math-scroll" role="region" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mrow><mi>t</mi><mo>+</mo><mn>2</mn></mrow></msub><mo>=</mo><msup><mi>ϕ</mi><mn>2</mn></msup><msub><mi>z</mi><mi>t</mi></msub><mo>+</mo><mi>ϕ</mi><msub><mi>ε</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>ε</mi><mrow><mi>t</mi><mo>+</mo><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">z_{t + 2} = \phi^{2}z_{t} + \phi\varepsilon_{t + 1} + \varepsilon_{t + 2}</annotation></semantics></math></p><p>Più in generale, dopo k passi:</p><p aria-label="Formula matematica" class="math-scroll" role="region" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mrow><mi>t</mi><mo>+</mo><mi>k</mi></mrow></msub><mo>=</mo><msup><mi>ϕ</mi><mi>k</mi></msup><msub><mi>z</mi><mi>t</mi></msub><mo>+</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></munderover><msup><mi>ϕ</mi><mi>j</mi></msup><msub><mi>ε</mi><mrow><mi>t</mi><mo>+</mo><mi>k</mi><mo>−</mo><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">z_{t + k} = \phi^{k}z_{t} + \sum_{j = 0}^{k - 1}\phi^{j}\varepsilon_{t + k - j}</annotation></semantics></math></p><p>Se le innovazioni future hanno media condizionale zero, la previsione
+condizionata allo stato attuale è:</p><p aria-label="Formula matematica" class="math-scroll" role="region" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>z</mi><mrow><mi>t</mi><mo>+</mo><mi>k</mi></mrow></msub><mo>∣</mo><msub><mi>z</mi><mi>t</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><msup><mi>ϕ</mi><mi>k</mi></msup><msub><mi>z</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">E\left( z_{t + k} \mid z_{t} \right) = \phi^{k}z_{t}</annotation></semantics></math></p><p>È la logica della risposta attesa a una perturbazione: a parità del
+resto, dopo k passi rimane una frazione
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ϕ</mi><mi>k</mi></msup><annotation encoding="application/x-tex">\phi^{k}</annotation></semantics></math>
+dello scostamento iniziale. Il grafico della figura 7.2 ne è la
+rappresentazione. Con
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>ϕ</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0 &lt; \phi &lt; 1</annotation></semantics></math>,
+il tempo di dimezzamento (in passi, ammettendo un valore frazionario) si
+ricava risolvendo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>ϕ</mi><mi>k</mi></msup><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\phi^{k} = 1/2</annotation></semantics></math>:</p><p aria-label="Formula matematica" class="math-scroll" role="region" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msub><mo>=</mo><mfrac><mrow><mo>log</mo><mrow><mo form="prefix" stretchy="true">(</mo><mn>0</mn><mo>,</mo><mn>5</mn><mo form="postfix" stretchy="true">)</mo></mrow></mrow><mrow><mo>log</mo><mrow><mo form="prefix" stretchy="true">(</mo><mi>ϕ</mi><mo form="postfix" stretchy="true">)</mo></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">k_{1/2} = \frac{\log(0,5)}{\log(\phi)}</annotation></semantics></math></p><p>Per
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">\phi = 0,8</annotation></semantics></math>
+si ottengono circa 3,11 passi. Su una griglia discreta il primo passo
+intero con scostamento atteso inferiore alla metà è il quarto. Per
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\phi &lt; 0</annotation></semantics></math>
+si può considerare il decadimento dell’ampiezza con
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="true">|</mo><mi>ϕ</mi><mo form="postfix" stretchy="true">|</mo></mrow><annotation encoding="application/x-tex">|\phi|</annotation></semantics></math>,
+ma il segno oscilla.</p></div></details><details class="sheet" id="scheda-7b"><summary>Scheda 7.B. Equilibrio, stazionarietà e varianza</summary><div class="sheet-body"><p>Per l’AR(1) non centrato,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>t</mi></msub><mo>=</mo><mi>α</mi><mo>+</mo><mi>ϕ</mi><msub><mi>Y</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>ε</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">Y_{t} = \alpha + \phi Y_{t - 1} + \varepsilon_{t}</annotation></semantics></math>,
+se la media è costante e le innovazioni hanno media zero,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mi>α</mi><mo>+</mo><mi>ϕ</mi><mi>μ</mi></mrow><annotation encoding="application/x-tex">\mu = \alpha + \phi\mu</annotation></semantics></math>.
+Da cui:</p><p aria-label="Formula matematica" class="math-scroll" role="region" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mfrac><mi>α</mi><mrow><mn>1</mn><mo>−</mo><mi>ϕ</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\mu = \frac{\alpha}{1 - \phi}</annotation></semantics></math></p><p>Con
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo form="prefix" stretchy="true">|</mo><mi>ϕ</mi><mo form="postfix" stretchy="true">|</mo></mrow><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|\phi| &lt; 1</annotation></semantics></math>,
+innovazioni incorrelate con il passato, varianza costante
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>σ</mi><mi>ε</mi><mn>2</mn></msubsup><annotation encoding="application/x-tex">\sigma_{\varepsilon}^{2}</annotation></semantics></math>
+e condizioni iniziali stazionarie (o nel limite dopo il transitorio), il
+processo ha varianza costante. Infatti:</p><p aria-label="Formula matematica" class="math-scroll" role="region" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mi>a</mi><mi>r</mi><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>Y</mi><mi>t</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><msup><mi>ϕ</mi><mn>2</mn></msup><mi>V</mi><mi>a</mi><mi>r</mi><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>Y</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo form="postfix" stretchy="true">)</mo></mrow><mo>+</mo><msubsup><mi>σ</mi><mi>ε</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">Var\left( Y_{t} \right) = \phi^{2}Var\left( Y_{t - 1} \right) + \sigma_{\varepsilon}^{2}</annotation></semantics></math></p><p aria-label="Formula matematica" class="math-scroll" role="region" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mi>a</mi><mi>r</mi><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>Y</mi><mi>t</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mfrac><msubsup><mi>σ</mi><mi>ε</mi><mn>2</mn></msubsup><mrow><mn>1</mn><mo>−</mo><msup><mi>ϕ</mi><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">Var\left( Y_{t} \right) = \frac{\sigma_{\varepsilon}^{2}}{1 - \phi^{2}}</annotation></semantics></math></p><p>La varianza delle innovazioni non coincide con la varianza
+complessiva delle fluttuazioni. A parità di innovazioni, maggiore
+persistenza in valore assoluto comporta maggiore varianza stazionaria.
+Con
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\phi = 1</annotation></semantics></math>
+si ha una radice unitaria: la formula stazionaria non si applica. La
+stazionarietà debole richiede media e varianza costanti e autocovarianze
+dipendenti dal lag, non dal tempo assoluto.</p></div></details><details class="sheet" id="scheda-7c"><summary>Scheda 7.C. Autocorrelazione e contributo della variabilità between</summary><div class="sheet-body"><p>In un AR(1) stazionario, con innovazioni non correlate con il
+passato, l’autocovarianza a lag k è
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>k</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><msup><mi>ϕ</mi><mi>k</mi></msup><mi>γ</mi><mrow><mo form="prefix" stretchy="true">(</mo><mn>0</mn><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\gamma(k) = \phi^{k}\gamma(0)</annotation></semantics></math>;
+l’autocorrelazione è dunque
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>k</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mi>γ</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>k</mi><mo form="postfix" stretchy="true">)</mo></mrow><mi>/</mi><mi>γ</mi><mrow><mo form="prefix" stretchy="true">(</mo><mn>0</mn><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><msup><mi>ϕ</mi><mi>k</mi></msup></mrow><annotation encoding="application/x-tex">\rho(k) = \gamma(k)/\gamma(0) = \phi^{k}</annotation></semantics></math>.
+Nel caso univariato semplice il coefficiente a lag 1 coincide con
+l’autocorrelazione; non vale in generale per un coefficiente parziale in
+presenza di altri predittori.</p><p>Supponiamo ora che il punteggio osservato (centrato rispetto alla
+media generale) contenga una componente stabile
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>i</mi></msub><annotation encoding="application/x-tex">u_{i}</annotation></semantics></math>
+e una componente within
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><annotation encoding="application/x-tex">w_{it}</annotation></semantics></math>,
+indipendenti tra loro, con varianze rispettivamente
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>σ</mi><mi>B</mi><mn>2</mn></msubsup><annotation encoding="application/x-tex">\sigma_{B}^{2}</annotation></semantics></math>
+e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>σ</mi><mi>W</mi><mn>2</mn></msubsup><annotation encoding="application/x-tex">\sigma_{W}^{2}</annotation></semantics></math>.
+Per due tempi consecutivi, con within stazionario AR(1):</p><p aria-label="Formula matematica" class="math-scroll" role="region" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>o</mi><mi>v</mi><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>Y</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>,</mo><msub><mi>Y</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><msubsup><mi>σ</mi><mi>B</mi><mn>2</mn></msubsup><mo>+</mo><msub><mi>ϕ</mi><mi>W</mi></msub><msubsup><mi>σ</mi><mi>W</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">Cov\left( Y_{it},Y_{i,t - 1} \right) = \sigma_{B}^{2} + \phi_{W}\sigma_{W}^{2}</annotation></semantics></math></p><p aria-label="Formula matematica" class="math-scroll" role="region" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mrow><mi>o</mi><mi>b</mi><mi>s</mi></mrow></msub><mrow><mo form="prefix" stretchy="true">(</mo><mn>1</mn><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mfrac><mrow><msubsup><mi>σ</mi><mi>B</mi><mn>2</mn></msubsup><mo>+</mo><msub><mi>ϕ</mi><mi>W</mi></msub><msubsup><mi>σ</mi><mi>W</mi><mn>2</mn></msubsup></mrow><mrow><msubsup><mi>σ</mi><mi>B</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>σ</mi><mi>W</mi><mn>2</mn></msubsup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\rho_{obs}(1) = \frac{\sigma_{B}^{2} + \phi_{W}\sigma_{W}^{2}}{\sigma_{B}^{2} + \sigma_{W}^{2}}</annotation></semantics></math></p><p>Con ICC definito come rapporto tra varianza between e totale
+(capitolo 3):</p><p aria-label="Formula matematica" class="math-scroll" role="region" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mrow><mi>o</mi><mi>b</mi><mi>s</mi></mrow></msub><mrow><mo form="prefix" stretchy="true">(</mo><mn>1</mn><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mi>I</mi><mi>C</mi><mi>C</mi><mo>+</mo><mrow><mo form="prefix" stretchy="true">(</mo><mn>1</mn><mo>−</mo><mi>I</mi><mi>C</mi><mi>C</mi><mo form="postfix" stretchy="true">)</mo></mrow><msub><mi>ϕ</mi><mi>W</mi></msub></mrow><annotation encoding="application/x-tex">\rho_{obs}(1) = ICC + (1 - ICC)\phi_{W}</annotation></semantics></math></p><p>Se ICC = 0,90 e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mi>W</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\phi_{W} = 0</annotation></semantics></math>,
+la correlazione osservata è 0,90. Se ICC = 0,60 e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mi>W</mi></msub><mo>=</mo><mn>0</mn><mo>,</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">\phi_{W} = 0,20</annotation></semantics></math>,
+è 0,68. È una derivazione per questo modello univariato semplificato,
+non una formula generale per correggere i coefficienti del CLPM. Con più
+predittori e covarianze tra tratti, le relazioni parziali risultano più
+complesse. Con l’errore di misura cambia ulteriormente la relazione
+osservata.</p></div></details><details class="sheet" id="scheda-7d"><summary>Scheda 7.D. Il CLPM come sistema di equazioni</summary><div class="sheet-body"><p>Per X e Y a tre tempi, nel modello a coefficienti uguali per ogni
+intervallo e con medie modellate, definiamo il vettore dei punteggi
+centrati
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐳</mi><mi>t</mi></msub><mo>=</mo><msup><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>X</mi><mi>t</mi></msub><mo>−</mo><msub><mi>μ</mi><mrow><mi>X</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>,</mo><mspace width="0.333em"></mspace><msub><mi>Y</mi><mi>t</mi></msub><mo>−</mo><msub><mi>μ</mi><mrow><mi>Y</mi><mo>,</mo><mi>t</mi></mrow></msub><mo form="postfix" stretchy="true">)</mo></mrow><mi>⊤</mi></msup></mrow><annotation encoding="application/x-tex">\mathbf{z}_{t} = \left( X_{t} - \mu_{X,t},\mspace{6mu} Y_{t} - \mu_{Y,t} \right)^{\top}</annotation></semantics></math>.
+La forma matriciale è:</p><p aria-label="Formula matematica" class="math-scroll" role="region" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐳</mi><mi>t</mi></msub><mo>=</mo><mi>𝐀</mi><msub><mi>𝐳</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>𝛆</mi><mi>t</mi></msub><mo>,</mo><mspace width="1.0em"></mspace><mspace width="1.0em"></mspace><mi>𝐀</mi><mo>=</mo><mrow><mo form="prefix" stretchy="true">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>ϕ</mi><mi>X</mi></msub></mtd><mtd columnalign="center" style="text-align: center"><msub><mi>β</mi><mrow><mi>X</mi><mi>Y</mi></mrow></msub></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>β</mi><mrow><mi>Y</mi><mi>X</mi></mrow></msub></mtd><mtd columnalign="center" style="text-align: center"><msub><mi>ϕ</mi><mi>Y</mi></msub></mtd></mtr></mtable><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{z}_{t} = \mathbf{A}\mathbf{z}_{t - 1} + \mathbf{\varepsilon}_{t},\quad\quad\mathbf{A} = \begin{pmatrix}
+\phi_{X} &amp; \beta_{XY} \\
+\beta_{YX} &amp; \phi_{Y}
+\end{pmatrix}</annotation></semantics></math></p><p>La diagonale contiene le autoregressioni; fuori diagonale troviamo i
+cross-lag. Le colonne indicano le variabili predittive, le righe quelle
+predette. Se le innovazioni sono incorrelate con il passato, indicando
+con
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝐐</mi><mi>t</mi></msub><annotation encoding="application/x-tex">\mathbf{Q}_{t}</annotation></semantics></math>
+la loro matrice di covarianza e con
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝐒</mi><mi>t</mi></msub><annotation encoding="application/x-tex">\mathbf{S}_{t}</annotation></semantics></math>
+la matrice di covarianza dei punteggi al tempo t, allora:</p><p aria-label="Formula matematica" class="math-scroll" role="region" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐒</mi><mi>t</mi></msub><mo>=</mo><mi>𝐀</mi><msub><mi>𝐒</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><msup><mi>𝐀</mi><mi>⊤</mi></msup><mo>+</mo><msub><mi>𝐐</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">\mathbf{S}_{t} = \mathbf{A}\mathbf{S}_{t - 1}\mathbf{A}^{\top} + \mathbf{Q}_{t}</annotation></semantics></math></p><p>Il modello implica anche covarianze tra occasioni:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>o</mi><mi>v</mi><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>𝐳</mi><mi>t</mi></msub><mo>,</mo><msub><mi>𝐳</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mi>𝐀</mi><msub><mi>𝐒</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">Cov\left( \mathbf{z}_{t},\mathbf{z}_{t - 1} \right) = \mathbf{A}\mathbf{S}_{t - 1}</annotation></semantics></math>.
+Come nel capitolo 2, la stima confronta le covarianze implicate con
+quelle osservate. L’algebra ricomparirà nei modelli dinamici; qui i
+punteggi non sono ancora scomposti in tratti e deviazioni.</p></div></details><details class="sheet" id="scheda-7e"><summary>Scheda 7.E. Il RI-CLPM: specificazione essenziale</summary><div class="sheet-body"><p>Riprendiamo la decomposizione del paragrafo 7.6. Definiamo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐰</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>=</mo><msup><mrow><mo form="prefix" stretchy="true">(</mo><mi>w</mi><msub><mi>X</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>,</mo><mi>w</mi><msub><mi>Y</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo form="postfix" stretchy="true">)</mo></mrow><mi>⊤</mi></msup></mrow><annotation encoding="application/x-tex">\mathbf{w}_{it} = \left( wX_{it},wY_{it} \right)^{\top}</annotation></semantics></math>.
+L’equazione dinamica viene specificata sulle deviazioni, non sui
+punteggi osservati:</p><p aria-label="Formula matematica" class="math-scroll" role="region" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo form="prefix" stretchy="true">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>w</mi><msub><mi>X</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>w</mi><msub><mi>Y</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub></mtd></mtr></mtable><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mrow><mo form="prefix" stretchy="true">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><msubsup><mi>ϕ</mi><mi>X</mi><mi>W</mi></msubsup></mtd><mtd columnalign="center" style="text-align: center"><msubsup><mi>β</mi><mrow><mi>X</mi><mi>Y</mi></mrow><mi>W</mi></msubsup></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msubsup><mi>β</mi><mrow><mi>Y</mi><mi>X</mi></mrow><mi>W</mi></msubsup></mtd><mtd columnalign="center" style="text-align: center"><msubsup><mi>ϕ</mi><mi>Y</mi><mi>W</mi></msubsup></mtd></mtr></mtable><mo form="postfix" stretchy="true">)</mo></mrow><mrow><mo form="prefix" stretchy="true">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>w</mi><msub><mi>X</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>w</mi><msub><mi>Y</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mtd></mtr></mtable><mo form="postfix" stretchy="true">)</mo></mrow><mo>+</mo><mrow><mo form="prefix" stretchy="true">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>ζ</mi><mrow><mi>X</mi><mo>,</mo><mi>i</mi><mi>t</mi></mrow></msub></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>ζ</mi><mrow><mi>Y</mi><mo>,</mo><mi>i</mi><mi>t</mi></mrow></msub></mtd></mtr></mtable><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\begin{pmatrix}
+wX_{it} \\
+wY_{it}
+\end{pmatrix} = \begin{pmatrix}
+\phi_{X}^{W} &amp; \beta_{XY}^{W} \\
+\beta_{YX}^{W} &amp; \phi_{Y}^{W}
+\end{pmatrix}\begin{pmatrix}
+wX_{i,t - 1} \\
+wY_{i,t - 1}
+\end{pmatrix} + \begin{pmatrix}
+\zeta_{X,it} \\
+\zeta_{Y,it}
+\end{pmatrix}</annotation></semantics></math></p><p>La parte between comprende le varianze dei due random intercept e la
+loro covarianza. Nella specificazione di base i random intercept sono
+incorrelati con le deviazioni iniziali e con le innovazioni successive.
+La parte within comprende le varianze e covarianza iniziali, i path
+lagged e le varianze/covarianze delle innovazioni. Il modello usuale a
+indicatori singoli fissa a zero le varianze residue dei punteggi
+osservati, perché ogni punteggio viene decomposto esattamente in
+intercetta media, componente stabile e deviazione. Se aggiungiamo errore
+di misura, occorrono ulteriori informazioni o vincoli.</p><figure class="figure" id="fig-6-8"><img alt="Figura 7.8. Decomposizione di X a tre occasioni: tutti i loading sono fissati a 1. In modo analogo si costruisce RIy; i due random intercept possono covariare. Medie, varianze e path within (figura 7.6) sono omessi." loading="lazy" src="c7/media/rId67.png"/><figcaption>Figura 7.8. Decomposizione di X a tre occasioni: tutti i loading sono fissati a 1. In modo analogo si costruisce RIy; i due random intercept possono covariare. Medie, varianze e path within (figura 7.6) sono omessi.</figcaption><a class="zoom" href="c7/media/rId67.png" rel="noopener" target="_blank">Ingrandisci figura ↗</a></figure><h3 id="traduzione-illustrativa-della-decomposizione-in-lavaan">Traduzione
+illustrativa della decomposizione in lavaan</h3><button class="secondary copy" type="button">Copia codice</button><pre><code>RIx =~ 1*X1 + 1*X2 + 1*X3
+RIy =~ 1*Y1 + 1*Y2 + 1*Y3
+wx1 =~ 1*X1; wx2 =~ 1*X2; wx3 =~ 1*X3
+wy1 =~ 1*Y1; wy2 =~ 1*Y2; wy3 =~ 1*Y3
+X1 ~~ 0*X1; X2 ~~ 0*X2; X3 ~~ 0*X3
+Y1 ~~ 0*Y1; Y2 ~~ 0*Y2; Y3 ~~ 0*Y3
+RIx ~~ RIy; wx1 ~~ wy1
+RIx ~~ 0*wx1 + 0*wy1; RIy ~~ 0*wx1 + 0*wy1
+wx2 ~ wx1 + wy1; wy2 ~ wx1 + wy1
+wx3 ~ wx2 + wy2; wy3 ~ wx2 + wy2
+wx2 ~~ wy2; wx3 ~~ wy3</code></pre><p>Questo frammento mostra la logica della specificazione, da completare
+con impostazioni di stima, medie, varianze e vincoli appropriati (in
+particolare disattivare covarianze automatiche indesiderate). I loading
+unitari dei random intercept li collegano a tutti i tempi. Non
+confondiamo questa decomposizione latente con il calcolo manuale delle
+medie personali. I path possono essere liberi o vincolati uguali nel
+tempo secondo la domanda. Non è stato applicato ai dati Bailón: un panel
+a occasioni comuni e dati intensivi irregolari richiedono scelte
+diverse.</p></div></details><details class="sheet" id="scheda-7f"><summary>Scheda
+7.F. Identificazione e covarianze implicate nel panel</summary><div class="sheet-body">
+<p><strong>Obiettivo:</strong> comprendere che cosa il modello impone
+alla matrice delle covarianze e perché un confronto può richiedere una
+distribuzione non standard.</p>
+<p>Riprendiamo la decomposizione del § 7.6 in forma vettoriale, per due
+variabili:</p>
+<p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐲</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>=</mo><msub><mi>𝛍</mi><mi>t</mi></msub><mo>+</mo><msub><mi>𝐫</mi><mi>i</mi></msub><mo>+</mo><msub><mi>𝐰</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>𝐰</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>=</mo><msub><mi>𝐀</mi><mi>t</mi></msub><msub><mi>𝐰</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>𝛇</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbf y_{it}=\boldsymbol\mu_t+\mathbf r_i+\mathbf w_{it},\qquad \mathbf w_{it}=\mathbf A_t\mathbf w_{i,t-1}+\boldsymbol\zeta_{it}.</annotation></semantics></math></div></p>
+<p>Qui
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐫</mi><mi>i</mi></msub><mo>=</mo><msup><mrow><mo form="prefix" stretchy="true">(</mo><mi>R</mi><msub><mi>I</mi><mrow><mi>X</mi><mi>i</mi></mrow></msub><mo>,</mo><mi>R</mi><msub><mi>I</mi><mrow><mi>Y</mi><mi>i</mi></mrow></msub><mo form="postfix" stretchy="true">)</mo></mrow><mi>⊤</mi></msup></mrow><annotation encoding="application/x-tex">\mathbf r_i=(RI_{Xi},RI_{Yi})^\top</annotation></semantics></math>,
+con matrice di covarianza
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝐆</mi><annotation encoding="application/x-tex">\mathbf G</annotation></semantics></math>;
+poniamo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐏</mi><mi>t</mi></msub><mo>=</mo><mo>Var</mo><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>𝐰</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf P_t=\operatorname{Var}(\mathbf w_{it})</annotation></semantics></math>
+e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐐</mi><mi>t</mi></msub><mo>=</mo><mo>Var</mo><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>𝛇</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf Q_t=\operatorname{Var}(\boldsymbol\zeta_{it})</annotation></semantics></math>.
+Assumiamo intercetti casuali incorrelati con tutte le componenti within,
+innovazioni incorrelate con la storia e con i random intercept, assenza
+di errore di misura esplicito. Le medie per tempo sono libere. Dalle
+proprietà delle covarianze:</p>
+<p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐏</mi><mi>t</mi></msub><mo>=</mo><msub><mi>𝐀</mi><mi>t</mi></msub><msub><mi>𝐏</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><msubsup><mi>𝐀</mi><mi>t</mi><mi>⊤</mi></msubsup><mo>+</mo><msub><mi>𝐐</mi><mi>t</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbf P_t=\mathbf A_t\mathbf P_{t-1}\mathbf A_t^\top+\mathbf Q_t.</annotation></semantics></math></div></p>
+<p>Per
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>&gt;</mo><mi>s</mi></mrow><annotation encoding="application/x-tex">t&gt;s</annotation></semantics></math>
+poniamo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐌</mi><mrow><mi>t</mi><mo>,</mo><mi>s</mi></mrow></msub><mo>=</mo><msub><mi>𝐀</mi><mi>t</mi></msub><msub><mi>𝐀</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mi>⋯</mi><msub><mi>𝐀</mi><mrow><mi>s</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">\mathbf M_{t,s}=\mathbf A_t\mathbf A_{t-1}\cdots\mathbf A_{s+1}</annotation></semantics></math>.
+Iterando l’equazione e sfruttando l’ortogonalità delle innovazioni
+future con la storia,</p>
+<p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Cov</mo><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>𝐰</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>,</mo><msub><mi>𝐰</mi><mrow><mi>i</mi><mi>s</mi></mrow></msub><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><msub><mi>𝐌</mi><mrow><mi>t</mi><mo>,</mo><mi>s</mi></mrow></msub><msub><mi>𝐏</mi><mi>s</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\operatorname{Cov}(\mathbf w_{it},\mathbf w_{is})=\mathbf M_{t,s}\mathbf P_s.</annotation></semantics></math></div></p>
+<p>La matrice di covarianza osservata è quindi a blocchi:</p>
+<p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝚺</mi><mrow><mi>t</mi><mi>t</mi></mrow></msub><mo>=</mo><mi>𝐆</mi><mo>+</mo><msub><mi>𝐏</mi><mi>t</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>𝚺</mi><mrow><mi>t</mi><mi>s</mi></mrow></msub><mo>=</mo><mi>𝐆</mi><mo>+</mo><msub><mi>𝐌</mi><mrow><mi>t</mi><mo>,</mo><mi>s</mi></mrow></msub><msub><mi>𝐏</mi><mi>s</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\boldsymbol\Sigma_{tt}=\mathbf G+\mathbf P_t,\qquad \boldsymbol\Sigma_{ts}=\mathbf G+\mathbf M_{t,s}\mathbf P_s.</annotation></semantics></math></div></p>
+<p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝚺</mi><mrow><mi>s</mi><mi>t</mi></mrow></msub><mo>=</mo><msubsup><mi>𝚺</mi><mrow><mi>t</mi><mi>s</mi></mrow><mi>⊤</mi></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">\boldsymbol\Sigma_{st}=\boldsymbol\Sigma_{ts}^\top.</annotation></semantics></math></div></p>
+<p>Ogni blocco di covarianza tra tempi contiene
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝐆</mi><annotation encoding="application/x-tex">\mathbf G</annotation></semantics></math>,
+anche quando le deviazioni within diventano poco correlate. Nel caso
+scalare stazionario,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Cov</mo><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>Y</mi><mi>t</mi></msub><mo>,</mo><msub><mi>Y</mi><mrow><mi>t</mi><mo>−</mo><mi>k</mi></mrow></msub><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><msubsup><mi>σ</mi><mi>B</mi><mn>2</mn></msubsup><mo>+</mo><msup><mi>ϕ</mi><mi>k</mi></msup><msubsup><mi>σ</mi><mi>W</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">\operatorname{Cov}(Y_t,Y_{t-k})=\sigma_B^2+\phi^k\sigma_W^2</annotation></semantics></math>
+e, dividendo per la varianza totale, si ritrova la formula della <a href="#scheda-7c">scheda 7.C</a>. Per
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">\phi=0,5</annotation></semantics></math>,
+ICC = 0,6, la correlazione a lag 1 è 0,8 e quella a lag 2 è 0,7; a lag
+molto lungo tende a 0,6. Questo esempio spiega come il modello
+identifichi una componente persistente sfruttando le covarianze a più
+tempi, non semplicemente sottraendo la media campionaria personale.</p>
+<h4 id="conteggio-dei-momenti">Conteggio dei momenti</h4>
+<p>Per T occasioni comuni e p=2 variabili per tempo, il vettore wide ha
+dimensione
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>T</mi></mrow><annotation encoding="application/x-tex">2T</annotation></semantics></math>.
+I momenti distinti di covarianza sono
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>T</mi><mrow><mo form="prefix" stretchy="true">(</mo><mn>2</mn><mi>T</mi><mo>+</mo><mn>1</mn><mo form="postfix" stretchy="true">)</mo></mrow><mi>/</mi><mn>2</mn><mo>=</mo><mi>T</mi><mrow><mo form="prefix" stretchy="true">(</mo><mn>2</mn><mi>T</mi><mo>+</mo><mn>1</mn><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">2T(2T+1)/2=T(2T+1)</annotation></semantics></math>.
+Nel CLPM AR(1) non vincolato abbiamo 3 momenti iniziali, 4 path per
+transizione, 3 momenti delle innovazioni per transizione:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mi>C</mi></msub><mo>=</mo><mn>3</mn><mo>+</mo><mn>7</mn><mrow><mo form="prefix" stretchy="true">(</mo><mi>T</mi><mo>−</mo><mn>1</mn><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mn>7</mn><mi>T</mi><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">k_C=3+7(T-1)=7T-4</annotation></semantics></math>.
+Nel RI-CLPM si aggiungono 3 momenti di
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝐆</mi><annotation encoding="application/x-tex">\mathbf G</annotation></semantics></math>,
+quindi
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mi>R</mi></msub><mo>=</mo><mn>7</mn><mi>T</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k_R=7T-1</annotation></semantics></math>.
+Medie osservate libere non cambiano la differenza momenti-parametri.
+Queste espressioni non valgono in presenza di altri vincoli o
+parametri.</p>
+<div aria-label="Tabella scorrevole" class="tablewrap" role="region" tabindex="0"><table style="width:100%;">
+<colgroup>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">T</th>
+<th style="text-align: right;">Momenti cov.</th>
+<th style="text-align: right;">Parametri CLPM</th>
+<th style="text-align: right;">df CLPM</th>
+<th style="text-align: right;">Parametri RI-CLPM</th>
+<th style="text-align: right;">df RI-CLPM</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">−3</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">21</td>
+</tr>
+</tbody>
+</table></div>
+<p>Il rango della Jacobiana dei momenti implicati rispetto ai parametri
+deve essere pieno nelle condizioni di identificazione locale regolare
+(capitolo 2). Un conteggio non negativo è necessario, ma non
+sufficiente; alcune configurazioni degeneri producono identificazione
+debole, per esempio assenza di variabilità within. A T=2 servono
+ulteriori ipotesi per il RI-CLPM; a T=3 c’è pochissimo margine per
+verificare le restrizioni.</p>
+<h4 id="test-al-bordo">Test al bordo</h4>
+<p>La matrice
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝐆</mi><annotation encoding="application/x-tex">\mathbf G</annotation></semantics></math>
+deve essere semidefinita positiva:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mrow><mi>X</mi><mi>X</mi></mrow></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g_{XX}\geq 0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mrow><mi>Y</mi><mi>Y</mi></mrow></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g_{YY}\geq 0</annotation></semantics></math>
+e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>g</mi><mrow><mi>X</mi><mi>Y</mi></mrow><mn>2</mn></msubsup><mo>≤</mo><msub><mi>g</mi><mrow><mi>X</mi><mi>X</mi></mrow></msub><msub><mi>g</mi><mrow><mi>Y</mi><mi>Y</mi></mrow></msub></mrow><annotation encoding="application/x-tex">g_{XY}^2\leq g_{XX}g_{YY}</annotation></semantics></math>.
+Sotto l’ipotesi
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐆</mi><mo>=</mo><mn>𝟎</mn></mrow><annotation encoding="application/x-tex">\mathbf G=\mathbf 0</annotation></semantics></math>,
+le due varianze sono sul bordo e la covarianza è necessariamente nulla.
+Le condizioni usuali per il teorema di Wilks non sono garantite. Una
+miscela di distribuzioni chi-quadrato può essere appropriata sotto
+ipotesi specifiche; i pesi dipendono dalla geometria del vincolo e dalla
+matrice di informazione. Non sostituire automaticamente il test con una
+miscela 50/50, che riguarda un caso più semplice. Un bootstrap
+parametrico sotto il modello nullo simula dataset con quel disegno,
+rifitta entrambi i modelli e costruisce una distribuzione empirica della
+statistica, monitorando soluzioni non convergenti. Il materiale di
+Mulder e Hamaker offre codice per confronti al bordo: <a href="https://jeroendmulder.github.io/RI-CLPM/">sito
+metodologico</a>.</p>
+</div></details><details class="sheet" id="scheda-7g"><summary>Scheda
+7.G. Invarianza, errore di misura e significato dei coefficienti</summary><div class="sheet-body">
+<p>Sia
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐲</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>=</mo><msub><mi>𝛎</mi><mi>t</mi></msub><mo>+</mo><msub><mi>𝚲</mi><mi>t</mi></msub><msub><mi>𝛈</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>+</mo><msub><mi>𝛜</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\mathbf y_{it}=\boldsymbol\nu_t+\boldsymbol\Lambda_t\boldsymbol\eta_{it}+\boldsymbol\epsilon_{it}</annotation></semantics></math>
+un modello di misura a indicatori continui con
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Cov</mo><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>𝛈</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>,</mo><msub><mi>𝛜</mi><mrow><mi>i</mi><mi>s</mi></mrow></msub><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\operatorname{Cov}(\boldsymbol\eta_{it},\boldsymbol\epsilon_{is})=0</annotation></semantics></math>
+per tutti i tempi. Allora</p>
+<p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>𝐲</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><msub><mi>𝛎</mi><mi>t</mi></msub><mo>+</mo><msub><mi>𝚲</mi><mi>t</mi></msub><msub><mi>𝛋</mi><mi>t</mi></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">E(\mathbf y_{it})=\boldsymbol\nu_t+\boldsymbol\Lambda_t\boldsymbol\kappa_t,</annotation></semantics></math></div></p>
+<p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Cov</mo><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>𝐲</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>,</mo><msub><mi>𝐲</mi><mrow><mi>i</mi><mi>s</mi></mrow></msub><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><msub><mi>𝚲</mi><mi>t</mi></msub><msub><mi>𝚽</mi><mrow><mi>t</mi><mi>s</mi></mrow></msub><msubsup><mi>𝚲</mi><mi>s</mi><mi>⊤</mi></msubsup><mo>+</mo><msub><mi>𝚯</mi><mrow><mi>t</mi><mi>s</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\operatorname{Cov}(\mathbf y_{it},\mathbf y_{is})=\boldsymbol\Lambda_t\boldsymbol\Phi_{ts}\boldsymbol\Lambda_s^\top+\boldsymbol\Theta_{ts}.</annotation></semantics></math></div></p>
+<p>Qui
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝛋</mi><mi>t</mi></msub><mo>=</mo><mi>E</mi><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>𝛈</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\boldsymbol\kappa_t=E(\boldsymbol\eta_{it})</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝚽</mi><mrow><mi>t</mi><mi>s</mi></mrow></msub><mo>=</mo><mo>Cov</mo><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>𝛈</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>,</mo><msub><mi>𝛈</mi><mrow><mi>i</mi><mi>s</mi></mrow></msub><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\boldsymbol\Phi_{ts}=\operatorname{Cov}(\boldsymbol\eta_{it},\boldsymbol\eta_{is})</annotation></semantics></math>
+e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝚯</mi><mrow><mi>t</mi><mi>s</mi></mrow></msub><mo>=</mo><mo>Cov</mo><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>𝛜</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>,</mo><msub><mi>𝛜</mi><mrow><mi>i</mi><mi>s</mi></mrow></msub><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\boldsymbol\Theta_{ts}=\operatorname{Cov}(\boldsymbol\epsilon_{it},\boldsymbol\epsilon_{is})</annotation></semantics></math>.
+Con loadings invarianti
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝚲</mi><mi>t</mi></msub><mo>=</mo><mi>𝚲</mi></mrow><annotation encoding="application/x-tex">\boldsymbol\Lambda_t=\boldsymbol\Lambda</annotation></semantics></math>,
+la differenza media è</p>
+<p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>𝐲</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo form="postfix" stretchy="true">)</mo></mrow><mo>−</mo><mi>E</mi><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>𝐲</mi><mrow><mi>i</mi><mi>s</mi></mrow></msub><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>𝛎</mi><mi>t</mi></msub><mo>−</mo><msub><mi>𝛎</mi><mi>s</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow><mo>+</mo><mi>𝚲</mi><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>𝛋</mi><mi>t</mi></msub><mo>−</mo><msub><mi>𝛋</mi><mi>s</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">E(\mathbf y_{it})-E(\mathbf y_{is})=(\boldsymbol\nu_t-\boldsymbol\nu_s)+\boldsymbol\Lambda(\boldsymbol\kappa_t-\boldsymbol\kappa_s).</annotation></semantics></math></div></p>
+<p>L’invarianza scalare annulla il primo termine. Se invece cambiano
+anche i loadings, la differenza contiene un ulteriore contributo della
+misura. Per identificare le medie fattoriali si fissa un riferimento
+(per esempio zero a T1 e media libera ai tempi successivi nel modello
+scalare), oltre ai vincoli di scala fattoriale. Non fissare tutte le
+medie latenti a zero e simultaneamente aspettarsi una stima delle
+differenze di livello latente. Una struttura a indicatori multipli può
+quindi usare vincoli di misura e covarianze residue teoricamente
+motivati per distinguere dinamica latente e persistenza specifica
+dell’item.</p>
+<h4 id="la-dinamica-cambia-se-cambia-lunità-di-misura">La dinamica
+cambia se cambia l’unità di misura</h4>
+<p>Consideriamo una dinamica centrata
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝛈</mi><mi>t</mi></msub><mo>=</mo><mi>𝐀</mi><msub><mi>𝛈</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>𝐮</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">\boldsymbol\eta_t=\mathbf A\boldsymbol\eta_{t-1}+\mathbf u_t</annotation></semantics></math>.
+Se riscalo le variabili a ogni occasione con una matrice diagonale
+invertibile
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝐃</mi><mi>t</mi></msub><annotation encoding="application/x-tex">\mathbf D_t</annotation></semantics></math>,
+ponendo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>𝛈</mi><mi>t</mi><mo>*</mo></msubsup><mo>=</mo><msub><mi>𝐃</mi><mi>t</mi></msub><msub><mi>𝛈</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">\boldsymbol\eta_t^*=\mathbf D_t\boldsymbol\eta_t</annotation></semantics></math>,
+ottengo</p>
+<p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>𝐀</mi><mi>t</mi><mo>*</mo></msubsup><mo>=</mo><msub><mi>𝐃</mi><mi>t</mi></msub><mi>𝐀</mi><msubsup><mi>𝐃</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbf A_t^*=\mathbf D_t\mathbf A\mathbf D_{t-1}^{-1}.</annotation></semantics></math></div></p>
+<p>Con una sola variabile e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>60</mn></mrow><annotation encoding="application/x-tex">\phi=0,60</annotation></semantics></math>,
+se il punteggio viene espresso in unità raddoppiate a T2 e non a T1, la
+pendenza in quelle unità diventa 1,20. Non è cambiata la dinamica
+sottostante. Anche la standardizzazione produce cambiamenti analoghi
+quando le SD differiscono fra tempi: per la direzione X→Y,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>β</mi><mrow><mi>Y</mi><mi>X</mi><mo>,</mo><mi>t</mi></mrow><mo>*</mo></msubsup><mo>=</mo><msub><mi>b</mi><mrow><mi>Y</mi><mi>X</mi><mo>,</mo><mi>t</mi></mrow></msub><mspace width="0.167em"></mspace><mi>S</mi><mi>D</mi><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>X</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo form="postfix" stretchy="true">)</mo></mrow><mi>/</mi><mi>S</mi><mi>D</mi><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>Y</mi><mi>t</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\beta_{YX,t}^*=b_{YX,t}\,SD(X_{t-1})/SD(Y_t)</annotation></semantics></math>.
+In un RI-CLPM le SD da usare per la standardizzazione within sono quelle
+delle deviazioni latenti corrispondenti. L’uguaglianza delle stime
+standardizzate è una restrizione diversa da quella sui coefficienti
+grezzi.</p>
+<h4 id="attenuazione-e-dipendenza-residua">Attenuazione e dipendenza
+residua</h4>
+<p>Supponiamo un processo scalare stazionario
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mi>t</mi></msub><mo>=</mo><mi>ϕ</mi><msub><mi>z</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>u</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">z_t=\phi z_{t-1}+u_t</annotation></semantics></math>,
+con
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Var</mo><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>z</mi><mi>t</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><msubsup><mi>σ</mi><mi>z</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">\operatorname{Var}(z_t)=\sigma_z^2</annotation></semantics></math>.
+Osserviamo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>t</mi></msub><mo>=</mo><msub><mi>z</mi><mi>t</mi></msub><mo>+</mo><msub><mi>e</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">y_t=z_t+e_t</annotation></semantics></math>,
+con errore indipendente dal processo e indipendente tra tempi, varianza
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>σ</mi><mi>e</mi><mn>2</mn></msubsup><annotation encoding="application/x-tex">\sigma_e^2</annotation></semantics></math>
+costante. La regressione marginale osservata di
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>y</mi><mi>t</mi></msub><annotation encoding="application/x-tex">y_t</annotation></semantics></math>
+su
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>y</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">y_{t-1}</annotation></semantics></math>
+ha pendenza</p>
+<p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mrow><mi>o</mi><mi>b</mi><mi>s</mi></mrow></msub><mo>=</mo><mfrac><mrow><mo>Cov</mo><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>y</mi><mi>t</mi></msub><mo>,</mo><msub><mi>y</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo form="postfix" stretchy="true">)</mo></mrow></mrow><mrow><mo>Var</mo><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>y</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo form="postfix" stretchy="true">)</mo></mrow></mrow></mfrac><mo>=</mo><mi>ϕ</mi><mfrac><msubsup><mi>σ</mi><mi>z</mi><mn>2</mn></msubsup><mrow><msubsup><mi>σ</mi><mi>z</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>σ</mi><mi>e</mi><mn>2</mn></msubsup></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">b_{obs}=\frac{\operatorname{Cov}(y_t,y_{t-1})}{\operatorname{Var}(y_{t-1})}=\phi\frac{\sigma_z^2}{\sigma_z^2+\sigma_e^2}.</annotation></semantics></math></div></p>
+<p>Con
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>75</mn></mrow><annotation encoding="application/x-tex">\phi=0,75</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>σ</mi><mi>z</mi><mn>2</mn></msubsup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sigma_z^2=1</annotation></semantics></math>
+e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>σ</mi><mi>e</mi><mn>2</mn></msubsup><mo>=</mo><mn>0</mn><mo>,</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">\sigma_e^2=0,5</annotation></semantics></math>,
+la pendenza osservata è 0,50. È un risultato sotto ipotesi specifiche,
+non una correzione universale. Se gli errori sono correlati nel tempo,
+nel numeratore compare anche
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Cov</mo><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>e</mi><mi>t</mi></msub><mo>,</mo><msub><mi>e</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\operatorname{Cov}(e_t,e_{t-1})</annotation></semantics></math>;
+la distorsione può essere diversa. In regressioni con più predittori,
+gli errori di misura possono alterare contemporaneamente tutti i
+coefficienti; non basta dividere un cross-lag per omega. Nel RI-CLPM a
+indicatori singoli le deviazioni contengono l’errore non modellato; un
+modello a più indicatori permette di trattare esplicitamente la misura
+sotto assunzioni verificabili.</p>
+</div></details><details class="sheet" id="scheda-7h"><summary>Scheda
+7.H. Propagazione multivariata, stabilità e incertezza</summary><div class="sheet-body">
+<p>Assumiamo una matrice di transizione discreta costante
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝐀</mi><annotation encoding="application/x-tex">\mathbf A</annotation></semantics></math>
+e innovazioni con media condizionale nulla. Per alleggerire la notazione
+omettiamo l’indice i. Da
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐰</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>𝐀</mi><msub><mi>𝐰</mi><mi>t</mi></msub><mo>+</mo><msub><mi>𝛇</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">\mathbf w_{t+1}=\mathbf A\mathbf w_t+\boldsymbol\zeta_{t+1}</annotation></semantics></math>
+segue</p>
+<p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>𝐰</mi><mrow><mi>t</mi><mo>+</mo><mi>k</mi></mrow></msub><mo>∣</mo><msub><mi>𝐰</mi><mi>t</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><msup><mi>𝐀</mi><mi>k</mi></msup><msub><mi>𝐰</mi><mi>t</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">E(\mathbf w_{t+k}\mid\mathbf w_t)=\mathbf A^k\mathbf w_t.</annotation></semantics></math></div></p>
+<p>Per
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k=2</annotation></semantics></math>,
+il termine che trasmette X a Y è</p>
+<p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mo form="prefix" stretchy="true">[</mo><msup><mi>𝐀</mi><mn>2</mn></msup><mo form="postfix" stretchy="true">]</mo></mrow><mrow><mi>Y</mi><mi>X</mi></mrow></msub><mo>=</mo><msubsup><mi>β</mi><mrow><mi>Y</mi><mi>X</mi></mrow><mi>W</mi></msubsup><msubsup><mi>ϕ</mi><mi>X</mi><mi>W</mi></msubsup><mo>+</mo><msubsup><mi>ϕ</mi><mi>Y</mi><mi>W</mi></msubsup><msubsup><mi>β</mi><mrow><mi>Y</mi><mi>X</mi></mrow><mi>W</mi></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">[\mathbf A^2]_{YX}=\beta_{YX}^W\phi_X^W+\phi_Y^W\beta_{YX}^W.</annotation></semantics></math></div></p>
+<p>Non è
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo form="prefix" stretchy="true">(</mo><msubsup><mi>β</mi><mrow><mi>Y</mi><mi>X</mi></mrow><mi>W</mi></msubsup><mo form="postfix" stretchy="true">)</mo></mrow><mn>2</mn></msup><annotation encoding="application/x-tex">({\beta}_{YX}^W)^2</annotation></semantics></math>.
+Con
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>ϕ</mi><mi>X</mi><mi>W</mi></msubsup><mo>=</mo><msubsup><mi>ϕ</mi><mi>Y</mi><mi>W</mi></msubsup><mo>=</mo><mn>0</mn><mo>,</mo><mn>60</mn></mrow><annotation encoding="application/x-tex">\phi_X^W=\phi_Y^W=0,60</annotation></semantics></math>
+e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>β</mi><mrow><mi>Y</mi><mi>X</mi></mrow><mi>W</mi></msubsup><mo>=</mo><mn>0</mn><mo>,</mo><mn>35</mn></mrow><annotation encoding="application/x-tex">\beta_{YX}^W=0,35</annotation></semantics></math>,
+la trasmissione a due passi è 0,42. Il contributo a tre passi include
+anche il ritorno Y→X→Y. È una proprietà del sistema, non necessariamente
+un effetto causale mediato.</p>
+<p>Se i coefficienti differiscono fra tempi, la previsione usa
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐀</mi><mrow><mi>t</mi><mo>+</mo><mi>k</mi></mrow></msub><mi>⋯</mi><msub><mi>𝐀</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">\mathbf A_{t+k}\cdots\mathbf A_{t+1}</annotation></semantics></math>,
+non una singola potenza. Se la matrice è costante, il polinomio
+caratteristico bivariato è</p>
+<p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>λ</mi><mn>2</mn></msup><mo>−</mo><mo>tr</mo><mrow><mo form="prefix" stretchy="true">(</mo><mi>𝐀</mi><mo form="postfix" stretchy="true">)</mo></mrow><mi>λ</mi><mo>+</mo><mo>det</mo><mrow><mo form="prefix" stretchy="true">(</mo><mi>𝐀</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\lambda^2-\operatorname{tr}(\mathbf A)\lambda+\det(\mathbf A)=0.</annotation></semantics></math></div></p>
+<p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mrow><mn>1</mn><mo>,</mo><mn>2</mn></mrow></msub><mo>=</mo><mfrac><mrow><mo>tr</mo><mrow><mo form="prefix" stretchy="true">(</mo><mi>𝐀</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>±</mo><msqrt><mrow><mo>tr</mo><msup><mrow><mo form="prefix" stretchy="true">(</mo><mi>𝐀</mi><mo form="postfix" stretchy="true">)</mo></mrow><mn>2</mn></msup><mo>−</mo><mn>4</mn><mo>det</mo><mrow><mo form="prefix" stretchy="true">(</mo><mi>𝐀</mi><mo form="postfix" stretchy="true">)</mo></mrow></mrow></msqrt></mrow><mn>2</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\lambda_{1,2}=\frac{\operatorname{tr}(\mathbf A)\pm\sqrt{\operatorname{tr}(\mathbf A)^2-4\det(\mathbf A)}}{2}.</annotation></semantics></math></div></p>
+<p>Gli autovalori possono essere complessi; il modulo, non la sola parte
+reale, governa la stabilità discreta. La condizione
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>𝐀</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><msub><mo>max</mo><mi>j</mi></msub><mrow><mo form="prefix" stretchy="true">|</mo><msub><mi>λ</mi><mi>j</mi></msub><mo form="postfix" stretchy="true">|</mo></mrow><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\rho(\mathbf A)=\max_j|\lambda_j|&lt;1</annotation></semantics></math>
+implica
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>𝐀</mi><mi>k</mi></msup><mo>→</mo><mn>𝟎</mn></mrow><annotation encoding="application/x-tex">\mathbf A^k\to\mathbf 0</annotation></semantics></math>.
+Per il simulatore,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐀</mi><mo>=</mo><mrow><mo form="prefix" stretchy="true">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn><mo>,</mo><mn>6</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>c</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn><mo>,</mo><mn>35</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn><mo>,</mo><mn>6</mn></mtd></mtr></mtable><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf A=\left(\begin{smallmatrix}0,6&amp;c\\0,35&amp;0,6\end{smallmatrix}\right)</annotation></semantics></math>,
+gli autovalori sono
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>6</mn><mo>±</mo><msqrt><mrow><mn>0</mn><mo>,</mo><mn>35</mn><mi>c</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">0,6\pm\sqrt{0,35c}</annotation></semantics></math>;
+se c è negativo, la radice è immaginaria. Con c = 0,20 il raggio è circa
+0,865, con c = 0,80 circa 1,129. Il secondo sistema è instabile pur
+avendo le autoregressioni inferiori a 1. Il ritorno fra le variabili
+crea amplificazione. Gli autovalori riguardano modalità di risposta
+congiunte, non pendenze stimate separatamente.</p>
+<h4 id="varianza-a-più-passi-e-stazionarietà">Varianza a più passi e
+stazionarietà</h4>
+<p>Per innovazioni indipendenti tra tempi, con covarianza costante
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝐐</mi><annotation encoding="application/x-tex">\mathbf Q</annotation></semantics></math>,
+la varianza dell’errore di previsione condizionata allo stato attuale
+noto è</p>
+<p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐕</mi><mi>k</mi></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></munderover><msup><mi>𝐀</mi><mi>j</mi></msup><mi>𝐐</mi><msup><mrow><mo form="prefix" stretchy="true">(</mo><msup><mi>𝐀</mi><mi>j</mi></msup><mo form="postfix" stretchy="true">)</mo></mrow><mi>⊤</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbf V_k=\sum_{j=0}^{k-1}\mathbf A^j\mathbf Q(\mathbf A^j)^\top.</annotation></semantics></math></div></p>
+<p>Se anche lo stato attuale è incerto, un termine aggiuntivo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>𝐀</mi><mi>k</mi></msup><msub><mi>𝐏</mi><mrow><mi>t</mi><mo>∣</mo><mi>o</mi><mi>b</mi><mi>s</mi></mrow></msub><msup><mrow><mo form="prefix" stretchy="true">(</mo><msup><mi>𝐀</mi><mi>k</mi></msup><mo form="postfix" stretchy="true">)</mo></mrow><mi>⊤</mi></msup></mrow><annotation encoding="application/x-tex">\mathbf A^k\mathbf P_{t\mid obs}(\mathbf A^k)^\top</annotation></semantics></math>
+propaga tale incertezza sotto il modello. Se il sistema è stabile e la
+distribuzione è stazionaria al secondo ordine, la covarianza soddisfa
+l’equazione discreta di Lyapunov:</p>
+<p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐏</mi><mo>=</mo><mi>𝐀</mi><mi>𝐏</mi><msup><mi>𝐀</mi><mi>⊤</mi></msup><mo>+</mo><mi>𝐐</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbf P=\mathbf A\mathbf P\mathbf A^\top+\mathbf Q.</annotation></semantics></math></div></p>
+<p>Per un AR scalare si recupera
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>σ</mi><mi>W</mi><mn>2</mn></msubsup><mo>=</mo><msubsup><mi>σ</mi><mi>ζ</mi><mn>2</mn></msubsup><mi>/</mi><mrow><mo form="prefix" stretchy="true">(</mo><mn>1</mn><mo>−</mo><msup><mi>ϕ</mi><mn>2</mn></msup><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sigma_W^2=\sigma_\zeta^2/(1-\phi^2)</annotation></semantics></math>.
+In forma vettorializzata (vec impila le colonne,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>⊗</mi><annotation encoding="application/x-tex">\otimes</annotation></semantics></math>
+è il prodotto di Kronecker),</p>
+<p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>vec</mo><mrow><mo form="prefix" stretchy="true">(</mo><mi>𝐏</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><msup><mrow><mo form="prefix" stretchy="true">(</mo><mi>𝐈</mi><mo>−</mo><mi>𝐀</mi><mo>⊗</mo><mi>𝐀</mi><mo form="postfix" stretchy="true">)</mo></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>vec</mo><mrow><mo form="prefix" stretchy="true">(</mo><mi>𝐐</mi><mo form="postfix" stretchy="true">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\operatorname{vec}(\mathbf P)=(\mathbf I-\mathbf A\otimes\mathbf A)^{-1}\operatorname{vec}(\mathbf Q).</annotation></semantics></math></div></p>
+<p>La stabilità garantisce che l’inversa esista e che la somma infinita
+delle covarianze delle innovazioni converga. Ma un panel con medie e
+covarianze iniziali libere non assume necessariamente di essere già
+all’equilibrio. L’invarianza dei soli path non impone
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐏</mi><mi>t</mi></msub><mo>=</mo><msub><mi>𝐏</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">\mathbf P_t=\mathbf P_{t-1}</annotation></semantics></math>.</p>
+<h4 id="incertezza-di-una-previsione-e-incertezza-dei-parametri">Incertezza
+di una previsione e incertezza dei parametri</h4>
+<p>La matrice
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝐕</mi><mi>k</mi></msub><annotation encoding="application/x-tex">\mathbf V_k</annotation></semantics></math>
+descrive l’incertezza dovuta alle innovazioni, con parametri noti. La
+stima di
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝐀</mi><annotation encoding="application/x-tex">\mathbf A</annotation></semantics></math>
+è a sua volta incerta. Per un elemento di
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>𝐀</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\mathbf A^2</annotation></semantics></math>
+si può usare il metodo delta, già sviluppato nei capitoli 2 e 6. Per
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><msubsup><mi>β</mi><mrow><mi>Y</mi><mi>X</mi></mrow><mi>W</mi></msubsup><mrow><mo form="prefix" stretchy="true">(</mo><msubsup><mi>ϕ</mi><mi>X</mi><mi>W</mi></msubsup><mo>+</mo><msubsup><mi>ϕ</mi><mi>Y</mi><mi>W</mi></msubsup><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">g=\beta_{YX}^W(\phi_X^W+\phi_Y^W)</annotation></semantics></math>
+e vettore
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝛉</mi><mo>=</mo><msup><mrow><mo form="prefix" stretchy="true">(</mo><msubsup><mi>β</mi><mrow><mi>Y</mi><mi>X</mi></mrow><mi>W</mi></msubsup><mo>,</mo><msubsup><mi>ϕ</mi><mi>X</mi><mi>W</mi></msubsup><mo>,</mo><msubsup><mi>ϕ</mi><mi>Y</mi><mi>W</mi></msubsup><mo form="postfix" stretchy="true">)</mo></mrow><mi>⊤</mi></msup></mrow><annotation encoding="application/x-tex">\boldsymbol\theta=(\beta_{YX}^W,\phi_X^W,\phi_Y^W)^\top</annotation></semantics></math>,</p>
+<p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi>g</mi><mo>=</mo><msup><mrow><mo form="prefix" stretchy="true">(</mo><msubsup><mi>ϕ</mi><mi>X</mi><mi>W</mi></msubsup><mo>+</mo><msubsup><mi>ϕ</mi><mi>Y</mi><mi>W</mi></msubsup><mo>,</mo><msubsup><mi>β</mi><mrow><mi>Y</mi><mi>X</mi></mrow><mi>W</mi></msubsup><mo>,</mo><msubsup><mi>β</mi><mrow><mi>Y</mi><mi>X</mi></mrow><mi>W</mi></msubsup><mo form="postfix" stretchy="true">)</mo></mrow><mi>⊤</mi></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">\nabla g=(\phi_X^W+\phi_Y^W,\beta_{YX}^W,\beta_{YX}^W)^\top,</annotation></semantics></math></div></p>
+<p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Var</mo><mrow><mo form="prefix" stretchy="true">(</mo><mover><mi>g</mi><mo accent="true">̂</mo></mover><mo form="postfix" stretchy="true">)</mo></mrow><mo>≈</mo><mi>∇</mi><msup><mi>g</mi><mi>⊤</mi></msup><mover><mo>Cov</mo><mo accent="true">̂</mo></mover><mrow><mo form="prefix" stretchy="true">(</mo><mover><mi>𝛉</mi><mo accent="true">̂</mo></mover><mo form="postfix" stretchy="true">)</mo></mrow><mi>∇</mi><mi>g</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\operatorname{Var}(\hat g)\approx\nabla g^\top\widehat{\operatorname{Cov}}(\hat{\boldsymbol\theta})\nabla g.</annotation></semantics></math></div></p>
+<p>Questa approssimazione riguarda la stima della trasmissione attesa,
+non la dispersione delle traiettorie reali. Per un giudizio di
+stabilità, un singolo raggio spettrale calcolato sulle stime puntuali
+non basta. Si possono propagare l’incertezza con simulazioni dalla
+distribuzione stimata dei parametri o bootstrap, mantenendo le loro
+covarianze e controllando l’ammissibilità. Vicino al bordo della
+stabilità, approssimazioni normali possono essere fragili. Non
+estrapolare un panel di poche ondate molto oltre l’orizzonte osservato
+soltanto perché il modello ha fit adeguato.</p>
+</div></details><details class="sheet" id="scheda-7i"><summary>Scheda
+7.I. Missing nel panel, FIML e verifica delle restrizioni</summary><div class="sheet-body">
+<p>Sotto normalità multivariata, il vettore wide completo del soggetto i
+ha distribuzione
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐲</mi><mi>i</mi></msub><mo>∼</mo><mi>N</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>𝛍</mi><mo>,</mo><mi>𝚺</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>𝛉</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf y_i\sim N(\boldsymbol\mu,\boldsymbol\Sigma(\boldsymbol\theta))</annotation></semantics></math>.
+Se la persona ha osservato solo alcune componenti, introduciamo una
+matrice di selezione
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝐒</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\mathbf S_i</annotation></semantics></math>
+che estrae le componenti osservate. Poniamo</p>
+<p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐲</mi><mrow><mi>i</mi><mo>,</mo><mi>o</mi></mrow></msub><mo>=</mo><msub><mi>𝐒</mi><mi>i</mi></msub><msub><mi>𝐲</mi><mi>i</mi></msub><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>𝛍</mi><mrow><mi>i</mi><mo>,</mo><mi>o</mi></mrow></msub><mo>=</mo><msub><mi>𝐒</mi><mi>i</mi></msub><mi>𝛍</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\mathbf y_{i,o}=\mathbf S_i\mathbf y_i,\quad \boldsymbol\mu_{i,o}=\mathbf S_i\boldsymbol\mu,</annotation></semantics></math></div></p>
+<p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝚺</mi><mrow><mi>i</mi><mo>,</mo><mi>o</mi></mrow></msub><mo>=</mo><msub><mi>𝐒</mi><mi>i</mi></msub><mi>𝚺</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>𝛉</mi><mo form="postfix" stretchy="true">)</mo></mrow><msubsup><mi>𝐒</mi><mi>i</mi><mi>⊤</mi></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">\boldsymbol\Sigma_{i,o}=\mathbf S_i\boldsymbol\Sigma(\boldsymbol\theta)\mathbf S_i^\top.</annotation></semantics></math></div></p>
+<p>Se
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>m</mi><mi>i</mi></msub><annotation encoding="application/x-tex">m_i</annotation></semantics></math>
+è il numero di componenti osservate, il contributo alla
+log-verosimiglianza marginale è</p>
+<p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>ℓ</mo><mi>i</mi></msub><mo>=</mo><mi>−</mi><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mo form="prefix" stretchy="false">{</mo><msub><mi>m</mi><mi>i</mi></msub><mo>log</mo><mrow><mo form="prefix" stretchy="true">(</mo><mn>2</mn><mi>π</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>+</mo><mo>log</mo><mrow><mo form="prefix" stretchy="true">|</mo><msub><mi>𝚺</mi><mrow><mi>i</mi><mo>,</mo><mi>o</mi></mrow></msub><mo form="postfix" stretchy="true">|</mo></mrow><mo>+</mo><msub><mi>d</mi><mi>i</mi></msub><mo form="postfix" stretchy="false">}</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\ell_i=-\tfrac12\{m_i\log(2\pi)+\log|\boldsymbol\Sigma_{i,o}|+d_i\},</annotation></semantics></math></div></p>
+<p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>i</mi></msub><mo>=</mo><msup><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>𝐲</mi><mrow><mi>i</mi><mo>,</mo><mi>o</mi></mrow></msub><mo>−</mo><msub><mi>𝛍</mi><mrow><mi>i</mi><mo>,</mo><mi>o</mi></mrow></msub><mo form="postfix" stretchy="true">)</mo></mrow><mi>⊤</mi></msup><msubsup><mi>𝚺</mi><mrow><mi>i</mi><mo>,</mo><mi>o</mi></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>𝐲</mi><mrow><mi>i</mi><mo>,</mo><mi>o</mi></mrow></msub><mo>−</mo><msub><mi>𝛍</mi><mrow><mi>i</mi><mo>,</mo><mi>o</mi></mrow></msub><mo form="postfix" stretchy="true">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">d_i=(\mathbf y_{i,o}-\boldsymbol\mu_{i,o})^\top\boldsymbol\Sigma_{i,o}^{-1}(\mathbf y_{i,o}-\boldsymbol\mu_{i,o}).</annotation></semantics></math></div></p>
+<p>FIML massimizza la somma dei contributi, sotto le ipotesi del modello
+e di ignorabilità. Le formule mostrano il caso gaussiano di persone
+indipendenti; campionamento a cluster e stimatori robusti richiedono
+correzioni o specificazioni ulteriori. Con 3 tempi e due variabili, se
+mancano entrambi i punteggi a T2, il contributo usa il vettore
+(X1,Y1,X3,Y3) e la sua matrice 4×4. Le covarianze fra T1 e T3 sono
+implicate dal modello con due transizioni: FIML non tratta
+automaticamente T1→T3 come un lag unitario. Non sostituisce T2 con zero
+e non è un’imputazione deterministica della traiettoria.</p>
+<h4 id="meccanismo-di-mancanza-e-sensibilità">Meccanismo di mancanza e
+sensibilità</h4>
+<p>Sia
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>i</mi></msub><annotation encoding="application/x-tex">R_i</annotation></semantics></math>
+il pattern di osservazione,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝐲</mi><mrow><mi>i</mi><mo>,</mo><mi>m</mi></mrow></msub><annotation encoding="application/x-tex">\mathbf y_{i,m}</annotation></semantics></math>
+il vettore mancante e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝐲</mi><mrow><mi>i</mi><mo>,</mo><mi>o</mi></mrow></msub><annotation encoding="application/x-tex">\mathbf y_{i,o}</annotation></semantics></math>
+quello osservato. MAR richiede, per il pattern in esame,</p>
+<p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>R</mi><mi>i</mi></msub><mo>∣</mo><msub><mi>𝐲</mi><mrow><mi>i</mi><mo>,</mo><mi>o</mi></mrow></msub><mo>,</mo><msub><mi>𝐲</mi><mrow><mi>i</mi><mo>,</mo><mi>m</mi></mrow></msub><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mi>p</mi><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>R</mi><mi>i</mi></msub><mo>∣</mo><msub><mi>𝐲</mi><mrow><mi>i</mi><mo>,</mo><mi>o</mi></mrow></msub><mo form="postfix" stretchy="true">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">p(R_i\mid\mathbf y_{i,o},\mathbf y_{i,m})=p(R_i\mid\mathbf y_{i,o}).</annotation></semantics></math></div></p>
+<p>Se il dropout dipende da depressione futura non osservata anche dopo
+aver condizionato sulla storia osservata, l’assunzione può fallire
+(MNAR). Un’analisi di sensibilità può postulare, per esempio, uno
+scostamento sistematico dei valori mancanti rispetto alla previsione MAR
+e variare tale scostamento entro un intervallo motivato. Non è possibile
+identificare liberamente la distribuzione dei mancanti dai soli dati
+osservati. Se un soggetto è deceduto, il punteggio dopo il decesso può
+non essere definito: il problema non è semplicemente imputare un valore
+ipotetico, ma precisare la popolazione e la quantità di interesse.</p>
+<h4 id="test-temporali-come-restrizioni-lineari">Test temporali come
+restrizioni lineari</h4>
+<p>Con quattro transizioni per ogni direzione, l’uguaglianza dei
+cross-lag in ciascuna direzione richiede sei vincoli indipendenti (tre
+per direzione). Per il vettore di quattro coefficienti di una direzione
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝐛</mi><annotation encoding="application/x-tex">\mathbf b</annotation></semantics></math>,
+ad esempio:</p>
+<p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐂</mi><mo>=</mo><mrow><mo form="prefix" stretchy="true">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd></mtr></mtable><mo form="postfix" stretchy="true">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><mi>𝐂</mi><mi>𝐛</mi><mo>=</mo><mn>𝟎</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbf C=\begin{pmatrix}1&amp;-1&amp;0&amp;0\\0&amp;1&amp;-1&amp;0\\0&amp;0&amp;1&amp;-1\end{pmatrix},\qquad H_0:\mathbf C\mathbf b=\mathbf 0.</annotation></semantics></math></div></p>
+<p>Per entrambe le direzioni si usa una matrice a blocchi delle
+restrizioni. Sotto condizioni regolari, un test di Wald usa</p>
+<p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><msup><mrow><mo form="prefix" stretchy="true">(</mo><mi>𝐂</mi><mover><mi>𝐛</mi><mo accent="true">̂</mo></mover><mo form="postfix" stretchy="true">)</mo></mrow><mi>⊤</mi></msup><msup><mrow><mo form="prefix" stretchy="true">(</mo><mi>𝐂</mi><mi>𝐕</mi><msup><mi>𝐂</mi><mi>⊤</mi></msup><mo form="postfix" stretchy="true">)</mo></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msup><mrow><mo form="prefix" stretchy="true">(</mo><mi>𝐂</mi><mover><mi>𝐛</mi><mo accent="true">̂</mo></mover><mo form="postfix" stretchy="true">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">W=(\mathbf C\hat{\mathbf b})^\top(\mathbf C\mathbf V\mathbf C^\top)^{-1}(\mathbf C\hat{\mathbf b}),</annotation></semantics></math></div></p>
+<p>con
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐕</mi><mo>=</mo><mover><mo>Cov</mo><mo accent="true">̂</mo></mover><mrow><mo form="prefix" stretchy="true">(</mo><mover><mi>𝐛</mi><mo accent="true">̂</mo></mover><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf V=\widehat{\operatorname{Cov}}(\hat{\mathbf b})</annotation></semantics></math>
+e distribuzione asintotica chi-quadrato con rango delle restrizioni come
+df (se la matrice è non singolare). I vincoli di uguaglianza sono
+diversi da ipotesi su varianze nulle al bordo, discusse nella <a href="#scheda-7f">scheda 7.F</a>. Il test omnibus può segnalare che
+almeno una differenza esiste, senza localizzarla. Per studiare quali
+transizioni differiscono servono contrasti pianificati, intervalli e
+attenzione alla molteplicità. Per testare uguaglianza sostanziale
+occorre definire un margine clinicamente motivato, non interpretare il
+mancato rifiuto di
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mn>0</mn></msub><annotation encoding="application/x-tex">H_0</annotation></semantics></math>
+come prova che il vincolo sia vero.</p>
+</div></details></section><section class="chapter-section" id="riferimenti"><span class="eyebrow section-tag">Biblioteca · Riferimenti</span><h2>Riferimenti e percorso di
+lettura</h2><p><strong>Per comprendere il problema between/within</strong></p><p>Curran, P. J., &amp; Bauer, D. J. (2011). The disaggregation of
+within-person and between-person effects in longitudinal models of
+change. <em>Annual Review of Psychology, 62</em>, 583–619.
+<a href="https://doi.org/10.1146/annurev.psych.093008.100356">https://doi.org/10.1146/annurev.psych.093008.100356</a></p><p><strong>Per il passaggio dal CLPM al RI-CLPM</strong></p><p>Hamaker, E. L., Kuiper, R. M., &amp; Grasman, R. P. P. P. (2015). A
+critique of the cross-lagged panel model. <em>Psychological Methods,
+20</em>(1), 102–116. <a href="https://doi.org/10.1037/a0038889">https://doi.org/10.1037/a0038889</a></p><p><strong>Per la persistenza e la centratura nelle serie temporali
+multilivello</strong></p><p>Hamaker, E. L., &amp; Grasman, R. P. P. P. (2015). To center or not
+to center? Investigating inertia with a multilevel autoregressive model.
+<em>Frontiers in Psychology, 6</em>, Article 1389.
+<a href="https://doi.org/10.3389/fpsyg.2015.01389">https://doi.org/10.3389/fpsyg.2015.01389</a></p><p><strong>Invarianza longitudinale e specificazione RI-CLPM</strong></p><p>Mulder, J. D., &amp; Hamaker, E. L. (2021). Three extensions of the random intercept cross-lagged panel model. <em>Structural Equation Modeling, 28</em>(4), 638–648. <a href="https://doi.org/10.1080/10705511.2020.1784738">https://doi.org/10.1080/10705511.2020.1784738</a>. <a href="https://jeroendmulder.github.io/RI-CLPM/">Sintassi e materiali metodologici.</a></p><p><strong>Potenza statistica</strong></p><p>Mulder, J. D. (2023). Power analysis for the random intercept cross-lagged panel model using the powRICLPM R-package. <em>Structural Equation Modeling, 30</em>(4), 645–658. <a href="https://doi.org/10.1080/10705511.2022.2122467">https://doi.org/10.1080/10705511.2022.2122467</a>.</p><p><strong>Articolo applicativo</strong></p><p>Fong, T. C. T., Chan, R. T. H., Wen, M., &amp; Yip, P. S. F. (2025). Bidirectional relationships between cognition and depressive symptoms and effects of sociodemographic and lifestyle factors: random-intercept, cross-lagged panel model. <em>BJPsych Open, 11</em>, e144. <a href="https://doi.org/10.1192/bjo.2025.10074">https://doi.org/10.1192/bjo.2025.10074</a>. Articolo originale CC BY-NC-SA 4.0; qui si utilizzano brevi estratti attribuiti, dati numerici e commenti originali.</p><h3 id="materiali-complementari">Risorse complementari (facoltative)</h3><ul><li><a class="xref" download="" href="materiali/slide_sem_longitudinale_autoregressione_COMPATIBILE.pptx">Dal SEM longitudinale alla dinamica individuale</a> — presentazione illustrativa dei §§ 7.1–7.6.</li><li id="fonte-bailon"><a class="xref" download="" href="materiali/Dal_MSEM_al_DSEM_e_ctSEM_formule_LaTeX.pptx">Dal MSEM al DSEM e ct-SEM</a> — fonte delle regressioni sui dati settimanali Bailón (diapositive 7–9 e 14–16). I risultati sono interpretati nel § 7.5; non è necessario consultare la presentazione per comprenderli.</li><li><a class="xref" download="" href="laboratori/dsem_ema_guida.html">Laboratorio sui lag settimanali</a> — modulo 1, mappa delle settimane. La procedura è spiegata nel § 7.7; gli altri moduli riguardano il capitolo 8.</li></ul><h3 id="il-ponte-verso-i-prossimi-capitoli">Il ponte verso i prossimi
+capitoli</h3><p>Fin qui abbiamo affrontato il problema temporale partendo da panel e
+da serie settimanali relativamente corte. Per studiare processi
+psicologici che cambiano nell’arco di minuti o ore, il disegno di
+ricerca deve essere coerente con la scala temporale del fenomeno. Nel capitolo 4 abbiamo già introdotto l’Ecological Momentary Assessment (EMA), il disegno che può fornire queste misure intensive. Il
+capitolo 8 integrerà la decomposizione multilivello e i sistemi
+autoregressivi con il DSEM; il capitolo 9 introdurrà il tempo continuo e
+la dipendenza degli effetti dalla durata effettiva dell’intervallo.</p></section><section class="chapter-section" id="materiali"><span class="eyebrow section-tag">Biblioteca</span><h2>Materiali scaricabili</h2><p>Il PDF è generato automaticamente dalla stessa fonte HTML: comprende schede, soluzioni e i valori iniziali dei simulatori. Le presentazioni sono facoltative.</p><div class="material-grid"><a download="Capitolo_7_SEM_Longitudinali.pdf" href="materiali/Capitolo_7_SEM_Longitudinali.pdf"><strong>↓ Dispensa PDF</strong><span>PDF completo · generato dall’HTML</span></a><a download="Capitolo_7_Complemento_Laboratorio.pptx" href="materiali/Capitolo_7_Complemento_Laboratorio.pptx"><strong>↓ Slide applicative</strong><span>PowerPoint · 3 slide</span></a><a download="dsem_ema_guida.html" href="laboratori/dsem_ema_guida.html"><strong>↓ Laboratorio HTML originale</strong><span>File originale · segui il percorso guidato</span></a><a href="#overview"><strong>↑ Torna all’inizio</strong><span>Rileggi l’overview</span></a><a download="" href="materiali/slide_sem_longitudinale_autoregressione_COMPATIBILE.pptx"><strong>↓ Presentazione SEM longitudinali</strong><span>PowerPoint · materiale complementare</span></a><a download="" href="materiali/Dal_MSEM_al_DSEM_e_ctSEM_formule_LaTeX.pptx"><strong>↓ Presentazione sul ponte ai modelli dinamici</strong><span>PowerPoint · fonte dei risultati Bailón citati</span></a></div></section><footer>Metodologia longitudinale in psicologia · Capitolo 7. HTML come fonte editoriale; PDF generato dalla stessa fonte. Autovalutazione locale, senza registro centralizzato.</footer></main></div><script src="app.js"></script></body></html>

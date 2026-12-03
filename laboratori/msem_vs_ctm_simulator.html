@@ -1,0 +1,2191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MSEM vs. Continuous-Time EMA Lab — Abplanalp et al. (2024)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    input[type="range"] {
+      accent-color: var(--primary);
+    }
+    .tab-btn[aria-selected="true"] {
+      background-color: var(--primary, #2563eb);
+      color: var(--primary-foreground, #ffffff);
+      border-color: var(--primary, #2563eb);
+    }
+    .tab-btn[aria-selected="false"] {
+      background-color: var(--card, #ffffff);
+      color: var(--muted-foreground, #4b5563);
+      border-color: var(--border, #d1d5db);
+    }
+    .tab-btn[aria-selected="false"]:hover {
+      color: var(--foreground, #111827);
+      border-color: var(--primary, #2563eb);
+    }
+    .ctrl-input {
+      background-color: var(--background, #f9fafb);
+      color: var(--foreground, #111827);
+      border: 1px solid var(--border, #d1d5db);
+    }
+    .ctrl-input:focus {
+      outline: 2px solid var(--primary);
+      outline-offset: -1px;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-4 md:p-6">
+  <div class="max-w-7xl mx-auto space-y-5">
+
+    <!-- =================================================================== -->
+    <!-- HEADER                                                              -->
+    <!-- =================================================================== -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 md:p-5 space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-lg md:text-xl font-semibold tracking-tight text-[var(--foreground)]">
+              MSEM vs. Continuous-Time EMA Lab
+            </h1>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border border-[var(--primary)] text-[var(--primary)]">
+              Methodology Comparison
+            </span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Same underlying clinical EMA dynamics (Table 1 drift matrix <span class="font-mono text-[var(--code-foreground)]">A</span> from Abplanalp et al., 2024; Happiness, Sadness, Anxiety, Loneliness) analyzed with
+            <strong class="text-[var(--foreground)]">Multilevel SEM (MSEM)</strong> vs. <strong class="text-[var(--foreground)]">Continuous-Time Modeling (CTM)</strong>.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div id="dataset-summary" class="text-xs font-mono text-[var(--muted-foreground)] bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-1.5">
+            Generating dataset...
+          </div>
+          <button id="btn-resample" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
+            Generate New Sample
+          </button>
+          <button id="btn-reset-defaults" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] transition cursor-pointer">
+            Paper Defaults
+          </button>
+        </div>
+      </div>
+
+      <!-- Shared Synthetic Dataset Controls -->
+      <div class="pt-3 border-t border-[var(--border)] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+        <div class="space-y-1">
+          <label for="ctrl-schedule" class="font-medium text-[var(--foreground)] block">EMA Sampling Schedule</label>
+          <select id="ctrl-schedule" class="ctrl-input w-full rounded-lg px-2 py-1.5 text-xs">
+            <option value="paper" selected>Paper Irregular (5/day + &lt;1h, ~32 prompts)</option>
+            <option value="burst">Burst Design (every 30 min, 9am–9pm)</option>
+            <option value="hourly">Regular Hourly (9am–9pm, 7 days)</option>
+            <option value="daily">Sparse Daily (1 prompt/day at 7pm)</option>
+          </select>
+        </div>
+
+        <div class="space-y-1">
+          <div class="flex justify-between">
+            <label for="ctrl-n" class="font-medium text-[var(--foreground)]">Participants (N)</label>
+            <span id="val-n" class="font-mono text-[var(--primary)] font-semibold">25</span>
+          </div>
+          <input id="ctrl-n" type="range" min="15" max="100" step="5" value="25" class="w-full" />
+          <div class="text-[11px] text-[var(--muted-foreground)]">Paper N = 25 Veterans</div>
+        </div>
+
+        <div class="space-y-1">
+          <div class="flex justify-between">
+            <label for="ctrl-icc" class="font-medium text-[var(--foreground)]">Trait Variance (ICC)</label>
+            <span id="val-icc" class="font-mono text-[var(--primary)] font-semibold">0.45</span>
+          </div>
+          <input id="ctrl-icc" type="range" min="0" max="0.70" step="0.05" value="0.45" class="w-full" />
+          <div class="text-[11px] text-[var(--muted-foreground)]">0 = single global equilibrium</div>
+        </div>
+
+        <div class="space-y-1">
+          <div class="flex justify-between">
+            <label for="ctrl-meas" class="font-medium text-[var(--foreground)]">Measurement Error (σₑ)</label>
+            <span id="val-meas" class="font-mono text-[var(--primary)] font-semibold">0.35</span>
+          </div>
+          <input id="ctrl-meas" type="range" min="0" max="0.80" step="0.05" value="0.35" class="w-full" />
+          <div class="text-[11px] text-[var(--muted-foreground)]">Likert item noise (for Latent MSEM)</div>
+        </div>
+
+        <div class="space-y-1">
+          <div class="flex justify-between">
+            <label for="ctrl-rslope" class="font-medium text-[var(--foreground)]">Random Slope SD (τ₁)</label>
+            <span id="val-rslope" class="font-mono text-[var(--primary)] font-semibold">0.22</span>
+          </div>
+          <input id="ctrl-rslope" type="range" min="0" max="0.45" step="0.05" value="0.22" class="w-full" />
+          <div class="text-[11px] text-[var(--muted-foreground)]">Person heterogeneity in Sad→Lon</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- NAVIGATION TABS                                                     -->
+    <!-- =================================================================== -->
+    <nav class="flex flex-wrap gap-2" role="tablist" aria-label="MSEM vs CTM Modules">
+      <button class="tab-btn px-3.5 py-2 rounded-lg text-xs font-medium border transition cursor-pointer" role="tab" aria-selected="true" data-tab="decomp">
+        1. Two-Level MSEM Decomposition &amp; Mediation
+      </button>
+      <button class="tab-btn px-3.5 py-2 rounded-lg text-xs font-medium border transition cursor-pointer" role="tab" aria-selected="false" data-tab="lag">
+        2. Discrete Lag-1 MSEM vs. Continuous-Time
+      </button>
+      <button class="tab-btn px-3.5 py-2 rounded-lg text-xs font-medium border transition cursor-pointer" role="tab" aria-selected="false" data-tab="latent">
+        3. Latent Factor MSEM &amp; Random Slopes
+      </button>
+      <button class="tab-btn px-3.5 py-2 rounded-lg text-xs font-medium border transition cursor-pointer" role="tab" aria-selected="false" data-tab="compare">
+        4. Discrete vs. Continuous IRF &amp; Teaching Guide
+      </button>
+    </nav>
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: TWO-LEVEL MSEM DECOMPOSITION & 1-1-1 MEDIATION               -->
+    <!-- =================================================================== -->
+    <section id="panel-decomp" class="tab-panel grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <!-- Left: Clustered Scatter + Simpson's Paradox -->
+      <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col gap-3">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-semibold text-[var(--foreground)]">
+              Between-Person (Level 2) vs. Within-Person (Level 1) Slopes
+            </h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+              MSEM decomposes <span class="font-mono">Yᵢₜ = μᵢ + Y⁽ᵂ⁾ᵢₜ</span>. Each color shows one Veteran's momentary EMA cloud around their latent trait equilibrium <span class="font-mono">μᵢ</span> (diamond).
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <select id="scatter-pair" class="ctrl-input rounded-lg px-2 py-1 text-xs">
+              <option value="1,3" selected>X: Sadness → Y: Loneliness</option>
+              <option value="0,3">X: Happiness → Y: Loneliness</option>
+              <option value="1,0">X: Sadness → Y: Happiness</option>
+              <option value="2,3">X: Anxiety → Y: Loneliness</option>
+            </select>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+              <input id="chk-simpson" type="checkbox" class="accent-[var(--primary)]" />
+              <span>Simpson's Paradox Demo</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4 text-xs">
+          <span class="inline-flex items-center gap-1.5"><span class="w-4 h-0.5 inline-block" style="background:var(--error, #dc2626)"></span> Between-Person Trait Slope (β<sub>B</sub>)</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-4 h-0.5 inline-block" style="background:var(--primary, #2563eb)"></span> Within-Person State Slope (β<sub>W</sub>)</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-4 h-0.5 border-t-2 border-dashed inline-block" style="border-color:var(--muted-foreground, #6b7280)"></span> Naive Pooled Slope (β<sub>Total</sub>)</span>
+        </div>
+
+        <div class="relative w-full h-[340px]">
+          <canvas id="canvas-scatter" class="w-full h-full block"></canvas>
+        </div>
+
+        <div id="scatter-readout" class="text-xs bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 leading-relaxed text-[var(--muted-foreground)]"></div>
+      </div>
+
+      <!-- Right: ICCs + Two-Level 1-1-1 Multilevel Mediation -->
+      <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-4">
+        <div class="space-y-3">
+          <div>
+            <h2 class="text-sm font-semibold text-[var(--foreground)]">Variance Decomposition (Empirical ICCs)</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+              Proportion of variance due to stable Between-Person traits (<span class="font-mono">Σ<sub>B</sub></span>) vs. momentary Within-Person fluctuations (<span class="font-mono">Σ<sub>W</sub></span>).
+            </p>
+          </div>
+          <div id="icc-bars" class="space-y-2"></div>
+        </div>
+
+        <div class="border-t border-[var(--border)] pt-3 space-y-2.5">
+          <div>
+            <h2 class="text-sm font-semibold text-[var(--foreground)]">Two-Level 1→1→1 Mediation (Preacher et al., 2010)</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+              Does <strong>Loneliness</strong> mediate the effect of <strong>Sadness</strong> on <strong>Happiness</strong>? MSEM estimates Level-1 and Level-2 mediation simultaneously.
+            </p>
+          </div>
+
+          <div class="relative w-full h-[185px]">
+            <canvas id="canvas-mediation" class="w-full h-full block"></canvas>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table id="mediation-table" class="w-full text-xs border-collapse font-mono tabular-nums"></table>
+          </div>
+
+          <div id="mediation-note" class="text-xs text-[var(--muted-foreground)] bg-[var(--background)] border border-[var(--border)] rounded-lg p-2.5 leading-relaxed"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: DISCRETE LAG-1 MSEM VS CONTINUOUS-TIME MODEL                 -->
+    <!-- =================================================================== -->
+    <section id="panel-lag" class="tab-panel hidden grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col gap-3">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-semibold text-[var(--foreground)]">
+              Discrete Lag-1 MSEM Estimates vs. True Continuous-Time Curves Φ(Δt) = exp(A·Δt)
+            </h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+              Solid curves = true continuous-time effects across Δt (Abplanalp Fig. 3). Diamonds &amp; dashed horizontal lines = single discrete Lag-1 MSEM estimate fitted to this sample's irregular EMA prompts.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1">
+            <button data-lagmode="auto" class="lagmode-btn px-2.5 py-1 rounded text-xs border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">A: Auto</button>
+            <button data-lagmode="lon2mood" class="lagmode-btn px-2.5 py-1 rounded text-xs border border-[var(--border)] bg-[var(--background)] cursor-pointer">B: Lon→Mood</button>
+            <button data-lagmode="mood2lon" class="lagmode-btn px-2.5 py-1 rounded text-xs border border-[var(--border)] bg-[var(--background)] cursor-pointer">C: Mood→Lon</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div id="lag-legend" class="flex flex-wrap items-center gap-3"></div>
+          <select id="ctrl-lag-spec" class="ctrl-input rounded-lg px-2 py-1 text-xs">
+            <option value="msem_all" selected>Lag-1 MSEM (Within-Person, all consecutive lags)</option>
+            <option value="msem_day">Lag-1 MSEM (Within-Person, drop overnight Δt &gt; 8h)</option>
+            <option value="pooled_all">Naive Pooled VAR(1) (No Level-2 random intercepts!)</option>
+          </select>
+        </div>
+
+        <div class="relative w-full h-[360px]">
+          <canvas id="canvas-lag" class="w-full h-full block"></canvas>
+        </div>
+
+        <div id="lag-diagnostic" class="text-xs text-[var(--muted-foreground)] bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 leading-relaxed"></div>
+      </div>
+
+      <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-4">
+        <div class="space-y-3">
+          <div>
+            <h2 class="text-sm font-semibold text-[var(--foreground)]">Estimated Discrete Lag-1 MSEM Matrix (<span class="font-mono">Φ̂<sub>MSEM</sub></span>)</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+              Single discrete matrix estimated from <span class="font-mono">Y<sub>i,τ</sub> = Φ̂ Y<sub>i,τ−1</sub> + ζ</span> (column → row). Compare against true CT <span class="font-mono">Φ(12 min)</span> below.
+            </p>
+          </div>
+          <div class="overflow-x-auto">
+            <table id="msem-phi-table" class="w-full text-xs border-collapse font-mono tabular-nums"></table>
+          </div>
+        </div>
+
+        <div class="border-t border-[var(--border)] pt-3 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-semibold text-[var(--foreground)]">True Continuous-Time <span class="font-mono">Φ(Δt)</span> Reference</h2>
+            <select id="ctrl-ct-ref" class="ctrl-input rounded-lg px-2 py-1 text-xs">
+              <option value="0.2" selected>At Δt = 12 min (Sad→Lon peak)</option>
+              <option value="3.0">At Δt = 3.0 hr (Hap→Lon peak)</option>
+              <option value="mean">At sample mean Δt</option>
+            </select>
+          </div>
+          <div class="overflow-x-auto">
+            <table id="ct-phi-table" class="w-full text-xs border-collapse font-mono tabular-nums"></table>
+          </div>
+
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 text-xs text-[var(--muted-foreground)] leading-relaxed">
+            <strong class="text-[var(--foreground)]">Why does this happen?</strong> Discrete MSEM treats every sequential pair <span class="font-mono">(τ−1 → τ)</span> as one unit step, blurring together 15-minute bursts and 14-hour overnight gaps. Switch the <em>EMA Sampling Schedule</em> at the top from <strong>Paper Irregular</strong> to <strong>Burst (30 min)</strong> or <strong>Daily</strong>: the true CT curves never move, while MSEM's estimates jump drastically!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: LATENT FACTOR MSEM & RANDOM SLOPES (MSEM SUPERPOWERS)        -->
+    <!-- =================================================================== -->
+    <section id="panel-latent" class="tab-panel hidden grid-cols-1 lg:grid-cols-12 gap-4">
+      <!-- Left: Multilevel CFA / Latent Negative Affect -->
+      <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-4">
+        <div class="space-y-3">
+          <div>
+            <h2 class="text-sm font-semibold text-[var(--foreground)]">
+              MSEM Advantage #1: Latent Factor &amp; Measurement Error Disattenuation
+            </h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+              Abplanalp et al. modeled manifest single items without measurement error. MSEM models a <strong>Latent Mood Distress</strong> factor (<span class="font-mono">η</span> indicated by Sadness, Anxiety, and −Happiness) predicting Loneliness at Level 1 &amp; Level 2.
+            </p>
+          </div>
+
+          <div class="relative w-full h-[220px]">
+            <canvas id="canvas-cfa" class="w-full h-full block"></canvas>
+          </div>
+
+          <div class="relative w-full h-[165px]">
+            <canvas id="canvas-attenuation" class="w-full h-full block"></canvas>
+          </div>
+        </div>
+
+        <div id="cfa-note" class="text-xs text-[var(--muted-foreground)] bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 leading-relaxed"></div>
+      </div>
+
+      <!-- Right: Random Slopes Caterpillar Plot -->
+      <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-4">
+        <div class="space-y-3">
+          <div>
+            <h2 class="text-sm font-semibold text-[var(--foreground)]">
+              MSEM Advantage #2: Person-Specific Random Slopes (<span class="font-mono">βᵢ</span>)
+            </h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+              Abplanalp et al.'s fixed-effects CTM assumes identical reactivity for every Veteran (dashed line). MSEM estimates Empirical Bayes random slopes for each participant's momentary <strong>Sadness → Loneliness</strong> coupling.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4 text-xs">
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:var(--primary, #2563eb)"></span> Veteran EB Random Slope (95% CI)</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-4 h-0.5 border-t-2 border-dashed inline-block" style="border-color:var(--error, #dc2626)"></span> Fixed-Effect Average (Single CTM Estimate)</span>
+          </div>
+
+          <div class="relative w-full h-[385px]">
+            <canvas id="canvas-caterpillar" class="w-full h-full block"></canvas>
+          </div>
+        </div>
+
+        <div id="rslope-note" class="text-xs text-[var(--muted-foreground)] bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 leading-relaxed"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: DISCRETE VS CONTINUOUS IRF & METHODOLOGY GUIDE               -->
+    <!-- =================================================================== -->
+    <section id="panel-compare" class="tab-panel hidden grid-cols-1 lg:grid-cols-12 gap-4">
+      <!-- Top: IRF Overlay Comparison -->
+      <div class="lg:col-span-12 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-semibold text-[var(--foreground)]">
+              Impulse Response Forecast: Continuous-Time <span class="font-mono">e<sup>At</sup>Y(0)</span> vs. Discrete MSEM <span class="font-mono">Φ̂<sup>k</sup>Y(0)</span>
+            </h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+              Solid smooth curves = Continuous-Time IRF (Abplanalp Fig. 4). Stepped markers = Discrete Lag-1 MSEM predictions spaced at the sample's mean interval <span class="font-mono">Δ̄t</span>. Notice how MSEM skips right over sub-interval peaks!
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button data-irfpreset="panelA" class="irfcmp-btn px-2.5 py-1 rounded text-xs border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Panel A: Lon +1 SD</button>
+            <button data-irfpreset="panelB" class="irfcmp-btn px-2.5 py-1 rounded text-xs border border-[var(--border)] bg-[var(--background)] cursor-pointer">Panel B: Lon −1 SD</button>
+            <button data-irfpreset="panelC" class="irfcmp-btn px-2.5 py-1 rounded text-xs border border-[var(--border)] bg-[var(--background)] cursor-pointer">Panel C: +Hap, −Sad/Anx</button>
+            <button data-irfpreset="panelD" class="irfcmp-btn px-2.5 py-1 rounded text-xs border border-[var(--border)] bg-[var(--background)] cursor-pointer">Panel D: −Hap, +Sad/Anx</button>
+          </div>
+        </div>
+
+        <div id="irfcmp-legend" class="flex flex-wrap items-center gap-4 text-xs"></div>
+
+        <div class="relative w-full h-[290px]">
+          <canvas id="canvas-irfcmp" class="w-full h-full block"></canvas>
+        </div>
+      </div>
+
+      <!-- Bottom Left: Methodology Comparison Table -->
+      <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div>
+          <h2 class="text-sm font-semibold text-[var(--foreground)]">Side-by-Side Methodology Matrix for Students</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+            Comparing Abplanalp et al. (2024)'s Continuous-Time Model against Classic Two-Level MSEM and Dynamic SEM (DSEM).
+          </p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
+                <th class="p-2">Dimension</th>
+                <th class="p-2 text-[var(--foreground)]">Continuous-Time (Abplanalp et al.)</th>
+                <th class="p-2 text-[var(--foreground)]">Classic MSEM (Preacher et al.)</th>
+                <th class="p-2 text-[var(--foreground)]">Lagged MSEM / DSEM</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)] text-[var(--muted-foreground)]">
+              <tr>
+                <td class="p-2 font-semibold text-[var(--foreground)]">Model of Time</td>
+                <td class="p-2">Continuous flow via SDEs (<span class="font-mono">dY/dt = AY + W</span>)</td>
+                <td class="p-2">Contemporaneous within-occasion (no lag)</td>
+                <td class="p-2">Discrete occasions (<span class="font-mono">τ−1 → τ</span>); equidistant or binned (<span class="font-mono">TINTERVAL</span>)</td>
+              </tr>
+              <tr>
+                <td class="p-2 font-semibold text-[var(--foreground)]">Between vs. Within Split</td>
+                <td class="p-2">Single global equilibrium = 0 in paper (though hierarchical <span class="font-mono">ctsem</span> can add it)</td>
+                <td class="p-2"><strong class="text-[var(--foreground)]">Core strength:</strong> latent <span class="font-mono">μᵢ</span> removes trait confounding &amp; Lüdtke bias</td>
+                <td class="p-2"><strong class="text-[var(--foreground)]">Core strength:</strong> latent person-mean centering avoids Nickell bias</td>
+              </tr>
+              <tr>
+                <td class="p-2 font-semibold text-[var(--foreground)]">Irregular EMA &amp; Overnight Gaps</td>
+                <td class="p-2"><strong class="text-[var(--foreground)]">Exact:</strong> uses exact timestamps <span class="font-mono">e<sup>A·Δt</sup></span></td>
+                <td class="p-2">N/A (within-prompt relations only)</td>
+                <td class="p-2">Biased if ignored; DSEM inserts missing grid bins to approximate</td>
+              </tr>
+              <tr>
+                <td class="p-2 font-semibold text-[var(--foreground)]">Time-Interval Dependency</td>
+                <td class="p-2"><strong class="text-[var(--foreground)]">Eliminated:</strong> drift <span class="font-mono">A</span> rescales to any Δt (12 min, 3h, 24h)</td>
+                <td class="p-2">Cross-sectional snapshot only</td>
+                <td class="p-2"><strong class="text-[var(--foreground)]">Vulnerable:</strong> <span class="font-mono">Φ̂</span> changes whenever sampling rate changes</td>
+              </tr>
+              <tr>
+                <td class="p-2 font-semibold text-[var(--foreground)]">Latent Variables &amp; Error</td>
+                <td class="p-2">Manifest single items in paper (possible in full CT-SEM)</td>
+                <td class="p-2"><strong class="text-[var(--foreground)]">Core strength:</strong> multilevel CFA disattenuates item noise</td>
+                <td class="p-2"><strong class="text-[var(--foreground)]">Supported:</strong> dynamic latent factors across levels</td>
+              </tr>
+              <tr>
+                <td class="p-2 font-semibold text-[var(--foreground)]">Random Slopes</td>
+                <td class="p-2">Fixed effects only in paper (same <span class="font-mono">A</span> for all 25 Veterans)</td>
+                <td class="p-2"><strong class="text-[var(--foreground)]">Supported:</strong> person-specific slopes <span class="font-mono">βᵢ</span> &amp; cross-level moderators</td>
+                <td class="p-2"><strong class="text-[var(--foreground)]">Supported:</strong> person-specific inertia <span class="font-mono">φᵢ</span> &amp; cross-lags</td>
+              </tr>
+              <tr>
+                <td class="p-2 font-semibold text-[var(--foreground)]">Clinical IRFs &amp; "Press"</td>
+                <td class="p-2"><strong class="text-[var(--foreground)]">Exact minute-by-minute</strong> trajectories &amp; sustained interventions</td>
+                <td class="p-2">Not dynamic (indirect mediation effects instead)</td>
+                <td class="p-2">Coarse discrete steps only (<span class="font-mono">Φ̂<sup>k</sup></span>); misses sub-interval peaks</td>
+              </tr>
+              <tr>
+                <td class="p-2 font-semibold text-[var(--foreground)]">Typical Software</td>
+                <td class="p-2 font-mono">R: ctsem, ctnet, dynr</td>
+                <td class="p-2 font-mono">Mplus, R: lavaan, nlme</td>
+                <td class="p-2 font-mono">Mplus (DSEM), R: brms, mlVAR</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Bottom Right: One-Click Classroom Experiments -->
+      <div class="lg:col-span-4 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3">
+        <div class="space-y-3">
+          <div>
+            <h2 class="text-sm font-semibold text-[var(--foreground)]">Guided Classroom Experiments</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+              Click any experiment to configure the dataset and jump straight to the relevant comparison tab.
+            </p>
+          </div>
+
+          <button id="exp-interval" class="w-full text-left p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer space-y-1">
+            <div class="text-xs font-semibold text-[var(--foreground)]">1. The Time-Interval Trap (Tab 2)</div>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Sets <strong>Burst (30 min)</strong> vs. <strong>Paper Irregular</strong> sampling with <span class="font-mono">N=60</span> so students see MSEM's Lag-1 effects shift dramatically while CT drift stays identical.
+            </p>
+          </button>
+
+          <button id="exp-confound" class="w-full text-left p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer space-y-1">
+            <div class="text-xs font-semibold text-[var(--foreground)]">2. Trait Confounding &amp; Simpson's Paradox (Tab 1)</div>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Raises <strong>ICC = 0.65</strong> and enables opposite trait vs. state slopes so students see how single-level pooled models fail without MSEM decomposition.
+            </p>
+          </button>
+
+          <button id="exp-error" class="w-full text-left p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer space-y-1">
+            <div class="text-xs font-semibold text-[var(--foreground)]">3. Measurement Noise &amp; Random Slopes (Tab 3)</div>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Sets <strong>σₑ = 0.65</strong> and <strong>τ₁ = 0.35</strong> so students see Latent MSEM resist attenuation while the caterpillar plot exposes wide individual differences.
+            </p>
+          </button>
+        </div>
+
+        <div class="text-xs text-[var(--muted-foreground)] bg-[var(--background)] border border-[var(--border)] rounded-lg p-2.5 leading-relaxed">
+          <strong class="text-[var(--foreground)]">Take-Home Synthesis:</strong> Continuous-time modeling solves <em>time</em> (irregular EMA gaps, sub-hour dynamics, continuous IRFs); MSEM solves <em>nesting &amp; measurement</em> (between/within decomposition, latent variables, random slopes). Modern <strong>Hierarchical Continuous-Time SEM</strong> (<span class="font-mono">ctsem</span> Bayesian hierarchical / continuous-time DSEM) combines both!
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. EXACT PAPER PARAMETERS — ABPLANALP ET AL. (2024), TABLE 1 (Page 5)
+    // Order: [0: Happiness, 1: Sadness, 2: Anxiety, 3: Loneliness]
+    // Drift matrix A in hr^-1; A[i][j] = instantaneous effect of j on dY_i/dt
+    // =========================================================================
+    const VARS = ["Happiness", "Sadness", "Anxiety", "Loneliness"];
+    const SHORT = ["Hap", "Sad", "Anx", "Lon"];
+
+    const PAPER_A = [
+      [-0.24,   1.10,  0.16,  -0.75],
+      [-0.84, -12.78,  6.02,   7.72],
+      [ 0.62,   3.86, -7.00,   0.33],
+      [ 1.34,  14.08, -2.03, -12.12]
+    ];
+
+    // Exact stationary within-person covariance Sigma_inf satisfying
+    // A * Sigma_inf + Sigma_inf * A^T = -Q with strictly positive-definite Q
+    // (eigenvalues of Q > 0) and clinically realistic signs (Hap negatively
+    // correlated with Sad/Anx/Lon; Sad, Anx, Lon positively correlated).
+    const SIGMA_W_UNIT = [
+      [ 0.910227, -0.494283, -0.273857, -0.401737],
+      [-0.494283,  0.966209,  0.366798,  0.583766],
+      [-0.273857,  0.366798,  0.680035,  0.182901],
+      [-0.401737,  0.583766,  0.182901,  1.443529]
+    ];
+
+    // Realistic Between-Person trait correlation matrix R_B (chronic Veteran traits)
+    const R_BETWEEN_DEFAULT = [
+      [ 1.00, -0.64, -0.48, -0.60],
+      [-0.64,  1.00,  0.66,  0.74],
+      [-0.48,  0.66,  1.00,  0.54],
+      [-0.60,  0.74,  0.54,  1.00]
+    ];
+
+    // =========================================================================
+    // 2. LINEAR ALGEBRA & MATRIX EXPONENTIAL UTILITIES
+    // =========================================================================
+    function matZero(n, m = n) {
+      return Array.from({ length: n }, () => new Array(m).fill(0));
+    }
+    function matEye(n) {
+      const M = matZero(n);
+      for (let i = 0; i < n; i++) M[i][i] = 1;
+      return M;
+    }
+    function matT(M) {
+      const r = M.length, c = M[0].length;
+      const T = matZero(c, r);
+      for (let i = 0; i < r; i++)
+        for (let j = 0; j < c; j++) T[j][i] = M[i][j];
+      return T;
+    }
+    function matMul(X, Y) {
+      const r = X.length, kmax = X[0].length, c = Y[0].length;
+      const Z = matZero(r, c);
+      for (let i = 0; i < r; i++)
+        for (let k = 0; k < kmax; k++) {
+          const xik = X[i][k];
+          for (let j = 0; j < c; j++) Z[i][j] += xik * Y[k][j];
+        }
+      return Z;
+    }
+    function matVec(M, v) {
+      return M.map(row => row.reduce((s, x, j) => s + x * v[j], 0));
+    }
+    function matScale(M, c) {
+      return M.map(row => row.map(x => x * c));
+    }
+    function matAdd(X, Y) {
+      return X.map((row, i) => row.map((x, j) => x + Y[i][j]));
+    }
+    function matSub(X, Y) {
+      return X.map((row, i) => row.map((x, j) => x - Y[i][j]));
+    }
+    function matSym(M) {
+      return M.map((row, i) => row.map((x, j) => 0.5 * (x + M[j][i])));
+    }
+    function matInfNorm(M) {
+      let max = 0;
+      for (let i = 0; i < M.length; i++) {
+        let s = 0;
+        for (let j = 0; j < M[i].length; j++) s += Math.abs(M[i][j]);
+        if (s > max) max = s;
+      }
+      return max;
+    }
+
+    // Scaling-and-squaring with 14-term Taylor series
+    function expm(M) {
+      const n = M.length;
+      const norm = matInfNorm(M);
+      let s = 0;
+      if (norm > 0.25) s = Math.ceil(Math.log2(norm / 0.25));
+      const B = matScale(M, Math.pow(2, -s));
+      let E = matEye(n);
+      let term = matEye(n);
+      for (let k = 1; k <= 14; k++) {
+        term = matScale(matMul(term, B), 1 / k);
+        E = matAdd(E, term);
+      }
+      for (let i = 0; i < s; i++) E = matMul(E, E);
+      return E;
+    }
+
+    // General NxN matrix inverse (Gauss-Jordan with partial pivoting + tiny ridge guard)
+    function matInv(M) {
+      const n = M.length;
+      const A = M.map((r, i) => [...r, ...matEye(n)[i]]);
+      for (let i = 0; i < n; i++) {
+        let piv = i;
+        for (let r = i + 1; r < n; r++) {
+          if (Math.abs(A[r][i]) > Math.abs(A[piv][i])) piv = r;
+        }
+        [A[i], A[piv]] = [A[piv], A[i]];
+        let d = A[i][i];
+        if (Math.abs(d) < 1e-10) d = d >= 0 ? 1e-10 : -1e-10;
+        for (let j = 0; j < 2 * n; j++) A[i][j] /= d;
+        for (let r = 0; r < n; r++) {
+          if (r === i) continue;
+          const f = A[r][i];
+          for (let j = 0; j < 2 * n; j++) A[r][j] -= f * A[i][j];
+        }
+      }
+      return A.map(r => r.slice(n));
+    }
+
+    // Symmetric Jacobi eigendecomposition (exact for 4x4 PSD matrix square roots)
+    function symEig(S) {
+      const n = S.length;
+      const A = S.map(r => [...r]);
+      const V = matEye(n);
+      for (let iter = 0; iter < 60; iter++) {
+        let p = 0, q = 1, maxOff = 0;
+        for (let i = 0; i < n; i++) {
+          for (let j = i + 1; j < n; j++) {
+            const v = Math.abs(A[i][j]);
+            if (v > maxOff) { maxOff = v; p = i; q = j; }
+          }
+        }
+        if (maxOff < 1e-12) break;
+        const tau = (A[q][q] - A[p][p]) / (2 * A[p][q]);
+        const t = tau >= 0
+          ? 1 / (tau + Math.hypot(1, tau))
+          : -1 / (-tau + Math.hypot(1, tau));
+        const c = 1 / Math.hypot(1, t);
+        const s = t * c;
+        const app = A[p][p], aqq = A[q][q], apq = A[p][q];
+        A[p][p] = c * c * app - 2 * s * c * apq + s * s * aqq;
+        A[q][q] = s * s * app + 2 * s * c * apq + c * c * aqq;
+        A[p][q] = A[q][p] = 0;
+        for (let k = 0; k < n; k++) {
+          if (k === p || k === q) continue;
+          const akp = A[k][p], akq = A[k][q];
+          A[k][p] = A[p][k] = c * akp - s * akq;
+          A[k][q] = A[q][k] = s * akp + c * akq;
+        }
+        for (let k = 0; k < n; k++) {
+          const vkp = V[k][p], vkq = V[k][q];
+          V[k][p] = c * vkp - s * vkq;
+          V[k][q] = s * vkp + c * vkq;
+        }
+      }
+      return { values: A.map((r, i) => r[i]), vectors: V };
+    }
+
+    function psdSqrt(S, floor = 1e-8) {
+      const { values, vectors } = symEig(matSym(S));
+      const n = S.length;
+      const D = matZero(n);
+      for (let i = 0; i < n; i++) D[i][i] = Math.sqrt(Math.max(floor, values[i]));
+      return matMul(vectors, D);
+    }
+
+    function psdClamp(S, floor = 1e-4) {
+      const { values, vectors } = symEig(matSym(S));
+      const n = S.length;
+      const D = matZero(n);
+      for (let i = 0; i < n; i++) D[i][i] = Math.max(floor, values[i]);
+      return matSym(matMul(matMul(vectors, D), matT(vectors)));
+    }
+
+    // Seedable PRNG (Mulberry32) + Box-Muller Gaussian
+    function makeRng(seed) {
+      let a = seed >>> 0;
+      const next = () => {
+        a |= 0; a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+      const randn = () => {
+        let u = 0, v = 0;
+        while (u === 0) u = next();
+        while (v === 0) v = next();
+        return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+      };
+      return { next, randn };
+    }
+
+    // =========================================================================
+    // 3. GLOBAL APPLICATION STATE
+    // =========================================================================
+    const state = {
+      seed: 2024,
+      schedule: "paper",
+      N: 25,
+      icc: 0.45,
+      measErr: 0.35,
+      rSlopeSD: 0.22,
+      activeTab: "decomp",
+      scatterPair: [1, 3], // Sad -> Lon
+      simpsonDemo: false,
+      lagMode: "mood2lon",
+      lagSpec: "msem_all",
+      ctRef: "0.2",
+      irfPreset: "panelA"
+    };
+
+    let sim = null;       // Simulated EMA dataset
+    let analysis = null;  // Fitted MSEM + CTM results
+
+    // =========================================================================
+    // 4. DATA GENERATOR: EXACT CONTINUOUS-TIME OU + LEVEL-2 TRAITS + ERROR
+    // =========================================================================
+    function generateDataset() {
+      const rng = makeRng(state.seed);
+      const N = state.N;
+      const icc = state.icc;
+      const meas = state.measErr;
+      const rSlopeSD = state.rSlopeSD;
+
+      // Within-person stationary covariance scaled by (1 - icc)
+      const wScale = Math.max(0.15, 1.0 - icc);
+      const SigmaW_true = matScale(SIGMA_W_UNIT, wScale);
+      const L_W0 = psdSqrt(SigmaW_true, 1e-8);
+
+      // Between-person trait covariance
+      let RB = R_BETWEEN_DEFAULT.map(r => [...r]);
+      if (state.simpsonDemo) {
+        // Construct opposite-sign Level-2 correlation for pedagogical Simpson's Paradox
+        // (Still strictly PSD: e.g., flip Happiness sign vs Sadness/Loneliness, or Sad-Lon negative L2)
+        RB = [
+          [ 1.00,  0.55,  0.42,  0.58],
+          [ 0.55,  1.00,  0.45, -0.58],
+          [ 0.42,  0.45,  1.00, -0.45],
+          [ 0.58, -0.58, -0.45,  1.00]
+        ];
+        RB = psdClamp(RB, 0.08);
+        // Normalize back to correlation matrix
+        const d = RB.map((r, i) => Math.sqrt(r[i]));
+        RB = RB.map((r, i) => r.map((v, j) => v / (d[i] * d[j])));
+      }
+      const SigmaB_true = matScale(RB, Math.max(0, icc));
+      const L_B = icc > 1e-5 ? psdSqrt(SigmaB_true, 1e-8) : matZero(4);
+
+      const persons = [];
+      const allObs = [];
+      const allDts = [];
+
+      // Cache expm & Q_dt for fixed regular schedules to keep simulation instantaneous
+      const transCache = new Map();
+      function getTransition(dt) {
+        const key = Math.round(dt * 100);
+        if (transCache.has(key)) return transCache.get(key);
+        const Phi = expm(matScale(PAPER_A, dt));
+        const Qdt = matSub(SigmaW_true, matMul(matMul(Phi, SigmaW_true), matT(Phi)));
+        const Ldt = psdSqrt(Qdt, 1e-9);
+        const obj = { Phi, Ldt };
+        if (transCache.size < 400) transCache.set(key, obj);
+        return obj;
+      }
+
+      for (let pid = 0; pid < N; pid++) {
+        const zB = [rng.randn(), rng.randn(), rng.randn(), rng.randn()];
+        const mu = matVec(L_B, zB);
+        // Person-specific Sadness -> Loneliness random reactivity perturbation
+        const uSlope = rSlopeSD > 0 ? rng.randn() * rSlopeSD : 0;
+
+        // Generate 7-day prompt timestamps (in hours from Day 0 00:00)
+        const times = [];
+        if (state.schedule === "paper") {
+          // Paper: 5 semi-random prompts/day (9am-9pm) + missed prompts + ~6.5 <1h self-initiated prompts
+          for (let d = 0; d < 7; d++) {
+            // Occasional missed half-day to produce realistic long gaps (~6h mean dt)
+            const skipMorning = rng.next() < 0.14;
+            for (let b = 0; b < 5; b++) {
+              if (skipMorning && b < 2) continue;
+              if (rng.next() < 0.80) {
+                times.push(d * 24 + 9 + b * 2.4 + 0.1 + rng.next() * 2.15);
+              }
+            }
+            // Add ~0.9 self-initiated <1h prompts per day (mean ~6.3 per participant, matching paper's 6.52)
+            if (times.length > 0 && rng.next() < 0.90) {
+              const anchor = times[times.length - 1];
+              times.push(anchor + 0.15 + rng.next() * 0.72);
+            }
+          }
+          // Ensure minimum 10 surveys (paper inclusion criterion, p. 4)
+          while (times.length < 12) {
+            times.push(9 + rng.next() * 150);
+          }
+        } else if (state.schedule === "burst") {
+          // 2-day intensive burst every 30 min (9am-9pm = 25 prompts/day = 50 prompts)
+          for (let d = 0; d < 2; d++) {
+            for (let t = 9; t <= 21; t += 0.5) times.push(d * 24 + t);
+          }
+        } else if (state.schedule === "hourly") {
+          // 4 days hourly (9am-9pm = 13 prompts/day = 52 prompts)
+          for (let d = 0; d < 4; d++) {
+            for (let t = 9; t <= 21; t += 1.0) times.push(d * 24 + t);
+          }
+        } else {
+          // Sparse daily for 21 days (at 7pm)
+          for (let d = 0; d < 21; d++) times.push(d * 24 + 19.0);
+        }
+        times.sort((a, b) => a - b);
+
+        // Exact continuous-time OU trajectory sampled at exact irregular times
+        let yw = matVec(L_W0, [rng.randn(), rng.randn(), rng.randn(), rng.randn()]);
+        const obs = [];
+        for (let k = 0; k < times.length; k++) {
+          let dt = null;
+          if (k > 0) {
+            dt = Math.max(0.05, times[k] - times[k - 1]);
+            allDts.push(dt);
+            const { Phi, Ldt } = getTransition(dt);
+            const eps = matVec(Ldt, [rng.randn(), rng.randn(), rng.randn(), rng.randn()]);
+            yw = matVec(Phi, yw).map((v, j) => v + eps[j]);
+          }
+          // Apply person-specific Sad -> Lon reactivity (zero mean across persons)
+          const yw_person = [...yw];
+          yw_person[3] += uSlope * yw[1];
+
+          // Add Level-2 trait mean + Likert measurement error
+          const yObs = [0, 1, 2, 3].map(j => mu[j] + yw_person[j] + (meas > 0 ? rng.randn() * meas : 0));
+          const rec = { pid, t: times[k], dt, y: yObs, yTrueW: yw_person };
+          obs.push(rec);
+          allObs.push(rec);
+        }
+
+        persons.push({ pid, mu, uSlope, obs });
+      }
+
+      const meanDt = allDts.reduce((s, d) => s + d, 0) / Math.max(1, allDts.length);
+      const under1h = allDts.filter(d => d < 1.0).length;
+
+      sim = {
+        persons,
+        allObs,
+        allDts,
+        meanDt,
+        under1h,
+        totalObs: allObs.length,
+        avgPrompts: allObs.length / N,
+        SigmaW_true,
+        SigmaB_true
+      };
+    }
+
+    // =========================================================================
+    // 5. MSEM & CTM ESTIMATORS (RUN LIVE ON THE EXACT SIMULATED DATASET)
+    // =========================================================================
+    function computeCovariance(rows) {
+      const n = rows.length;
+      const mean = [0, 0, 0, 0];
+      rows.forEach(r => { for (let j = 0; j < 4; j++) mean[j] += r[j]; });
+      for (let j = 0; j < 4; j++) mean[j] /= Math.max(1, n);
+      const S = matZero(4);
+      rows.forEach(r => {
+        for (let i = 0; i < 4; i++)
+          for (let j = 0; j < 4; j++) S[i][j] += (r[i] - mean[i]) * (r[j] - mean[j]);
+      });
+      const denom = Math.max(1, n - 1);
+      for (let i = 0; i < 4; i++)
+        for (let j = 0; j < 4; j++) S[i][j] /= denom;
+      return { mean, S };
+    }
+
+    function fitMediationFromCov(S) {
+      // Model: Sadness (1) -> Loneliness (3) -> Happiness (0)
+      const vSad = Math.max(1e-5, S[1][1]);
+      const vLon = Math.max(1e-5, S[3][3]);
+      const cSadLon = S[1][3];
+      const cSadHap = S[1][0];
+      const cLonHap = S[3][0];
+
+      const a = cSadLon / vSad;
+      const det = Math.max(1e-6, vSad * vLon - cSadLon * cSadLon);
+      const cPrime = (vLon * cSadHap - cSadLon * cLonHap) / det;
+      const b = (-cSadLon * cSadHap + vSad * cLonHap) / det;
+      const indirect = a * b;
+      const total = cSadHap / vSad;
+      return { a, b, cPrime, indirect, total };
+    }
+
+    function fitVar1(pairs) {
+      // pairs: array of { x: [4], y: [4] } => Y = Phi * X + e
+      if (pairs.length < 8) return matZero(4);
+      const XtX = matZero(4);
+      const XtY = matZero(4);
+      for (const { x, y } of pairs) {
+        for (let i = 0; i < 4; i++) {
+          for (let j = 0; j < 4; j++) {
+            XtX[i][j] += x[i] * x[j];
+            XtY[i][j] += x[i] * y[j];
+          }
+        }
+      }
+      // Small ridge for numerical stability
+      for (let i = 0; i < 4; i++) XtX[i][i] += 1e-4;
+      const B = matMul(matInv(XtX), XtY); // B[from][to]
+      return matT(B); // Phi[to][from]
+    }
+
+    function fitLatentCFA(S) {
+      // 3-indicator CFA: x1 = Sad (1), x2 = Anx (2), x3 = -Hap (0), outcome y = Lon (3)
+      const T = [
+        [ 0, 1, 0, 0],
+        [ 0, 0, 1, 0],
+        [-1, 0, 0, 0],
+        [ 0, 0, 0, 1]
+      ];
+      const M = matMul(matMul(T, S), matT(T));
+      const v1 = Math.max(1e-4, M[0][0]);
+      const v2 = Math.max(1e-4, M[1][1]);
+      const v3 = Math.max(1e-4, M[2][2]);
+      const vy = Math.max(1e-4, M[3][3]);
+      const s12 = Math.max(0.015, M[0][1]);
+      const s13 = Math.max(0.015, M[0][2]);
+      const s23 = Math.max(0.015, M[1][2]);
+      const s1y = M[0][3], s2y = M[1][3], s3y = M[2][3];
+
+      // Exact unit-variance 3-indicator loadings (bounded below heywood threshold)
+      let l1 = Math.min(Math.sqrt((s12 * s13) / s23), Math.sqrt(0.92 * v1));
+      let l2 = Math.min(Math.sqrt((s12 * s23) / s13), Math.sqrt(0.92 * v2));
+      let l3 = Math.min(Math.sqrt((s13 * s23) / s12), Math.sqrt(0.92 * v3));
+
+      // Structural path from unit-variance latent factor eta -> Loneliness
+      const denomL = Math.max(1e-5, l1 * l1 + l2 * l2 + l3 * l3);
+      const betaLatUnstd = (l1 * s1y + l2 * s2y + l3 * s3y) / denomL;
+      const betaLatStd = betaLatUnstd / Math.sqrt(vy);
+
+      // Compare with manifest equal-weight composite Z = (Sad + Anx - Hap)/3
+      // Standardized to unit variance before regression so scale matches unit-variance eta!
+      const varComp = (v1 + v2 + v3 + 2 * (M[0][1] + M[0][2] + M[1][2])) / 9;
+      const covCompY = (s1y + s2y + s3y) / 3;
+      const betaManUnstd = covCompY / Math.sqrt(Math.max(1e-5, varComp));
+      const betaManStd = covCompY / Math.sqrt(Math.max(1e-5, varComp * vy));
+
+      const sumL = l1 + l2 + l3;
+      const sumTheta = Math.max(1e-4, (v1 - l1 * l1) + (v2 - l2 * l2) + (v3 - l3 * l3));
+      const omega = (sumL * sumL) / (sumL * sumL + sumTheta);
+
+      return {
+        stdLoadings: [l1 / Math.sqrt(v1), l2 / Math.sqrt(v2), l3 / Math.sqrt(v3)],
+        omega,
+        betaLatUnstd,
+        betaLatStd,
+        betaManUnstd,
+        betaManStd
+      };
+    }
+
+    function runAnalyses() {
+      const { persons, allObs } = sim;
+      const N = persons.length;
+      const nTot = allObs.length;
+
+      // 1. Pooled total covariance
+      const { mean: grandMean, S: S_total } = computeCovariance(allObs.map(o => o.y));
+
+      // 2. Muthén's MUML Two-Level Covariance Decomposition (Sigma_W, Sigma_B_latent)
+      const SSW = matZero(4);
+      const SSB = matZero(4);
+      const personMeans = [];
+      let sumNiSq = 0;
+
+      for (const p of persons) {
+        const ni = p.obs.length;
+        sumNiSq += ni * ni;
+        const pm = [0, 0, 0, 0];
+        for (const o of p.obs) for (let j = 0; j < 4; j++) pm[j] += o.y[j];
+        for (let j = 0; j < 4; j++) pm[j] /= ni;
+        personMeans.push(pm);
+        p.mean = pm;
+
+        for (const o of p.obs) {
+          for (let i = 0; i < 4; i++)
+            for (let j = 0; j < 4; j++) SSW[i][j] += (o.y[i] - pm[i]) * (o.y[j] - pm[j]);
+        }
+        for (let i = 0; i < 4; i++)
+          for (let j = 0; j < 4; j++) SSB[i][j] += ni * (pm[i] - grandMean[i]) * (pm[j] - grandMean[j]);
+      }
+
+      const S_W = matScale(SSW, 1 / Math.max(1, nTot - N));
+      const MS_B = matScale(SSB, 1 / Math.max(1, N - 1));
+      const cBar = (nTot - sumNiSq / nTot) / Math.max(1, N - 1);
+      const rawSigmaB = matScale(matSub(MS_B, S_W), 1 / Math.max(1, cBar));
+      const S_B_latent = psdClamp(rawSigmaB, 0.002);
+
+      // Observed cluster-mean covariance (ignoring sampling error -> Lüdtke's bias)
+      const { S: S_B_obs } = computeCovariance(personMeans);
+
+      // Empirical ICCs
+      const iccs = [0, 1, 2, 3].map(j => {
+        const vb = Math.max(0, rawSigmaB[j][j]);
+        const vw = Math.max(1e-6, S_W[j][j]);
+        return vb / (vb + vw);
+      });
+
+      // Two-Level 1-1-1 Mediation (Sad -> Lon -> Hap)
+      const medW = fitMediationFromCov(S_W);
+      const medB_lat = fitMediationFromCov(S_B_latent);
+      const medB_obs = fitMediationFromCov(S_B_obs);
+      const medPool = fitMediationFromCov(S_total);
+
+      // 3. Discrete Lag-1 MSEM vs Pooled VAR(1)
+      const pairsMsemAll = [];
+      const pairsMsemDay = [];
+      const pairsPoolAll = [];
+      for (const p of persons) {
+        const obs = p.obs;
+        for (let k = 1; k < obs.length; k++) {
+          const xW = obs[k - 1].y.map((v, j) => v - p.mean[j]);
+          const yW = obs[k].y.map((v, j) => v - p.mean[j]);
+          const xP = obs[k - 1].y.map((v, j) => v - grandMean[j]);
+          const yP = obs[k].y.map((v, j) => v - grandMean[j]);
+          pairsMsemAll.push({ x: xW, y: yW });
+          pairsPoolAll.push({ x: xP, y: yP });
+          if (obs[k].dt < 8.0) pairsMsemDay.push({ x: xW, y: yW });
+        }
+      }
+      const phiMsemAll = fitVar1(pairsMsemAll);
+      const phiMsemDay = pairsMsemDay.length >= 10 ? fitVar1(pairsMsemDay) : phiMsemAll;
+      const phiPoolAll = fitVar1(pairsPoolAll);
+
+      // 4. Latent Factor MSEM (Level-1 Within + Level-2 Between)
+      const cfaW = fitLatentCFA(S_W);
+      const cfaB = fitLatentCFA(S_B_latent);
+
+      // 5. Person-Specific Random Slopes (Sadness -> Loneliness within-person)
+      // Compute OLS slope & SE per person, then DerSimonian-Laird / Empirical Bayes shrinkage
+      const rawSlopes = [];
+      for (const p of persons) {
+        let sxx = 0, sxy = 0, syy = 0;
+        const n = p.obs.length;
+        for (const o of p.obs) {
+          const dx = o.y[1] - p.mean[1];
+          const dy = o.y[3] - p.mean[3];
+          sxx += dx * dx;
+          sxy += dx * dy;
+          syy += dy * dy;
+        }
+        const b = sxx > 1e-4 ? sxy / sxx : 0;
+        const rss = Math.max(1e-4, syy - b * sxy);
+        const s2 = rss / Math.max(1, n - 2);
+        const v = sxx > 1e-4 ? s2 / sxx : 0.25;
+        rawSlopes.push({ pid: p.pid, b, v, se: Math.sqrt(v), n });
+      }
+      // Estimate between-person slope variance tau^2 via weighted moments
+      const wSum = rawSlopes.reduce((s, r) => s + 1 / r.v, 0);
+      const bFixed = rawSlopes.reduce((s, r) => s + r.b / r.v, 0) / wSum;
+      const Qstat = rawSlopes.reduce((s, r) => s + ((r.b - bFixed) ** 2) / r.v, 0);
+      const w2Sum = rawSlopes.reduce((s, r) => s + (1 / r.v) ** 2, 0);
+      const Cdenom = Math.max(1e-6, wSum - w2Sum / wSum);
+      const tau2 = Math.max(0, (Qstat - (N - 1)) / Cdenom);
+
+      // Empirical Bayes shrunk slopes & posterior SEs
+      const ebSlopes = rawSlopes.map(r => {
+        const shrink = tau2 / (tau2 + r.v + 1e-9);
+        const eb = bFixed + shrink * (r.b - bFixed);
+        const postVar = (tau2 * r.v) / (tau2 + r.v + 1e-9) + (1 - shrink) * (1 / wSum);
+        return {
+          pid: r.pid,
+          raw: r.b,
+          eb,
+          se: Math.sqrt(Math.max(1e-5, postVar)),
+          ciLo: eb - 1.96 * Math.sqrt(Math.max(1e-5, postVar)),
+          ciHi: eb + 1.96 * Math.sqrt(Math.max(1e-5, postVar))
+        };
+      });
+      ebSlopes.sort((a, b) => a.eb - b.eb);
+
+      analysis = {
+        grandMean,
+        S_total,
+        S_W,
+        S_B_latent,
+        S_B_obs,
+        iccs,
+        medW,
+        medB_lat,
+        medB_obs,
+        medPool,
+        phiMsemAll,
+        phiMsemDay,
+        phiPoolAll,
+        cfaW,
+        cfaB,
+        bFixed,
+        tauSD: Math.sqrt(tau2),
+        ebSlopes
+      };
+    }
+
+    // =========================================================================
+    // 6. THEME-AWARE CANVAS UTILITIES
+    // =========================================================================
+    function getThemeColors() {
+      const cs = getComputedStyle(document.documentElement);
+      const get = (v, fb) => (cs.getPropertyValue(v) || "").trim() || fb;
+      const hasHostTheme = Boolean((cs.getPropertyValue("--background") || "").trim());
+      const isLight = hasHostTheme
+        ? document.documentElement.classList.contains("light")
+        : true;
+      return {
+        fg: get("--foreground", isLight ? "#111827" : "#f3f4f6"),
+        muted: get("--muted-foreground", isLight ? "#4b5563" : "#9ca3af"),
+        border: get("--border", isLight ? "#d1d5db" : "#374151"),
+        card: get("--card", isLight ? "#ffffff" : "#1f2937"),
+        bg: get("--background", isLight ? "#f9fafb" : "#111827"),
+        primary: get("--primary", "#2563eb"),
+        success: get("--success", "#10b981"),
+        error: get("--error", "#dc2626"),
+        warning: get("--warning", "#d97706"),
+        // Same 4 variable colors as the Continuous-Time lab:
+        // Happiness (blue), Sadness (teal/green), Anxiety (magenta/pink), Loneliness (violet)
+        series: [
+          get("--chart-1", "#3b82f6"),
+          get("--chart-2", "#10b981"),
+          get("--chart-5", "#ec4899"),
+          get("--chart-3", "#8b5cf6")
+        ],
+        clusters: [
+          get("--chart-1", "#3b82f6"),
+          get("--chart-2", "#10b981"),
+          get("--chart-3", "#8b5cf6"),
+          get("--chart-4", "#f59e0b"),
+          get("--chart-5", "#ec4899"),
+          get("--chart-6", "#06b6d4")
+        ]
+      };
+    }
+
+    function setupCanvas(canvas) {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      const w = Math.max(100, Math.floor(rect.width));
+      const h = Math.max(100, Math.floor(rect.height));
+      if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+      }
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      return { ctx, w, h };
+    }
+
+    function renderLegend(containerId, items) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = items.map(it => `
+        <span class="inline-flex items-center gap-1.5 text-[var(--foreground)]">
+          <span class="inline-block w-3 h-1 rounded-full" style="background:${it.color}"></span>${it.label}
+        </span>
+      `).join("");
+    }
+
+    function fmtSign(v, dec = 2) {
+      return `${v >= 0 ? "+" : ""}${v.toFixed(dec)}`;
+    }
+
+    // =========================================================================
+    // 7. TAB 1 RENDERER: TWO-LEVEL DECOMPOSITION & 1-1-1 MEDIATION
+    // =========================================================================
+    function renderTabDecomp() {
+      const C = getThemeColors();
+      const [ix, iy] = state.scatterPair;
+
+      // --- 1A. Clustered Scatter Plot ---
+      const canvas = document.getElementById("canvas-scatter");
+      const { ctx, w, h } = setupCanvas(canvas);
+      const pad = { l: 48, r: 18, t: 16, b: 36 };
+      const pw = w - pad.l - pad.r;
+      const ph = h - pad.t - pad.b;
+
+      // Determine bounds across all observations
+      let minX = -2.5, maxX = 2.5, minY = -2.5, maxY = 2.5;
+      for (const o of sim.allObs) {
+        minX = Math.min(minX, o.y[ix] - 0.3);
+        maxX = Math.max(maxX, o.y[ix] + 0.3);
+        minY = Math.min(minY, o.y[iy] - 0.3);
+        maxY = Math.max(maxY, o.y[iy] + 0.3);
+      }
+      const xOf = v => pad.l + ((v - minX) / (maxX - minX)) * pw;
+      const yOf = v => pad.t + ((maxY - v) / (maxY - minY)) * ph;
+
+      // Grid
+      ctx.strokeStyle = C.border;
+      ctx.lineWidth = 1;
+      ctx.font = "11px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.fillStyle = C.muted;
+      for (let i = 0; i <= 4; i++) {
+        const vx = minX + (i / 4) * (maxX - minX);
+        const vy = minY + (i / 4) * (maxY - minY);
+        const gx = xOf(vx), gy = yOf(vy);
+        ctx.beginPath(); ctx.moveTo(gx, pad.t); ctx.lineTo(gx, pad.t + ph); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(pad.l, gy); ctx.lineTo(pad.l + pw, gy); ctx.stroke();
+        ctx.textAlign = "center"; ctx.textBaseline = "top";
+        ctx.fillText(vx.toFixed(1), gx, pad.t + ph + 6);
+        ctx.textAlign = "right"; ctx.textBaseline = "middle";
+        ctx.fillText(vy.toFixed(1), pad.l - 8, gy);
+      }
+      ctx.fillStyle = C.muted;
+      ctx.font = "12px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(`${VARS[ix]} (EMA Score, SD units)`, pad.l + pw / 2, h - 6);
+
+      // Slopes from MSEM covariance matrices
+      const betaW = analysis.S_W[ix][iy] / Math.max(1e-5, analysis.S_W[ix][ix]);
+      const betaB = analysis.S_B_latent[ix][iy] / Math.max(1e-5, analysis.S_B_latent[ix][ix]);
+      const betaPool = analysis.S_total[ix][iy] / Math.max(1e-5, analysis.S_total[ix][ix]);
+      const gmX = analysis.grandMean[ix], gmY = analysis.grandMean[iy];
+
+      // Plot points for up to 12 Veterans (keeps visual crisp & legible) + all person centroids
+      const showCount = Math.min(12, sim.persons.length);
+      for (let p = 0; p < showCount; p++) {
+        const person = sim.persons[p];
+        const col = C.clusters[p % C.clusters.length];
+        ctx.fillStyle = col;
+        ctx.globalAlpha = 0.28;
+        for (const o of person.obs) {
+          ctx.beginPath();
+          ctx.arc(xOf(o.y[ix]), yOf(o.y[iy]), 2.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        // Within-person mini slope segment centered on person's centroid
+        const pmx = person.mean[ix], pmy = person.mean[iy];
+        const span = 0.9;
+        ctx.strokeStyle = col;
+        ctx.globalAlpha = 0.65;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(xOf(pmx - span), yOf(pmy - span * betaW));
+        ctx.lineTo(xOf(pmx + span), yOf(pmy + span * betaW));
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+
+      // Draw all N person centroids as diamonds
+      for (let p = 0; p < sim.persons.length; p++) {
+        const pm = sim.persons[p].mean;
+        const cx = xOf(pm[ix]), cy = yOf(pm[iy]);
+        ctx.fillStyle = p < showCount ? C.clusters[p % C.clusters.length] : C.muted;
+        ctx.strokeStyle = C.card;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - 4.5); ctx.lineTo(cx + 4.5, cy);
+        ctx.lineTo(cx, cy + 4.5); ctx.lineTo(cx - 4.5, cy);
+        ctx.closePath();
+        ctx.fill(); ctx.stroke();
+      }
+
+      // Clip & draw the 3 global regression lines
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(pad.l, pad.t, pw, ph);
+      ctx.clip();
+
+      const drawLine = (slope, color, width, dash) => {
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = width;
+        if (dash) ctx.setLineDash(dash);
+        ctx.beginPath();
+        ctx.moveTo(xOf(minX), yOf(gmY + slope * (minX - gmX)));
+        ctx.lineTo(xOf(maxX), yOf(gmY + slope * (maxX - gmX)));
+        ctx.stroke();
+        ctx.restore();
+      };
+
+      drawLine(betaPool, C.muted, 2.2, [6, 4]);
+      drawLine(betaW, C.primary, 2.6, null);
+      if (state.icc > 0.01) drawLine(betaB, C.error, 2.8, null);
+      ctx.restore();
+
+      // Scatter readout
+      const opposite = state.icc > 0.05 && (betaB * betaW < -0.02);
+      document.getElementById("scatter-readout").innerHTML = `
+        <strong class="text-[var(--foreground)]">${VARS[ix]} → ${VARS[iy]}:</strong>
+        Within-Person (Level 1) <span class="font-mono font-semibold" style="color:${C.primary}">β<sub>W</sub> = ${fmtSign(betaW)}</span> ·
+        Between-Person (Level 2) <span class="font-mono font-semibold" style="color:${C.error}">β<sub>B</sub> = ${state.icc > 0.01 ? fmtSign(betaB) : "N/A (ICC=0)"}</span> ·
+        Naive Pooled <span class="font-mono font-semibold text-[var(--foreground)]">β<sub>Total</sub> = ${fmtSign(betaPool)}</span>.
+        ${opposite
+          ? `<br/><strong style="color:${C.warning}">Simpson's Paradox Detected!</strong> The Between-Person trait slope and Within-Person state slope have <em>opposite signs</em>—a single-level pooled model blends them into a misleading estimate!`
+          : state.icc <= 0.01
+            ? `<br/>At <strong>ICC = 0</strong> (Abplanalp et al.'s single-global-equilibrium assumption), all Veterans share mean 0 so Pooled ≈ Within-Person.`
+            : `<br/>Notice how the dashed <em>Naive Pooled</em> slope sits pulled between β<sub>W</sub> and β<sub>B</sub>, confounding stable person traits with momentary fluctuations.`}
+      `;
+
+      // --- 1B. ICC Bars ---
+      const iccWrap = document.getElementById("icc-bars");
+      iccWrap.innerHTML = VARS.map((name, i) => {
+        const pct = Math.max(0, Math.min(100, analysis.iccs[i] * 100));
+        return `
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs">
+              <span class="font-medium text-[var(--foreground)]">${name}</span>
+              <span class="font-mono text-[var(--muted-foreground)]">ICC = ${analysis.iccs[i].toFixed(2)} (${pct.toFixed(0)}% Between / ${(100 - pct).toFixed(0)}% Within)</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full overflow-hidden bg-[var(--background)] border border-[var(--border)] flex">
+              <div style="width:${pct.toFixed(1)}%; background:${C.series[i]}" title="Between-Person Trait Variance"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // --- 1C. Two-Level 1-1-1 Mediation Diagram ---
+      drawMediationDiagram();
+
+      // --- 1D. Mediation Table ---
+      const tbl = document.getElementById("mediation-table");
+      const rows = [
+        { label: "MSEM Level 1 (Within)", m: analysis.medW, hi: true },
+        { label: "MSEM Level 2 (Latent)", m: analysis.medB_lat, hi: true },
+        { label: "Observed Means L2 (Lüdtke bias)", m: analysis.medB_obs, hi: false },
+        { label: "Naive Pooled (Single-Level)", m: analysis.medPool, hi: false }
+      ];
+      tbl.innerHTML = `
+        <thead>
+          <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+            <th class="p-1.5 text-left font-sans">Estimator</th>
+            <th class="p-1.5 text-right">a (S→L)</th>
+            <th class="p-1.5 text-right">b (L→H)</th>
+            <th class="p-1.5 text-right">c' (S→H)</th>
+            <th class="p-1.5 text-right">a·b</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows.map(r => `
+            <tr class="border-b border-[var(--border)] ${r.hi ? "text-[var(--foreground)]" : "text-[var(--muted-foreground)]"}">
+              <td class="p-1.5 font-sans ${r.hi ? "font-medium" : ""}">${r.label}</td>
+              <td class="p-1.5 text-right">${fmtSign(r.m.a)}</td>
+              <td class="p-1.5 text-right">${fmtSign(r.m.b)}</td>
+              <td class="p-1.5 text-right">${fmtSign(r.m.cPrime)}</td>
+              <td class="p-1.5 text-right font-semibold">${fmtSign(r.m.indirect)}</td>
+            </tr>
+          `).join("")}
+        </tbody>
+      `;
+
+      document.getElementById("mediation-note").innerHTML =
+        `<strong class="text-[var(--foreground)]">Why Latent MSEM beats observed person means:</strong> Simply averaging each Veteran's prompts mixes Level-1 sampling noise into Level-2 means (<em>Lüdtke's bias</em>), pulling Observed L2 estimates toward Level-1. MSEM subtracts <span class="font-mono">Σ̂<sub>W</sub>/c̄</span> to recover unbiased Level-2 paths.`;
+    }
+
+    function drawMediationDiagram() {
+      const canvas = document.getElementById("canvas-mediation");
+      const { ctx, w, h } = setupCanvas(canvas);
+      const C = getThemeColors();
+
+      // Split left (Within L1) and right (Between L2)
+      const panels = [
+        { x0: 0, pw: w * 0.5, title: "Level 1: Within-Person", m: analysis.medW, col: C.primary },
+        { x0: w * 0.5, pw: w * 0.5, title: "Level 2: Between-Person", m: analysis.medB_lat, col: C.error }
+      ];
+
+      // Divider
+      ctx.strokeStyle = C.border;
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(w * 0.5, 8); ctx.lineTo(w * 0.5, h - 8); ctx.stroke();
+
+      for (const P of panels) {
+        const cx = P.x0 + P.pw * 0.5;
+        ctx.fillStyle = P.col;
+        ctx.font = "bold 11px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(P.title, cx, 16);
+
+        const nodes = {
+          sad: { x: P.x0 + P.pw * 0.22, y: h * 0.72, lbl: "Sad", col: C.series[1] },
+          lon: { x: cx,                 y: h * 0.30, lbl: "Lon", col: C.series[3] },
+          hap: { x: P.x0 + P.pw * 0.78, y: h * 0.72, lbl: "Hap", col: C.series[0] }
+        };
+        const r = 19;
+
+        const arrow = (n1, n2, label, ox, oy) => {
+          const dx = n2.x - n1.x, dy = n2.y - n1.y;
+          const d = Math.hypot(dx, dy) || 1;
+          const sx = n1.x + (dx / d) * (r + 2), sy = n1.y + (dy / d) * (r + 2);
+          const ex = n2.x - (dx / d) * (r + 4), ey = n2.y - (dy / d) * (r + 4);
+          ctx.strokeStyle = C.muted;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(ex, ey); ctx.stroke();
+          const ang = Math.atan2(ey - sy, ex - sx);
+          ctx.fillStyle = C.muted;
+          ctx.beginPath();
+          ctx.moveTo(ex, ey);
+          ctx.lineTo(ex - 6 * Math.cos(ang - 0.4), ey - 6 * Math.sin(ang - 0.4));
+          ctx.lineTo(ex - 6 * Math.cos(ang + 0.4), ey - 6 * Math.sin(ang + 0.4));
+          ctx.closePath(); ctx.fill();
+
+          ctx.fillStyle = C.fg;
+          ctx.font = "bold 10px ui-monospace, monospace";
+          ctx.textAlign = "center";
+          ctx.fillText(label, (sx + ex) / 2 + ox, (sy + ey) / 2 + oy);
+        };
+
+        arrow(nodes.sad, nodes.lon, `a=${fmtSign(P.m.a)}`, -26, -8);
+        arrow(nodes.lon, nodes.hap, `b=${fmtSign(P.m.b)}`, 26, -8);
+        arrow(nodes.sad, nodes.hap, `c'=${fmtSign(P.m.cPrime)}`, 0, 15);
+
+        for (const key of ["sad", "lon", "hap"]) {
+          const nd = nodes[key];
+          ctx.fillStyle = C.card;
+          ctx.strokeStyle = nd.col;
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(nd.x, nd.y, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = C.fg;
+          ctx.font = "bold 10px system-ui, sans-serif";
+          ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillText(nd.lbl, nd.x, nd.y);
+        }
+      }
+    }
+
+    // =========================================================================
+    // 8. TAB 2 RENDERER: DISCRETE LAG-1 MSEM VS CONTINUOUS-TIME
+    // =========================================================================
+    function getSelectedMsemPhi() {
+      if (state.lagSpec === "msem_day") return analysis.phiMsemDay;
+      if (state.lagSpec === "pooled_all") return analysis.phiPoolAll;
+      return analysis.phiMsemAll;
+    }
+
+    function renderMatrixTable(tableId, M) {
+      const tbl = document.getElementById(tableId);
+      let html = `<thead><tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+        <th class="p-1.5 text-left">To \\ From</th>
+        ${SHORT.map(s => `<th class="p-1.5 text-right">${s}</th>`).join("")}
+      </tr></thead><tbody>`;
+      for (let r = 0; r < 4; r++) {
+        html += `<tr class="border-b border-[var(--border)]">
+          <td class="p-1.5 font-semibold text-[var(--foreground)]">${SHORT[r]}</td>`;
+        for (let c = 0; c < 4; c++) {
+          const v = M[r][c];
+          const intensity = Math.min(0.42, Math.abs(v) * 0.55);
+          const bg = v >= 0
+            ? `rgba(239, 68, 68, ${intensity.toFixed(2)})`
+            : `rgba(59, 130, 246, ${intensity.toFixed(2)})`;
+          const diagStyle = r === c ? "font-bold underline" : "";
+          html += `<td class="p-1.5 text-right rounded ${diagStyle}" style="background:${bg}">${fmtSign(v, 3)}</td>`;
+        }
+        html += `</tr>`;
+      }
+      html += `</tbody>`;
+      tbl.innerHTML = html;
+    }
+
+    function renderTabLag() {
+      const C = getThemeColors();
+      const canvas = document.getElementById("canvas-lag");
+      const { ctx, w, h } = setupCanvas(canvas);
+      const pad = { l: 48, r: 18, t: 18, b: 36 };
+      const pw = w - pad.l - pad.r;
+      const ph = h - pad.t - pad.b;
+
+      let specs = [];
+      if (state.lagMode === "auto") {
+        specs = [
+          { r: 0, c: 0, colIdx: 0, label: "Hap → Hap" },
+          { r: 1, c: 1, colIdx: 1, label: "Sad → Sad" },
+          { r: 2, c: 2, colIdx: 2, label: "Anx → Anx" },
+          { r: 3, c: 3, colIdx: 3, label: "Lon → Lon" }
+        ];
+      } else if (state.lagMode === "lon2mood") {
+        specs = [
+          { r: 0, c: 3, colIdx: 0, label: "Lon → Hap" },
+          { r: 1, c: 3, colIdx: 1, label: "Lon → Sad" },
+          { r: 2, c: 3, colIdx: 2, label: "Lon → Anx" }
+        ];
+      } else {
+        specs = [
+          { r: 3, c: 0, colIdx: 0, label: "Hap → Lon" },
+          { r: 3, c: 1, colIdx: 1, label: "Sad → Lon" },
+          { r: 3, c: 2, colIdx: 2, label: "Anx → Lon" }
+        ];
+      }
+
+      renderLegend("lag-legend", specs.map(s => ({ color: C.series[s.colIdx], label: s.label })));
+
+      const phiMsem = getSelectedMsemPhi();
+      const Npts = 200;
+      const ts = [];
+      for (let i = 0; i <= Npts; i++) {
+        const u = i / Npts;
+        ts.push(24 * (0.25 * u + 0.75 * u * u));
+      }
+      const phisCT = ts.map(t => expm(matScale(PAPER_A, t)));
+
+      let minY = state.lagMode === "auto" ? -0.05 : -0.15;
+      let maxY = state.lagMode === "auto" ? 1.05 : 0.60;
+      specs.forEach(s => {
+        const mv = phiMsem[s.r][s.c];
+        minY = Math.min(minY, mv - 0.08);
+        maxY = Math.max(maxY, mv + 0.08);
+      });
+
+      const xOf = t => pad.l + (Math.min(24, Math.max(0, t)) / 24) * pw;
+      const yOf = v => pad.t + ((maxY - Math.max(minY, Math.min(maxY, v))) / (maxY - minY)) * ph;
+
+      // Background histogram of actual sample Δt values (matching Paper Supplementary Fig!)
+      const bins = 24;
+      const counts = new Array(bins).fill(0);
+      for (const d of sim.allDts) {
+        const b = Math.min(bins - 1, Math.floor(d));
+        counts[b]++;
+      }
+      const maxCount = Math.max(1, ...counts);
+      ctx.save();
+      ctx.fillStyle = C.muted;
+      ctx.globalAlpha = 0.14;
+      for (let b = 0; b < bins; b++) {
+        const bh = (counts[b] / maxCount) * (ph * 0.28);
+        const bx = xOf(b), bw = Math.max(2, xOf(b + 1) - xOf(b) - 1);
+        ctx.fillRect(bx, pad.t + ph - bh, bw, bh);
+      }
+      ctx.restore();
+
+      // Grid
+      ctx.strokeStyle = C.border;
+      ctx.lineWidth = 1;
+      ctx.font = "11px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.fillStyle = C.muted;
+      for (let i = 0; i <= 5; i++) {
+        const val = minY + (i / 5) * (maxY - minY);
+        const y = yOf(val);
+        ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + pw, y); ctx.stroke();
+        ctx.textAlign = "right"; ctx.textBaseline = "middle";
+        ctx.fillText(val.toFixed(2), pad.l - 8, y);
+      }
+      for (let t = 0; t <= 24; t += 4) {
+        const x = xOf(t);
+        ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, pad.t + ph); ctx.stroke();
+        ctx.textAlign = "center"; ctx.textBaseline = "top";
+        ctx.fillText(`${t}h`, x, pad.t + ph + 6);
+      }
+
+      // Zero line
+      if (minY < 0 && maxY > 0) {
+        ctx.save();
+        ctx.strokeStyle = C.muted;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.moveTo(pad.l, yOf(0)); ctx.lineTo(pad.l + pw, yOf(0)); ctx.stroke();
+        ctx.restore();
+      }
+
+      // Mean Δt vertical guide
+      const meanDtDisplay = state.lagSpec === "msem_day"
+        ? (sim.allDts.filter(d => d < 8).reduce((a, b) => a + b, 0) / Math.max(1, sim.allDts.filter(d => d < 8).length))
+        : sim.meanDt;
+      const mx = xOf(meanDtDisplay);
+      ctx.save();
+      ctx.strokeStyle = C.fg;
+      ctx.globalAlpha = 0.35;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath(); ctx.moveTo(mx, pad.t); ctx.lineTo(mx, pad.t + ph); ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = C.muted;
+      ctx.font = "10px ui-monospace, monospace";
+      ctx.textAlign = meanDtDisplay > 18 ? "right" : "left";
+      ctx.fillText(`Mean Δt = ${meanDtDisplay.toFixed(1)}h`, mx + (meanDtDisplay > 18 ? -6 : 6), pad.t + 10);
+
+      // True Continuous-Time curves (solid)
+      specs.forEach(s => {
+        ctx.strokeStyle = C.series[s.colIdx];
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ts.forEach((t, idx) => {
+          const x = xOf(t), y = yOf(phisCT[idx][s.r][s.c]);
+          if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+
+        // Discrete Lag-1 MSEM flat estimate line + diamond at Mean Δt
+        const mv = phiMsem[s.r][s.c];
+        const my = yOf(mv);
+        ctx.save();
+        ctx.strokeStyle = C.series[s.colIdx];
+        ctx.setLineDash([6, 4]);
+        ctx.lineWidth = 1.6;
+        ctx.globalAlpha = 0.75;
+        ctx.beginPath(); ctx.moveTo(pad.l, my); ctx.lineTo(pad.l + pw, my); ctx.stroke();
+        ctx.restore();
+
+        // Diamond marker
+        ctx.fillStyle = C.series[s.colIdx];
+        ctx.strokeStyle = C.card;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(mx, my - 6.5); ctx.lineTo(mx + 6.5, my);
+        ctx.lineTo(mx, my + 6.5); ctx.lineTo(mx - 6.5, my);
+        ctx.closePath();
+        ctx.fill(); ctx.stroke();
+      });
+
+      ctx.fillStyle = C.muted;
+      ctx.font = "12px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("Time-Interval Δt (Hours)  ·  Gray bars = sample Δt histogram", pad.l + pw / 2, h - 6);
+
+      // Render Matrices
+      renderMatrixTable("msem-phi-table", phiMsem);
+      const refDt = state.ctRef === "mean" ? meanDtDisplay : parseFloat(state.ctRef);
+      renderMatrixTable("ct-phi-table", expm(matScale(PAPER_A, refDt)));
+
+      // Diagnostic callout
+      const ct12 = expm(matScale(PAPER_A, 0.2));
+      const msemS2L = phiMsem[3][1];
+      const msemH2H = phiMsem[0][0];
+      const msemL2H = phiMsem[0][3];
+      const pooledNote = state.lagSpec === "pooled_all" && state.icc > 0.1
+        ? `<strong style="color:${C.error}">Trait Confounding Alert:</strong> Because you chose <em>Naive Pooled VAR(1)</em> without Level-2 random intercepts (ICC = ${state.icc.toFixed(2)}), auto-regressive persistence is artificially inflated (e.g., Hap→Hap = ${fmtSign(msemH2H)}) by stable between-person traits!`
+        : `<strong class="text-[var(--foreground)]">Key Comparison:</strong> True CT peak for <strong>Sad → Lon</strong> at 12 min is <span class="font-mono font-semibold">${fmtSign(ct12[3][1])}</span>, whereas this discrete Lag-1 MSEM estimates <span class="font-mono font-semibold">${fmtSign(msemS2L)}</span> (blurred across Δt = 9 min to overnight gaps). For <strong>Lon → Hap</strong>, true CT is negative at 12 min (<span class="font-mono">${fmtSign(ct12[0][3])}</span>) then flips positive later—a sign reversal a single discrete MSEM estimate (<span class="font-mono">${fmtSign(msemL2H)}</span>) cannot represent!`;
+      document.getElementById("lag-diagnostic").innerHTML = pooledNote;
+    }
+
+    // =========================================================================
+    // 9. TAB 3 RENDERER: LATENT FACTOR MSEM & RANDOM SLOPES
+    // =========================================================================
+    function renderTabLatent() {
+      const C = getThemeColors();
+      drawCfaDiagram(C);
+      drawAttenuationBars(C);
+      drawCaterpillarPlot(C);
+
+      const { cfaW, cfaB, bFixed, tauSD, ebSlopes } = analysis;
+      document.getElementById("cfa-note").innerHTML = `
+        <strong class="text-[var(--foreground)]">Measurement Error Check (σₑ = ${state.measErr.toFixed(2)}):</strong>
+        Within-person McDonald's reliability is <span class="font-mono font-semibold">ω<sub>W</sub> = ${cfaW.omega.toFixed(2)}</span>.
+        The <em>manifest composite</em> regression attenuates to <span class="font-mono font-semibold">${fmtSign(cfaW.betaManUnstd)}</span>,
+        while <strong>Latent MSEM</strong> disattenuates measurement noise to recover <span class="font-mono font-semibold" style="color:${C.primary}">${fmtSign(cfaW.betaLatUnstd)}</span> (Level-2 latent path: <span class="font-mono">${fmtSign(cfaB.betaLatUnstd)}</span>).
+        Drag the top <strong>Measurement Error (σₑ)</strong> slider from 0.00 to 0.80 to watch the manifest bar shrink while Latent MSEM resists attenuation!
+      `;
+
+      const lo = ebSlopes[0].eb, hi = ebSlopes[ebSlopes.length - 1].eb;
+      document.getElementById("rslope-note").innerHTML = `
+        <strong class="text-[var(--foreground)]">Individual Heterogeneity (N = ${sim.persons.length}):</strong>
+        Fixed-effect average Sadness → Loneliness slope is <span class="font-mono font-semibold" style="color:${C.error}">${fmtSign(bFixed)}</span>,
+        but estimated random-slope SD is <span class="font-mono font-semibold" style="color:${C.primary}">τ̂₁ = ${tauSD.toFixed(2)}</span>
+        (Veterans' Empirical Bayes slopes span <span class="font-mono">[${fmtSign(lo)}, ${fmtSign(hi)}]</span>).
+        A fixed-effects CTM assigns every Veteran the exact same red dashed line; MSEM identifies which Veterans need targeted emotion-regulation support.
+      `;
+    }
+
+    function drawCfaDiagram(C) {
+      const canvas = document.getElementById("canvas-cfa");
+      const { ctx, w, h } = setupCanvas(canvas);
+      const { cfaW } = analysis;
+
+      // Latent oval (Negative Mood / Distress) -> Loneliness outcome
+      const lat = { x: w * 0.44, y: h * 0.48 };
+      const out = { x: w * 0.82, y: h * 0.48 };
+      const inds = [
+        { x: w * 0.14, y: h * 0.18, lbl: "Sadness", col: C.series[1], load: cfaW.stdLoadings[0] },
+        { x: w * 0.14, y: h * 0.48, lbl: "Anxiety", col: C.series[2], load: cfaW.stdLoadings[1] },
+        { x: w * 0.14, y: h * 0.78, lbl: "−Happiness", col: C.series[0], load: cfaW.stdLoadings[2] }
+      ];
+
+      // Arrows from latent factor to 3 indicators
+      inds.forEach(ind => {
+        const sx = lat.x - 46, sy = lat.y + (ind.y - lat.y) * 0.25;
+        const ex = ind.x + 42, ey = ind.y;
+        ctx.strokeStyle = C.muted;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(ex, ey); ctx.stroke();
+        const ang = Math.atan2(ey - sy, ex - sx);
+        ctx.fillStyle = C.muted;
+        ctx.beginPath();
+        ctx.moveTo(ex, ey);
+        ctx.lineTo(ex - 6 * Math.cos(ang - 0.4), ey - 6 * Math.sin(ang - 0.4));
+        ctx.lineTo(ex - 6 * Math.cos(ang + 0.4), ey - 6 * Math.sin(ang + 0.4));
+        ctx.closePath(); ctx.fill();
+
+        // Loading label
+        ctx.fillStyle = C.fg;
+        ctx.font = "bold 10px ui-monospace, monospace";
+        ctx.textAlign = "center";
+        ctx.fillText(`λ=${ind.load.toFixed(2)}`, (sx + ex) / 2, (sy + ey) / 2 - 6);
+
+        // Indicator box
+        ctx.fillStyle = C.card;
+        ctx.strokeStyle = ind.col;
+        ctx.lineWidth = 2;
+        ctx.fillRect(ind.x - 38, ind.y - 14, 76, 28);
+        ctx.strokeRect(ind.x - 38, ind.y - 14, 76, 28);
+        ctx.fillStyle = C.fg;
+        ctx.font = "bold 11px system-ui, sans-serif";
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(ind.lbl, ind.x, ind.y);
+
+        // Residual error bubble (e_j)
+        const exx = ind.x - 56;
+        if (exx > 14) {
+          ctx.strokeStyle = C.warning;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.moveTo(exx + 9, ind.y); ctx.lineTo(ind.x - 39, ind.y); ctx.stroke();
+          ctx.beginPath(); ctx.arc(exx, ind.y, 9, 0, Math.PI * 2); ctx.stroke();
+          ctx.fillStyle = C.warning;
+          ctx.font = "9px ui-monospace, monospace";
+          ctx.fillText("e", exx, ind.y);
+        }
+      });
+
+      // Structural arrow: Latent Mood -> Loneliness
+      const sx = lat.x + 50, ex = out.x - 44;
+      ctx.strokeStyle = C.primary;
+      ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.moveTo(sx, lat.y); ctx.lineTo(ex, out.y); ctx.stroke();
+      ctx.fillStyle = C.primary;
+      ctx.beginPath();
+      ctx.moveTo(ex, out.y); ctx.lineTo(ex - 8, out.y - 4.5); ctx.lineTo(ex - 8, out.y + 4.5); ctx.closePath(); ctx.fill();
+
+      ctx.fillStyle = C.primary;
+      ctx.font = "bold 11px ui-monospace, monospace";
+      ctx.textAlign = "center";
+      ctx.fillText(`β_lat = ${fmtSign(cfaW.betaLatUnstd)}`, (sx + ex) / 2, lat.y - 12);
+      ctx.fillStyle = C.muted;
+      ctx.font = "10px system-ui, sans-serif";
+      ctx.fillText(`(std = ${fmtSign(cfaW.betaLatStd)})`, (sx + ex) / 2, lat.y + 14);
+
+      // Latent oval
+      ctx.fillStyle = C.card;
+      ctx.strokeStyle = C.primary;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.ellipse(lat.x, lat.y, 48, 30, 0, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = C.fg;
+      ctx.font = "bold 11px system-ui, sans-serif";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("Latent Mood", lat.x, lat.y - 6);
+      ctx.fillStyle = C.muted;
+      ctx.font = "10px ui-monospace, monospace";
+      ctx.fillText("η (Level 1)", lat.x, lat.y + 9);
+
+      // Outcome box (Loneliness)
+      ctx.fillStyle = C.card;
+      ctx.strokeStyle = C.series[3];
+      ctx.lineWidth = 2.2;
+      ctx.fillRect(out.x - 42, out.y - 18, 84, 36);
+      ctx.strokeRect(out.x - 42, out.y - 18, 84, 36);
+      ctx.fillStyle = C.fg;
+      ctx.font = "bold 11px system-ui, sans-serif";
+      ctx.fillText("Loneliness", out.x, out.y);
+    }
+
+    function drawAttenuationBars(C) {
+      const canvas = document.getElementById("canvas-attenuation");
+      const { ctx, w, h } = setupCanvas(canvas);
+      const { cfaW, cfaB } = analysis;
+
+      const items = [
+        { label: "Within: Latent MSEM (disattenuated)", val: cfaW.betaLatUnstd, col: C.primary },
+        { label: "Within: Manifest Composite (attenuated)", val: cfaW.betaManUnstd, col: C.muted },
+        { label: "Between: Latent MSEM (Level 2)", val: state.icc > 0.02 ? cfaB.betaLatUnstd : 0, col: C.error },
+        { label: "Between: Manifest Composite (Level 2)", val: state.icc > 0.02 ? cfaB.betaManUnstd : 0, col: C.warning }
+      ];
+
+      const pad = { l: 215, r: 54, t: 14, b: 14 };
+      const pw = Math.max(60, w - pad.l - pad.r);
+      const ph = h - pad.t - pad.b;
+      const maxAbs = Math.max(0.9, ...items.map(i => Math.abs(i.val) * 1.15));
+      const rowH = ph / items.length;
+
+      items.forEach((it, idx) => {
+        const y = pad.t + idx * rowH + rowH * 0.5;
+        ctx.fillStyle = C.fg;
+        ctx.font = "11px system-ui, sans-serif";
+        ctx.textAlign = "right"; ctx.textBaseline = "middle";
+        ctx.fillText(it.label, pad.l - 10, y);
+
+        // Track
+        ctx.fillStyle = C.bg;
+        ctx.fillRect(pad.l, y - 9, pw, 18);
+
+        // Bar
+        const bw = (Math.abs(it.val) / maxAbs) * pw;
+        ctx.fillStyle = it.col;
+        ctx.fillRect(pad.l, y - 9, Math.max(2, bw), 18);
+
+        ctx.fillStyle = C.fg;
+        ctx.font = "bold 11px ui-monospace, monospace";
+        ctx.textAlign = "left";
+        ctx.fillText(fmtSign(it.val), pad.l + bw + 6, y);
+      });
+    }
+
+    function drawCaterpillarPlot(C) {
+      const canvas = document.getElementById("canvas-caterpillar");
+      const { ctx, w, h } = setupCanvas(canvas);
+      const { ebSlopes, bFixed } = analysis;
+
+      const pad = { l: 42, r: 18, t: 16, b: 36 };
+      const pw = w - pad.l - pad.r;
+      const ph = h - pad.t - pad.b;
+
+      let minB = Math.min(-0.1, bFixed - 0.5);
+      let maxB = Math.max(1.2, bFixed + 0.5);
+      ebSlopes.forEach(s => {
+        minB = Math.min(minB, s.ciLo - 0.08);
+        maxB = Math.max(maxB, s.ciHi + 0.08);
+      });
+
+      const xOf = v => pad.l + ((v - minB) / (maxB - minB)) * pw;
+      const yOf = idx => pad.t + ((idx + 0.5) / ebSlopes.length) * ph;
+
+      // Grid
+      ctx.strokeStyle = C.border;
+      ctx.lineWidth = 1;
+      ctx.font = "11px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.fillStyle = C.muted;
+      for (let i = 0; i <= 5; i++) {
+        const val = minB + (i / 5) * (maxB - minB);
+        const x = xOf(val);
+        ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, pad.t + ph); ctx.stroke();
+        ctx.textAlign = "center"; ctx.textBaseline = "top";
+        ctx.fillText(val.toFixed(2), x, pad.t + ph + 6);
+      }
+
+      // Zero line
+      if (minB < 0 && maxB > 0) {
+        ctx.save();
+        ctx.strokeStyle = C.muted;
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath(); ctx.moveTo(xOf(0), pad.t); ctx.lineTo(xOf(0), pad.t + ph); ctx.stroke();
+        ctx.restore();
+      }
+
+      // Fixed-effect average line (single CTM estimate)
+      const fx = xOf(bFixed);
+      ctx.save();
+      ctx.strokeStyle = C.error;
+      ctx.lineWidth = 2;
+      ctx.setLineDash([6, 4]);
+      ctx.beginPath(); ctx.moveTo(fx, pad.t); ctx.lineTo(fx, pad.t + ph); ctx.stroke();
+      ctx.restore();
+
+      // Plot each Veteran's EB slope + 95% CI
+      const dotR = ebSlopes.length > 50 ? 2.2 : 3.4;
+      ebSlopes.forEach((s, idx) => {
+        const y = yOf(idx);
+        const xLo = xOf(s.ciLo), xHi = xOf(s.ciHi), xM = xOf(s.eb);
+        ctx.strokeStyle = C.primary;
+        ctx.globalAlpha = 0.55;
+        ctx.lineWidth = ebSlopes.length > 50 ? 1.0 : 1.6;
+        ctx.beginPath(); ctx.moveTo(xLo, y); ctx.lineTo(xHi, y); ctx.stroke();
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = C.primary;
+        ctx.beginPath(); ctx.arc(xM, y, dotR, 0, Math.PI * 2); ctx.fill();
+      });
+
+      ctx.fillStyle = C.muted;
+      ctx.font = "12px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("Person-Specific Sadness → Loneliness Slope (βᵢ)", pad.l + pw / 2, h - 6);
+      ctx.save();
+      ctx.translate(14, pad.t + ph / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.fillText(`Veterans (sorted, N = ${ebSlopes.length})`, 0, 0);
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // 10. TAB 4 RENDERER: DISCRETE MSEM VS CONTINUOUS-TIME IRF COMPARISON
+    // =========================================================================
+    const IRF_PRESETS = {
+      panelA: [0, 0, 0, 1.0],
+      panelB: [0, 0, 0, -1.0],
+      panelC: [1.0, -1.0, -1.0, 0],
+      panelD: [-1.0, 1.0, 1.0, 0]
+    };
+
+    function renderTabCompare() {
+      const C = getThemeColors();
+      const canvas = document.getElementById("canvas-irfcmp");
+      const { ctx, w, h } = setupCanvas(canvas);
+      const pad = { l: 48, r: 18, t: 18, b: 34 };
+      const pw = w - pad.l - pad.r;
+      const ph = h - pad.t - pad.b;
+
+      const y0 = IRF_PRESETS[state.irfPreset];
+      const horizon = 24;
+      const stepDt = Math.max(0.5, sim.meanDt);
+      const phiMsem = analysis.phiMsemAll;
+
+      renderLegend("irfcmp-legend", [
+        ...VARS.map((v, k) => ({ color: C.series[k], label: v })),
+        { color: C.fg, label: "Solid = Continuous-Time (smooth) · Dashed + Dots = Discrete Lag-1 MSEM (steps of Δ̄t)" }
+      ]);
+
+      // Continuous-Time IRF
+      const Npts = 200;
+      const ts = [];
+      for (let i = 0; i <= Npts; i++) {
+        const u = i / Npts;
+        ts.push(horizon * (0.25 * u + 0.75 * u * u));
+      }
+      const ysCT = ts.map(t => matVec(expm(matScale(PAPER_A, t)), y0));
+
+      // Discrete MSEM step forecast: Y_k = Phi^k * Y_0 at t_k = k * meanDt
+      const msemSteps = [{ t: 0, y: [...y0] }];
+      let yCur = [...y0];
+      for (let k = 1; k * stepDt <= horizon + 0.01 && k <= 48; k++) {
+        yCur = matVec(phiMsem, yCur);
+        msemSteps.push({ t: k * stepDt, y: [...yCur] });
+      }
+
+      let minY = -1.1, maxY = 1.1;
+      ysCT.forEach(vec => vec.forEach(v => { minY = Math.min(minY, v * 1.1); maxY = Math.max(maxY, v * 1.1); }));
+      msemSteps.forEach(s => s.y.forEach(v => { minY = Math.min(minY, v * 1.1); maxY = Math.max(maxY, v * 1.1); }));
+      minY = Math.max(-2.5, minY); maxY = Math.min(2.5, maxY);
+
+      const xOf = t => pad.l + (t / horizon) * pw;
+      const yOf = v => pad.t + ((maxY - Math.max(minY, Math.min(maxY, v))) / (maxY - minY)) * ph;
+
+      // Grid
+      ctx.strokeStyle = C.border;
+      ctx.lineWidth = 1;
+      ctx.font = "11px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.fillStyle = C.muted;
+      for (let i = 0; i <= 4; i++) {
+        const val = minY + (i / 4) * (maxY - minY);
+        const y = yOf(val);
+        ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + pw, y); ctx.stroke();
+        ctx.textAlign = "right"; ctx.textBaseline = "middle";
+        ctx.fillText(val.toFixed(2), pad.l - 8, y);
+      }
+      for (let t = 0; t <= horizon; t += 4) {
+        const x = xOf(t);
+        ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, pad.t + ph); ctx.stroke();
+        ctx.textAlign = "center"; ctx.textBaseline = "top";
+        ctx.fillText(`${t}h`, x, pad.t + ph + 6);
+      }
+
+      // Equilibrium line
+      ctx.save();
+      ctx.strokeStyle = C.muted;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(pad.l, yOf(0)); ctx.lineTo(pad.l + pw, yOf(0)); ctx.stroke();
+      ctx.restore();
+
+      // Continuous-Time smooth curves
+      for (let k = 0; k < 4; k++) {
+        ctx.strokeStyle = C.series[k];
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ts.forEach((t, idx) => {
+          const x = xOf(t), y = yOf(ysCT[idx][k]);
+          if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+
+        // Discrete MSEM stepped dashed lines + circle markers
+        ctx.save();
+        ctx.strokeStyle = C.series[k];
+        ctx.setLineDash([5, 4]);
+        ctx.lineWidth = 1.6;
+        ctx.globalAlpha = 0.8;
+        ctx.beginPath();
+        msemSteps.forEach((s, idx) => {
+          const x = xOf(s.t), y = yOf(s.y[k]);
+          if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+        ctx.restore();
+
+        msemSteps.forEach(s => {
+          ctx.fillStyle = C.card;
+          ctx.strokeStyle = C.series[k];
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(xOf(s.t), yOf(s.y[k]), 3.8, 0, Math.PI * 2);
+          ctx.fill(); ctx.stroke();
+        });
+      }
+
+      ctx.fillStyle = C.muted;
+      ctx.font = "12px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(`Time Since Shock (Hours)  ·  Discrete MSEM step size Δ̄t = ${stepDt.toFixed(1)}h`, pad.l + pw / 2, h - 6);
+    }
+
+    // =========================================================================
+    // 11. ORCHESTRATION & EVENT WIRING
+    // =========================================================================
+    function updateSummaryHeader() {
+      document.getElementById("dataset-summary").textContent =
+        `N=${state.N} · ${sim.totalObs} prompts (${sim.avgPrompts.toFixed(1)}/person) · Mean Δt=${sim.meanDt.toFixed(2)}h · ${sim.under1h} gaps <1h`;
+    }
+
+    function renderActiveTab() {
+      updateSummaryHeader();
+      if (state.activeTab === "decomp") renderTabDecomp();
+      if (state.activeTab === "lag") renderTabLag();
+      if (state.activeTab === "latent") renderTabLatent();
+      if (state.activeTab === "compare") renderTabCompare();
+    }
+
+    function rebuildAll() {
+      generateDataset();
+      runAnalyses();
+      renderActiveTab();
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        b.setAttribute("aria-selected", b.dataset.tab === tabName ? "true" : "false");
+      });
+      document.querySelectorAll(".tab-panel").forEach(p => {
+        const show = p.id === `panel-${tabName}`;
+        p.classList.toggle("hidden", !show);
+        p.classList.toggle("grid", show);
+      });
+      requestAnimationFrame(renderActiveTab);
+    }
+
+    function syncControlsUI() {
+      document.getElementById("ctrl-schedule").value = state.schedule;
+      document.getElementById("ctrl-n").value = state.N;
+      document.getElementById("val-n").textContent = state.N;
+      document.getElementById("ctrl-icc").value = state.icc;
+      document.getElementById("val-icc").textContent = state.icc.toFixed(2);
+      document.getElementById("ctrl-meas").value = state.measErr;
+      document.getElementById("val-meas").textContent = state.measErr.toFixed(2);
+      document.getElementById("ctrl-rslope").value = state.rSlopeSD;
+      document.getElementById("val-rslope").textContent = state.rSlopeSD.toFixed(2);
+      document.getElementById("chk-simpson").checked = state.simpsonDemo;
+      document.querySelectorAll(".lagmode-btn").forEach(b => {
+        const active = b.dataset.lagmode === state.lagMode;
+        b.className = active
+          ? "lagmode-btn px-2.5 py-1 rounded text-xs border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer"
+          : "lagmode-btn px-2.5 py-1 rounded text-xs border border-[var(--border)] bg-[var(--background)] cursor-pointer";
+      });
+    }
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    // Global dataset controls
+    document.getElementById("ctrl-schedule").addEventListener("change", e => {
+      state.schedule = e.target.value;
+      rebuildAll();
+    });
+    document.getElementById("ctrl-n").addEventListener("input", e => {
+      state.N = parseInt(e.target.value, 10);
+      document.getElementById("val-n").textContent = state.N;
+      rebuildAll();
+    });
+    document.getElementById("ctrl-icc").addEventListener("input", e => {
+      state.icc = parseFloat(e.target.value);
+      document.getElementById("val-icc").textContent = state.icc.toFixed(2);
+      rebuildAll();
+    });
+    document.getElementById("ctrl-meas").addEventListener("input", e => {
+      state.measErr = parseFloat(e.target.value);
+      document.getElementById("val-meas").textContent = state.measErr.toFixed(2);
+      rebuildAll();
+    });
+    document.getElementById("ctrl-rslope").addEventListener("input", e => {
+      state.rSlopeSD = parseFloat(e.target.value);
+      document.getElementById("val-rslope").textContent = state.rSlopeSD.toFixed(2);
+      rebuildAll();
+    });
+    document.getElementById("btn-resample").addEventListener("click", () => {
+      state.seed = (state.seed * 1664525 + 1013904223) >>> 0;
+      rebuildAll();
+    });
+    document.getElementById("btn-reset-defaults").addEventListener("click", () => {
+      state.seed = 2024;
+      state.schedule = "paper";
+      state.N = 25;
+      state.icc = 0.45;
+      state.measErr = 0.35;
+      state.rSlopeSD = 0.22;
+      state.simpsonDemo = false;
+      state.lagSpec = "msem_all";
+      document.getElementById("ctrl-lag-spec").value = "msem_all";
+      syncControlsUI();
+      rebuildAll();
+    });
+
+    // Tab 1 controls
+    document.getElementById("scatter-pair").addEventListener("change", e => {
+      state.scatterPair = e.target.value.split(",").map(Number);
+      renderTabDecomp();
+    });
+    document.getElementById("chk-simpson").addEventListener("change", e => {
+      state.simpsonDemo = e.target.checked;
+      if (state.simpsonDemo && state.icc < 0.3) {
+        state.icc = 0.55;
+        syncControlsUI();
+      }
+      rebuildAll();
+    });
+
+    // Tab 2 controls
+    document.querySelectorAll(".lagmode-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.lagMode = btn.dataset.lagmode;
+        document.querySelectorAll(".lagmode-btn").forEach(b => {
+          const active = b === btn;
+          b.className = active
+            ? "lagmode-btn px-2.5 py-1 rounded text-xs border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer"
+            : "lagmode-btn px-2.5 py-1 rounded text-xs border border-[var(--border)] bg-[var(--background)] cursor-pointer";
+        });
+        renderTabLag();
+      });
+    });
+    document.getElementById("ctrl-lag-spec").addEventListener("change", e => {
+      state.lagSpec = e.target.value;
+      renderTabLag();
+    });
+    document.getElementById("ctrl-ct-ref").addEventListener("change", e => {
+      state.ctRef = e.target.value;
+      renderTabLag();
+    });
+
+    // Tab 4 controls & Guided Experiments
+    document.querySelectorAll(".irfcmp-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.irfPreset = btn.dataset.irfpreset;
+        document.querySelectorAll(".irfcmp-btn").forEach(b => {
+          const active = b === btn;
+          b.className = active
+            ? "irfcmp-btn px-2.5 py-1 rounded text-xs border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer"
+            : "irfcmp-btn px-2.5 py-1 rounded text-xs border border-[var(--border)] bg-[var(--background)] cursor-pointer";
+        });
+        renderTabCompare();
+      });
+    });
+
+    document.getElementById("exp-interval").addEventListener("click", () => {
+      state.N = 60;
+      state.schedule = "paper";
+      state.icc = 0.45;
+      state.measErr = 0.20;
+      state.simpsonDemo = false;
+      state.lagMode = "mood2lon";
+      state.lagSpec = "msem_all";
+      document.getElementById("ctrl-lag-spec").value = "msem_all";
+      syncControlsUI();
+      rebuildAll();
+      switchTab("lag");
+    });
+
+    document.getElementById("exp-confound").addEventListener("click", () => {
+      state.N = 40;
+      state.schedule = "paper";
+      state.icc = 0.65;
+      state.measErr = 0.25;
+      state.simpsonDemo = true;
+      state.scatterPair = [1, 3];
+      document.getElementById("scatter-pair").value = "1,3";
+      syncControlsUI();
+      rebuildAll();
+      switchTab("decomp");
+    });
+
+    document.getElementById("exp-error").addEventListener("click", () => {
+      state.N = 40;
+      state.schedule = "paper";
+      state.icc = 0.45;
+      state.measErr = 0.65;
+      state.rSlopeSD = 0.35;
+      state.simpsonDemo = false;
+      syncControlsUI();
+      rebuildAll();
+      switchTab("latent");
+    });
+
+    // Sync active lagmode button visually to default (mood2lon)
+    document.querySelectorAll(".lagmode-btn").forEach(b => {
+      const active = b.dataset.lagmode === state.lagMode;
+      b.className = active
+        ? "lagmode-btn px-2.5 py-1 rounded text-xs border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer"
+        : "lagmode-btn px-2.5 py-1 rounded text-xs border border-[var(--border)] bg-[var(--background)] cursor-pointer";
+    });
+
+    window.addEventListener("resize", renderActiveTab);
+    window.addEventListener("load", () => requestAnimationFrame(renderActiveTab));
+    window.addEventListener("themechange", renderActiveTab);
+
+    // Watch canvas containers in case Tailwind JIT finishes layout after initial script run
+    if (typeof ResizeObserver !== "undefined") {
+      const ro = new ResizeObserver(() => requestAnimationFrame(renderActiveTab));
+      document.querySelectorAll("canvas").forEach(cv => {
+        if (cv.parentElement) ro.observe(cv.parentElement);
+      });
+    }
+
+    // Initialize
+    syncControlsUI();
+    rebuildAll();
+    requestAnimationFrame(renderActiveTab);
+  </script>
+</body>
+</html>

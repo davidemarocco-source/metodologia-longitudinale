@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+
+<html lang="it"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="#213b50" name="theme-color"/><title>Capitolo 9 · ct-SEM: dalla transizione alla legge di evoluzione</title><link href="style.css" rel="stylesheet"/></head><body data-chapter="9"><header class="masthead"><a class="brand" href="#inizio"><span aria-hidden="true" class="brandmark">M</span><span>Metodologia longitudinale<br/><small style="color:#c3d6e0">Prof. Davide Marocco - Università degli studi di Napoli Federico II</small></span></a><div class="mast-actions"><button aria-controls="sidebar" aria-expanded="false" class="ghost menu-toggle" id="menu-toggle">Indice</button><button aria-pressed="false" class="ghost" id="theme">Scuro</button></div></header><div class="layout"><aside class="sidebar" id="sidebar"><div class="side-header">MANUALE DIGITALE · 09 / 10</div><div class="side-title">Continuous-Time Structural Equation Modeling (ct-SEM)</div><nav aria-label="Indice del capitolo" class="side-links"><a href="#overview">Overview</a><a href="#tempo">9.1 Tempo continuo</a><a href="#salto">9.1.1 Dal valore alla legge</a><a href="#derivata-intuitiva">9.1.2 La derivata</a><a href="#drift">9.2 Drift</a><a href="#diffusione">9.3 Diffusione</a><a href="#matrice">9.4 Matrice di drift</a><a href="#clinica">9.5 Applicazione clinica</a><a href="#effetti">9.6 Effetti implicati</a><a href="#irf">9.7 Risposta all’impulso</a><a href="#qualita-ctsem">9.8 Valutare la soluzione</a><a href="#articolo">9.9 Anatomia di un articolo</a><a href="#griglia">9.10 Griglia di lettura</a><a href="#laboratorio">9.11 Esercitazione</a><a href="#verifica">9.12 Autovalutazione</a><a href="#schede">Schede formali 9.A–9.L</a><a href="#sintesi">Sintesi del percorso</a><a href="#riferimenti">Riferimenti</a><a href="#materiali">Materiali scaricabili</a><a class="xref" href="capitolo2.html#qualita">Riferimento · Valutare un modello</a></nav><hr/><a class="download" download="" href="materiali/Capitolo_9_ctSEM.pdf">↓ Scarica la dispensa PDF</a><span class="small">Unità autonoma · capitoli 0–9 disponibili nel sito.</span></aside><main class="main" id="inizio"><div class="hero"><span class="eyebrow">Unità 09 · Modelli dinamici in tempo continuo</span><h1>Continuous-Time Structural Equation Modeling (ct-SEM)</h1><p class="subtitle">Dalle relazioni tra variabili alle equazioni differenziali: dinamica, misura, stima e lettura critica.</p><div class="hero-actions"><a class="button" href="#overview">Inizia la lettura</a><a class="secondary" download="Capitolo_9_ctSEM.pdf" href="materiali/Capitolo_9_ctSEM.pdf">↓ Dispensa PDF</a><a class="secondary" href="#laboratorio">Esercitazione facoltativa ↗</a></div><div class="pathway four-path"><a href="#overview"><strong>01 · Orientarsi</strong>Dalla transizione alla legge</a><a href="#salto"><strong>02 · Comprendere</strong>Testo e simulatori</a><a href="#articolo"><strong>03 · Valutare</strong>Lettura critica e diagnostica</a><a href="#schede"><strong>04 · Approfondire</strong>12 schede formali facoltative</a></div><div class="chapter-nav hosting-nav"><a href="index.html">Indice del manuale</a><a href="capitolo8.html">← Capitolo 8</a></div></div><section class="chapter-section" id="overview"><span class="eyebrow section-tag">Livello 1 · Orientarsi</span><h2>Overview | Livello 1</h2><div class="recall"><strong>Orientamento.</strong> Il <a class="xref" href="capitolo6.html#overview">MSEM</a> separa le relazioni between e within; il <a class="xref" href="capitolo8.html#overview">DSEM</a> descrive transizioni per un passo temporale definito. Nell’<a class="xref" href="capitolo4.html#overview">EMA</a> le osservazioni hanno timestamp effettivi. Ora descriviamo la legge locale del processo: una regola per il cambiamento, non soltanto un’equazione per il valore al prossimo passo.</div><p>Nel DSEM abbiamo descritto il processo attraverso il passaggio da
+un’occasione alla successiva. Questo approccio presuppone che il passo
+abbia un significato temporale preciso. Ma nei dati EMA una risposta può
+arrivare a distanza di mezz’ora, due ore o cinque ore dalla precedente.
+Lo stesso meccanismo psicologico può produrre associazioni differenti a
+queste tre distanze.</p><p>La domanda che guida il capitolo è: <strong>come descrivere un
+processo che evolve anche quando non lo misuriamo?</strong> Il ct-SEM
+specifica la dinamica in tempo continuo e collega le osservazioni usando
+il tempo effettivamente trascorso. Non significa osservare continuamente
+la persona: significa costruire un modello di ciò che accade fra le
+misurazioni.</p><figure class="figure" id="fig-9-1"><img alt="Figura 9.1. Processo illustrativo e cinque occasioni non equidistanti. La linea non è osservata: rappresenta una possibile evoluzione sottostante." loading="lazy" src="c9/media/rId20.png"/><figcaption>Figura 9.1. Processo illustrativo e cinque occasioni non equidistanti. La linea non è osservata: rappresenta una possibile evoluzione sottostante.</figcaption><a class="zoom" href="c9/media/rId20.png" rel="noopener" target="_blank">Ingrandisci figura ↗</a></figure><div aria-label="Tabella scorrevole" class="tablewrap" role="region" tabindex="0"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Modello</th>
+<th>Parametro centrale</th>
+<th>Domanda</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>DSEM discreto</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝚽</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\mathbf{\Phi}_{i}</annotation></semantics></math>
+per passo</td>
+<td>Che cosa predice lo stato al prossimo passo?</td>
+</tr>
+<tr class="even">
+<td>ct-SEM</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝐀</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\mathbf{A}_{i}</annotation></semantics></math>,
+matrice di drift</td>
+<td>Come gli stati contribuiscono alla velocità di cambiamento?</td>
+</tr>
+<tr class="odd">
+<td>Collegamento</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝚽</mi><mi>i</mi></msub><mrow><mo form="prefix" stretchy="true">(</mo><mi>Δ</mi><mi>τ</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mo>exp</mo><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>𝐀</mi><mi>i</mi></msub><mi>Δ</mi><mi>τ</mi><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{\Phi}_{i}(\Delta\tau) = \exp\left( \mathbf{A}_{i}\Delta\tau \right)</annotation></semantics></math></td>
+<td>Quale predizione è implicata a una distanza specifica?</td>
+</tr>
+</tbody>
+</table></div><p><strong>Idea chiave.</strong> Il tempo non è solo una colonna nel
+dataset. Fa parte del significato del parametro. La formulazione
+continua permette di studiare anche intervalli irregolari, sotto le
+assunzioni del modello.</p><h3 id="come-leggere-il-capitolo">Come leggere il capitolo</h3><p>Comincia con il § 9.1: il passaggio dalla differenza alla derivata non richiede calcolo avanzato. Prosegui con il drift, la diffusione, gli effetti implicati e la lettura critica dell’articolo clinico. Le schede 9.A–9.L approfondiscono matematica, stima, incertezza e verifica. L’esercitazione è facoltativa.</p><div class="recall"><strong>Riferimento metodologico comune.</strong> Specificazione, precisione e plausibilità delle predizioni rimangono criteri generali. La qualità dinamica e l’adeguatezza rispetto agli intervalli osservati richiedono controlli specifici. <a class="xref" href="capitolo2.html#qualita">Riprendi la guida del capitolo 2 ↗</a></div></section><section class="chapter-section" id="tempo"><span class="eyebrow section-tag">Livello 2 · Comprendere</span><h2>9.1. Perché passare
+al tempo continuo? | Livello 2</h2><p>Consideriamo un esempio ipotetico di rilevazioni EMA. Una persona
+riferisce ansia pari a 3 alle 09:00, a 6 alle 11:30 e a 4 alle 18:00. Le
+coppie consecutive sono due, ma gli intervalli sono 2,5 ore e 6,5 ore.
+Un modello che attribuisca lo stesso coefficiente lag-1 a entrambe le
+transizioni tratta due distanze fisiche differenti come un unico
+passo.</p><p>Nel capitolo 4 abbiamo distinto l’indice dell’occasione
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+dal tempo effettivo della rilevazione
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>τ</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><annotation encoding="application/x-tex">\tau_{it}</annotation></semantics></math>.
+Manteniamo la convenzione:</p><p aria-label="Formula matematica" class="math-scroll" role="region" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msub><mi>τ</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>=</mo><msub><mi>τ</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>−</mo><msub><mi>τ</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">\Delta\tau_{it} = \tau_{it} - \tau_{i,t - 1}</annotation></semantics></math></p><p>Il simbolo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math>
+senza indice indica il tempo continuo;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>τ</mi></mrow><annotation encoding="application/x-tex">\Delta\tau</annotation></semantics></math>
+è una durata, espressa per esempio in ore. Il tempo effettivo è noto
+dalle osservazioni. Il processo sottostante, invece, è inferito dal
+modello. Per un processo che evolve rapidamente, un effetto osservabile
+dopo 30 minuti può attenuarsi fino quasi a scomparire dopo 24 ore; un
+campionamento troppo rado potrebbe non rilevare le dinamiche veloci.</p><h3 id="due-assi-distinti-livelli-e-tempo">Due assi distinti: livelli e
+tempo</h3><div aria-label="Tabella scorrevole" class="tablewrap" role="region" tabindex="0"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Domanda</th>
+<th>Soluzione metodologica</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Quali associazioni sono tra persone e quali entro persona?</td>
+<td>Separazione between/within (MSEM e modelli dinamici
+gerarchici).</td>
+</tr>
+<tr class="even">
+<td>Quali stati precedono altri stati?</td>
+<td>Path lagged su una scala temporale definita (DSEM e SEM
+longitudinali).</td>
+</tr>
+<tr class="odd">
+<td>Come varia la predizione con il tempo trascorso?</td>
+<td>Modello continuo con timestamp effettivi (ct-SEM).</td>
+</tr>
+</tbody>
+</table></div><p>Il ct-SEM non è necessariamente un’alternativa al multilivello: si
+può specificare un ct-SEM gerarchico con equilibri, drift o altre
+componenti variabili tra persone. È anche possibile specificare un
+modello di misura con fattori latenti, proprio come nella MCFA. La
+scelta dipende dal disegno, dalla teoria e dalla possibilità di
+identificare i parametri. L’applicazione clinica di Abplanalp et al. (2024), discussa nel § 9.5, impiega
+invece un modello relativamente parsimonioso, con parametri dinamici
+comuni ai partecipanti e indicatori manifesti.</p><p>Un modello discreto su griglia regolare è utile quando il passo è ben
+definito. Se alcune occasioni mancano, si possono trattare come stati
+mancanti sulla griglia, come nel capitolo 8. Il tempo continuo è
+particolarmente interessante quando gli intervalli sono realmente
+diseguali o quando vogliamo mettere in relazione effetti a più scale
+temporali. Non garantisce però che sia possibile recuperare ogni
+processo rapido da dati troppo radi.</p><h3 id="salto">9.1.1. Il salto concettuale: dal valore alla legge di
+cambiamento</h3>
+<p>Immaginiamo una persona che prova preoccupazione dopo una
+discussione. La osserviamo alle 9 e alle 11. Il suo stato alle 11 è un
+valore; il modo in cui quello stato aumenta o diminuisce durante le due
+ore è un processo. I due oggetti non coincidono. In questo capitolo il
+passaggio decisivo non è semplicemente usare misure irregolari, ma
+<strong>cambiare l’oggetto che il modello descrive
+direttamente</strong>.</p>
+<div aria-label="Tabella scorrevole" class="tablewrap keep-table" role="region" tabindex="0"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Modello</th>
+<th>Esempio schematico</th>
+<th>Oggetto del coefficiente</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SEM senza dinamica</td>
+<td>Stress e benessere misurati nella stessa occasione</td>
+<td>Differenza attesa nel benessere associata a una differenza nello
+stress, condizionatamente agli altri predittori</td>
+</tr>
+<tr class="even">
+<td>DSEM discreto</td>
+<td>Lo stress al passo precedente contribuisce al benessere al passo
+successivo</td>
+<td>Cambiamento della previsione a una distanza temporale definita</td>
+</tr>
+<tr class="odd">
+<td>ct-SEM</td>
+<td>Lo stress presente contribuisce alla velocità con cui il benessere
+sta cambiando</td>
+<td>Contributo locale alla variazione per unità di tempo</td>
+</tr>
+</tbody>
+</table></div>
+<p>Nel SEM senza dinamica, una regressione come
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>=</mo><mi>α</mi><mo>+</mo><mi>β</mi><mi>X</mi><mo>+</mo><mi>ε</mi></mrow><annotation encoding="application/x-tex">Y=\alpha+\beta X+\varepsilon</annotation></semantics></math>
+descrive la relazione fra livelli delle variabili. Nel MSEM distinguiamo
+le relazioni fra persone da quelle entro persona. Nel DSEM, per esempio,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>t</mi></msub><mo>=</mo><mi>ϕ</mi><msub><mi>W</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>ζ</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">W_t=\phi W_{t-1}+\zeta_t</annotation></semantics></math>
+descrive una transizione tra stati within: quanto prevediamo al prossimo
+passo se conosciamo quello precedente? Il DSEM è già un modello
+dinamico, non una semplice correlazione statica. La sua equazione è però
+una regola a differenze, definita su una griglia.</p>
+<p>Nel modello continuo, invece, scriviamo una regola per l’evoluzione
+locale dello stato. Non ci chiediamo più soltanto quale valore seguirà
+un altro valore, ma in quale direzione e con quale rapidità lo stato
+tende a muoversi, dato il suo valore presente. È ancora un sistema di
+equazioni, ma <strong>le incognite sono funzioni del tempo</strong>, e
+le equazioni collegano queste funzioni alle loro derivate. Il modello di
+misura e la separazione fra livelli non spariscono: possono essere
+aggiunti al sistema dinamico.</p>
+<h3 id="derivata-intuitiva">9.1.2. Che cosa significa una derivata in
+psicologia?</h3>
+<p>Prendiamo una scala ipotetica di ansia. Il livello di equilibrio è 4;
+alle 9 la persona riferisce 6. Lo scostamento dall’equilibrio è quindi
++2. Supponiamo, solo per imparare, che in assenza di nuove perturbazioni
+la tendenza al cambiamento dipenda da quanto l’ansia è distante
+dall’equilibrio. Se è molto sopra 4, la riduzione attesa è più rapida;
+vicino a 4 è più lenta; sotto 4 la tendenza è verso l’alto. L’equilibrio
+è un valore di riferimento del modello, non una soglia clinica di
+normalità.</p>
+<p>La velocità media di cambiamento su un intervallo di durata
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+è</p>
+<p class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>W</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>τ</mi><mo>+</mo><mi>h</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>−</mo><mi>W</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>τ</mi><mo form="postfix" stretchy="true">)</mo></mrow></mrow><mi>h</mi></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{W(\tau+h)-W(\tau)}{h}.</annotation></semantics></math></p>
+<p>Ha unità punti/ora, se lo stato è in punti e il tempo in ore. Il
+numeratore è una differenza di punteggi, non una derivata. La derivata
+della traiettoria deterministica è il limite di questo rapporto per
+intervalli sempre più piccoli:</p>
+<p class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>W</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>τ</mi><mo form="postfix" stretchy="true">)</mo></mrow></mrow><mrow><mi>d</mi><mi>τ</mi></mrow></mfrac><mo>=</mo><munder><mo>lim</mo><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mi>W</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>τ</mi><mo>+</mo><mi>h</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>−</mo><mi>W</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>τ</mi><mo form="postfix" stretchy="true">)</mo></mrow></mrow><mi>h</mi></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{dW(\tau)}{d\tau}=\lim_{h\to 0}\frac{W(\tau+h)-W(\tau)}{h}.</annotation></semantics></math></p>
+<p>Non serve misurare la persona infinitamente spesso: la derivata è una
+proprietà della funzione ipotizzata. Una retta secante descrive la
+variazione media fra due punti della curva; la tangente indica la
+direzione e la pendenza locale. Nel modello stocastico introdotto più
+avanti, questa interpretazione riguarda la parte sistematica: la
+traiettoria browniana individuale non ha in generale una derivata
+ordinaria.</p>
+<h3 id="legge-e-traiettoria">9.1.3. Perché serve un’equazione
+differenziale?</h3>
+<p>Se imponiamo una velocità costante di −0,70 punti/ora a uno
+scostamento iniziale di 2, dopo tre ore otteniamo −0,10: il modello
+oltrepassa l’equilibrio e continua a scendere. Se invece imponiamo una
+velocità proporzionale allo scostamento presente, con coefficiente −0,35
+per ora, la velocità rallenta spontaneamente quando la persona si
+avvicina al livello di equilibrio. Scriviamo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>W</mi><mi>/</mi><mi>d</mi><mi>τ</mi><mo>=</mo><mi>−</mi><mn>0</mn><mo>,</mo><mn>35</mn><mi>W</mi></mrow><annotation encoding="application/x-tex">dW/d\tau=-0,35W</annotation></semantics></math>.
+L’equazione differenziale è la regola di cambiamento, non la curva
+stessa. Per ottenere una curva occorre anche stabilire lo stato
+iniziale. La soluzione, che ricaviamo nel § 9.2, è
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>τ</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mn>2</mn><msup><mi>e</mi><mrow><mi>−</mi><mn>0</mn><mo>,</mo><mn>35</mn><mi>τ</mi></mrow></msup></mrow><annotation encoding="application/x-tex">W(\tau)=2e^{-0,35\tau}</annotation></semantics></math>,
+ponendo il tempo iniziale a zero.</p>
+<div aria-label="Tabella scorrevole" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Tempo dall’inizio</th>
+<th style="text-align: right;">Scostamento atteso</th>
+<th style="text-align: right;">Velocità istantanea</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0 h</td>
+<td style="text-align: right;">2,000</td>
+<td style="text-align: right;">−0,700 punti/h</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1 h</td>
+<td style="text-align: right;">1,409</td>
+<td style="text-align: right;">−0,493 punti/h</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2 h</td>
+<td style="text-align: right;">0,993</td>
+<td style="text-align: right;">−0,348 punti/h</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3 h</td>
+<td style="text-align: right;">0,700</td>
+<td style="text-align: right;">−0,245 punti/h</td>
+</tr>
+</tbody>
+</table></div>
+<p>Il sistema non ha bisogno di sapere che sono le 10 o le 11 per
+rallentare: è lo stato corrente che modifica la velocità. Non è il tempo
+in sé la causa del miglioramento. Una legge omogenea nel tempo assegna
+la stessa tendenza locale a parità di stato; altre leggi possono
+dipendere anche da orari, contesti o interventi. Una legge differenziale
+lineare del primo ordine è soltanto una possibile ipotesi psicologica,
+non un’affermazione universale sulla mente.</p>
+<h3 id="ponte-discreto">9.1.4. Un ponte, non una contrapposizione</h3>
+<p>Un modello discreto con passo di un’ora e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>705</mn></mrow><annotation encoding="application/x-tex">\phi=0,705</annotation></semantics></math>
+(arrotondato) coincide, ai punti della griglia, con la dinamica attesa
+del modello continuo appena introdotto. Non c’è bisogno di sostenere che
+il DSEM sia sbagliato: se le osservazioni sono sulla griglia e la
+domanda riguarda quel passo, può essere del tutto appropriato. La novità
+è che nel modello continuo lo stesso drift determina tutte le
+transizioni temporali compatibili con la legge. Per esempio, a due ore
+il coefficiente è circa 0,497. Un modello discreto ben specificato può
+propagare i lag mancanti tramite potenze della sua matrice, ma ciò non
+definisce automaticamente una legge a tutte le durate frazionarie.</p>
+<p><strong>Attenzione:</strong> la curva continua non è un filmato della
+mente. È la traiettoria attesa condizionata a un modello e allo stato
+iniziale. Dati radi possono essere compatibili con leggi differenti;
+eventi improvvisi, cambiamenti di regime o non linearità possono
+richiedere modelli diversi. Il ct-SEM non è una dimostrazione di
+meccanismi causali né una descrizione obbligatoriamente più realistica.
+Il suo valore è rendere esplicita e verificabile una certa ipotesi di
+evoluzione.</p>
+<section class="mini" id="tangent-sim"><div class="eyebrow">Prova tu · Derivata</div><h3>La velocità locale non è il cambiamento accumulato</h3><p class="lead">Scostamento iniziale +2; drift −0,35 per ora. Confronta la tangente iniziale (velocità congelata a −0,70 punti/ora) e la curva del modello (velocità che cambia con lo stato). La secante congiunge i due punti del modello e misura la variazione media nell’intervallo. Avvicina il secondo punto al primo.</p><div class="control"><label for="tan-h">Durata h (ore)</label><output for="tan-h" id="tan-h-val"></output><input id="tan-h" max="4" min="0.05" step="0.05" type="range" value="2"/></div><div class="metric-grid four"><div class="metric"><span>Scostamento atteso dopo h</span><strong id="tan-w">—</strong></div><div class="metric"><span>Pendenza media (punti/h)</span><strong id="tan-s">—</strong></div><div class="metric"><span>Pendenza locale iniziale</span><strong>−0,700</strong></div><div class="metric"><span>Pendenza locale dopo h</span><strong id="tan-d">—</strong></div></div><div class="legend"><span style="color:#247c7b">● Traiettoria attesa</span> <span style="color:#496b8a">● Tangente iniziale</span> <span style="color:#d48745">● Secante</span></div><svg aria-label="Curva esponenziale e pendenza tangente e secante" class="chart" id="tan-chart" role="img" viewbox="0 0 420 245"></svg><p class="explain" id="tan-msg"></p><button class="secondary" id="tan-reset">Ripristina esempio</button></section></section><section class="chapter-section" id="drift"><span class="eyebrow section-tag">Livello 2 · Comprendere</span><h2>9.2. Drift: la tendenza
+locale al cambiamento</h2><p>Cominciamo con un solo processo, per esempio l’ansia. Immaginiamo che
+abbia un livello di equilibrio μ. Chiamiamo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>τ</mi><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">W(\tau)</annotation></semantics></math>
+lo scostamento dal livello abituale al tempo τ. In un esempio
+deterministico molto semplice, la velocità di cambiamento è
+proporzionale allo scostamento:</p><p aria-label="Formula matematica" class="math-scroll" role="region" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>W</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>τ</mi><mo form="postfix" stretchy="true">)</mo></mrow></mrow><mrow><mi>d</mi><mi>τ</mi></mrow></mfrac><mo>=</mo><mi>a</mi><mi>W</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>τ</mi><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\frac{dW(\tau)}{d\tau} = aW(\tau)</annotation></semantics></math></p><p>Il parametro a è il drift scalare. Se a è negativo, quando W è
+positivo la variazione attesa è verso il basso, e quando W è negativo è
+verso l’alto. Il processo tende verso il proprio equilibrio. Se a = 0,
+manca questa tendenza di ritorno; se a è positivo, il semplice modello
+scalare deterministico allontana gli scostamenti dall’equilibrio.</p><p>Supponiamo a = −0,35 per ora, in questo esempio teorico (non una stima clinica). Un’ansia due punti sopra il livello abituale presenta
+inizialmente una velocità di variazione di −0,70 punti/ora. Questa è una
+velocità istantanea: non significa che l’ansia scenda di 0,70 punti ogni
+ora, perché la velocità stessa cambia al cambiare dello scostamento.</p><h3 id="dal-drift-alla-persistenza">Dal drift alla persistenza</h3><p>La soluzione dell’equazione è esponenziale. Dopo un intervallo Δτ, la
+quota attesa dello scostamento iniziale che rimane è
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>Δ</mi><mi>τ</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><msup><mi>e</mi><mrow><mi>a</mi><mi>Δ</mi><mi>τ</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\phi(\Delta\tau) = e^{a\Delta\tau}</annotation></semantics></math>.</p><figure class="figure" id="fig-9-2"><img alt="Figura 9.2. Stesso drift scalare, diversi coefficienti autoregressivi implicati. Valori teorici, non stime cliniche." loading="lazy" src="c9/media/rId27.png"/><figcaption>Figura 9.2. Stesso drift scalare, diversi coefficienti autoregressivi implicati. Valori teorici, non stime cliniche.</figcaption><a class="zoom" href="c9/media/rId27.png" rel="noopener" target="_blank">Ingrandisci figura ↗</a></figure><div aria-label="Tabella scorrevole" class="tablewrap" role="region" tabindex="0"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Intervallo Δτ (ore)</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>−</mi><mn>0</mn><mo>,</mo><mn>35</mn><mi>Δ</mi><mi>τ</mi></mrow></msup><annotation encoding="application/x-tex">e^{- 0,35\Delta\tau}</annotation></semantics></math></th>
+<th>Scostamento atteso se W iniziale = +2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0,5</td>
+<td>0,839</td>
+<td>1,679</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>0,705</td>
+<td>1,409</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>0,497</td>
+<td>0,993</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>0,174</td>
+<td>0,348</td>
+</tr>
+</tbody>
+</table></div><p>Questi valori sono calcolati prima dell’arrotondamento. La
+persistenza a due ore è il quadrato della persistenza a un’ora. Il tempo
+di dimezzamento è circa 1,98 ore (scheda 9.B). Non è un tempo necessario
+per «guarire»: descrive il dimezzamento atteso dello scostamento nel
+modello lineare scalare.</p><section aria-labelledby="drift-sim-title" class="mini" id="drift-sim"><div class="eyebrow">Prova tu · 01</div><h3 id="drift-sim-title">Stesso drift, intervalli diversi</h3><p class="lead">Riprendi l’ansia due punti sopra il livello abituale (W iniziale = +2), con a = −0,35 per ora. Modifica il drift a e l’intervallo Δτ (in ore). Il coefficiente di persistenza è φ(Δτ) = exp(a Δτ); lo scostamento atteso è 2 volte questo coefficiente. Osserva la differenza tra velocità iniziale e cambiamento accumulato.</p><div class="control"><label for="drift-a">Drift a (per ora)</label><output for="drift-a" id="drift-a-val"></output><input id="drift-a" max="0.2" min="-1.5" step="0.05" type="range" value="-0.35"/></div><div class="control"><label for="drift-h">Intervallo Δτ (ore)</label><output for="drift-h" id="drift-h-val"></output><input id="drift-h" max="5" min="0" step="0.1" type="range" value="2"/></div><svg aria-label="Curva di persistenza implicata dal drift scalare" class="chart" id="drift-chart" role="img" viewbox="0 0 420 245"></svg><div class="metric-grid"><div class="metric"><span>Velocità iniziale (punti/ora)</span><strong aria-live="polite" id="drift-rate">—</strong></div><div class="metric"><span>Persistenza φ(Δτ)</span><strong aria-live="polite" id="drift-phi">—</strong></div><div class="metric"><span>Scostamento atteso (punti)</span><strong aria-live="polite" id="drift-w">—</strong></div></div><p class="caption">Esempio teorico scalare: a negativo implica ritorno verso l’equilibrio, a = 0 nessun ritorno sistematico, a positivo allontanamento. Non è una stima clinica né un tempo di guarigione.</p><p aria-live="polite" class="explain" id="drift-sim-msg"></p><button class="secondary" id="drift-sim-reset">Ripristina esempio</button></section><p class="small"><a class="xref" href="#scheda-9b">Derivazione della soluzione (scheda 9.B) ↗</a></p></section><section class="chapter-section" id="diffusione"><span class="eyebrow section-tag">Livello 2 · Comprendere</span><h2>9.3. Perché serve la
+diffusione?</h2><p>Nella vita quotidiana le persone non seguono una curva regolare che
+torna sempre all’equilibrio. Nuovi eventi e influenze non osservate
+intervengono mentre il processo evolve. Per descrivere questa parte
+casuale, si aggiunge una componente stocastica. Nel modello scalare più
+semplice:</p><p aria-label="Formula matematica" class="math-scroll" role="region" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>W</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>τ</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mi>a</mi><mi>W</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>τ</mi><mo form="postfix" stretchy="true">)</mo></mrow><mi>d</mi><mi>τ</mi><mo>+</mo><mi>g</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>ℬ</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>τ</mi><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">dW(\tau) = aW(\tau)d\tau + g\, d\mathcal{B}(\tau)</annotation></semantics></math></p><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℬ</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>τ</mi><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathcal{B}(\tau)</annotation></semantics></math>
+è un moto browniano standard: gli incrementi sono indipendenti e hanno
+varianza proporzionale alla durata. Il coefficiente g determina
+l’ampiezza delle perturbazioni casuali nel tempo. La quantità
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><msup><mi>g</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">q = g^{2}</annotation></semantics></math>
+è il tasso di varianza della diffusione. Se W è espresso in punti e τ in
+ore, a è in ore inverse, g in punti per radice di ora e q in punti
+quadrati per ora. Non sono coefficienti adimensionali come un
+autoregressivo scalare φ.</p><div aria-label="Tabella scorrevole" class="tablewrap" role="region" tabindex="0"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Quantità</th>
+<th>Significato</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Drift a</td>
+<td>Tendenza sistematica locale del processo</td>
+</tr>
+<tr class="even">
+<td>Diffusione g (o tasso q)</td>
+<td>Intensità delle nuove perturbazioni nel tempo</td>
+</tr>
+<tr class="odd">
+<td>Varianza di innovazione
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>Δ</mi><mi>τ</mi><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">Q(\Delta\tau)</annotation></semantics></math></td>
+<td>Incertezza accumulata nell’intervallo osservato</td>
+</tr>
+<tr class="even">
+<td>Errore di misura ε</td>
+<td>Scarto tra stato sottostante e indicatore osservato</td>
+</tr>
+</tbody>
+</table></div><h3 id="collegamento-con-il-dsem">Collegamento con il DSEM</h3><p>Nel capitolo 8 l’innovazione ζ apparteneva a un passo discreto. Nel
+ct-SEM l’incertezza si accumula lungo l’intervallo; anche la covarianza
+dell’innovazione implicata dipende dalla durata. Una lunga pausa non è
+soltanto una predizione più lontana: porta con sé incertezza sulla
+traiettoria che si è svolta nel frattempo.</p><p>In un modello con drift stabile, innovazioni continue e parametri
+costanti, la distribuzione dello stato può raggiungere una varianza
+stazionaria. Il ritorno atteso verso l’equilibrio non implica che la
+persona smetta di fluttuare. Come nell’AR(1), persistenza e volatilità
+descrivono proprietà differenti.</p><h3 id="collegamento-con-la-cfa-e-la-mcfa">Collegamento con la CFA e la
+MCFA</h3><p>Se osserviamo più indicatori di un processo latente, un modello di
+misura separa gli indicatori dal processo sottostante. È possibile che
+un item misuri male lo stato anche se quest’ultimo segue una dinamica
+ben definita. La diffusione non è l’errore di misura: la prima perturba
+lo stato, il secondo perturba la sua osservazione. L’applicazione
+clinica presentata nel corso usa singoli item come variabili manifeste;
+non possiamo attribuirle un modello fattoriale che non è stato
+stimato.</p><p class="small"><a class="xref" href="#scheda-9d">Dinamica stocastica scalare (scheda 9.D) ↗</a></p></section><section class="chapter-section" id="matrice"><span class="eyebrow section-tag">Livello 2 · Comprendere</span><h2>9.4. Più processi: la matrice
+di drift</h2><p>Quando studiamo simultaneamente sonno e salute, oppure più stati
+affettivi, dobbiamo descrivere come la velocità di cambiamento di ogni
+stato dipenda anche dagli altri. Con la stessa convenzione destinazione
+← origine del capitolo 8, il modello deterministico bivariato è:</p><p aria-label="Formula matematica" class="math-scroll" role="region" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>𝐖</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>τ</mi><mo form="postfix" stretchy="true">)</mo></mrow></mrow><mrow><mi>d</mi><mi>τ</mi></mrow></mfrac><mo>=</mo><mi>𝐀</mi><mi>𝐖</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>τ</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mspace width="1.0em"></mspace><mi>𝐀</mi><mo>=</mo><mrow><mo form="prefix" stretchy="true">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>a</mi><mrow><mi>X</mi><mi>X</mi></mrow></msub></mtd><mtd columnalign="center" style="text-align: center"><msub><mi>a</mi><mrow><mi>X</mi><mi>Y</mi></mrow></msub></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>a</mi><mrow><mi>Y</mi><mi>X</mi></mrow></msub></mtd><mtd columnalign="center" style="text-align: center"><msub><mi>a</mi><mrow><mi>Y</mi><mi>Y</mi></mrow></msub></mtd></mtr></mtable><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\frac{d\mathbf{W}(\tau)}{d\tau} = \mathbf{A}\mathbf{W}(\tau),\quad\quad\mathbf{A} = \begin{pmatrix}
+a_{XX} &amp; a_{XY} \\
+a_{YX} &amp; a_{YY}
+\end{pmatrix}</annotation></semantics></math></p><p>Le diagonali rappresentano contributi propri alla velocità di
+cambiamento; gli elementi fuori diagonale rappresentano contributi
+incrociati. In un sistema accoppiato, una diagonale negativa non basta a
+garantire il ritorno globale all’equilibrio: contano anche le
+interazioni e i feedback. La stabilità si valuta con gli autovalori
+dell’intera matrice (scheda 9.G).</p><p>La matrice di drift non è la matrice dei coefficienti lagged. Per un
+intervallo Δτ il modello implica una matrice di transizione:</p><p aria-label="Formula matematica" class="math-scroll" role="region" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝚽</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>Δ</mi><mi>τ</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mo>exp</mo><mrow><mo form="prefix" stretchy="true">(</mo><mi>𝐀</mi><mi>Δ</mi><mi>τ</mi><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{\Phi}(\Delta\tau) = \exp\left( \mathbf{A}\Delta\tau \right)</annotation></semantics></math></p><p>L’esponenziale è un’operazione matriciale, non l’esponenziale
+separato di ogni cella. In particolare, un path incrociato implicato può
+essere diverso da zero anche quando il corrispondente elemento diretto
+di A è zero, se esistono vie indirette nel sistema. Un elemento positivo
+di A implica che, a parità degli altri stati, un aumento dello stato di
+origine contribuisce ad aumentare la velocità dello stato di
+destinazione; l’effetto a una distanza finita dipende invece da tutti i
+collegamenti.</p><h3 id="come-leggere-un-diagramma-di-drift">Come leggere un diagramma di
+drift</h3><p>Nel path diagram discreto una freccia va dallo stato al tempo
+precedente allo stato al tempo successivo. Nel network di drift una
+freccia va dallo stato di origine alla velocità di cambiamento dello
+stato di destinazione. Non bisogna leggere questi coefficienti come beta
+standardizzati o come correlazioni contemporanee.</p><p>Un esempio: se il drift da tristezza a solitudine è positivo, a
+parità degli altri stati una tristezza più elevata contribuisce
+positivamente alla variazione istantanea della solitudine. Il sistema
+può poi generare feedback, attenuazioni o cambiamenti di segno. Per
+rispondere alla domanda «quanto cambia la solitudine dopo due ore?»
+occorre calcolare l’effetto discreto implicato, non interpretare
+direttamente il drift.</p><p><strong>Ponte con il VAR(1).</strong> Per intervalli regolari di
+durata Δτ, la formulazione continua lineare implica un VAR(1) sulla
+griglia (con innovazioni adeguate). A ogni nuova durata cambia Φ; in
+condizioni omogenee nel tempo il drift A resta lo stesso. L’inverso non
+è sempre possibile: non ogni matrice discreta ammette una
+rappresentazione reale continua compatibile.</p><p class="small"><a class="xref" href="#scheda-9g">Stabilità del sistema (scheda 9.G) ↗</a></p></section><section class="chapter-section" id="clinica"><span class="eyebrow section-tag">Livello 2 · Comprendere</span><h2>9.5.
+Un’applicazione clinica: Abplanalp et al. (2024)</h2><p>Abplanalp et al. (2024) analizzano uno studio clinico su 25 partecipanti,
+osservati per sette giorni con cinque rilevazioni programmate al giorno
+e una media di 32,2 questionari completati per partecipante. Gli stati
+rilevati sono felicità, tristezza, ansia e solitudine. Le rilevazioni
+possono avere distanze irregolari e includere rilevazioni aggiuntive;
+non interpretiamo il rapporto 32,2/35 come tasso di risposta ai prompt
+programmati senza conoscere il denominatore e la natura delle risposte.
+Il disegno è diverso dal panel settimanale Bailón.<a href="https://doi.org/10.1038/s44277-024-00004-x"> Articolo originale ↗</a></p><figure class="figure" id="fig-9-3"><img alt="Figura 9.3. Network della matrice di drift, Abplanalp et al. (2024), Figura 2, p. 5, licenza CC BY 4.0; riprodotto nelle slide del corso." loading="lazy" src="c9/media/rId37.png"/><figcaption>Figura 9.3. Network della matrice di drift, Abplanalp et al. (2024), Figura 2, p. 5, licenza CC BY 4.0.</figcaption><a class="zoom" href="c9/media/rId37.png" rel="noopener" target="_blank">Ingrandisci figura ↗</a></figure><p>La matrice riportata nel simulatore, ricavata dalle etichette del network della figura 9.3, è la seguente. I valori sono arrotondati; l’unità
+temporale adottata dal simulatore è l’ora. Riga = destinazione, colonna
+= origine. Manteniamo lo stesso ordine per tutte le tabelle e i calcoli
+successivi.</p><div aria-label="Tabella scorrevole" class="tablewrap" role="region" tabindex="0"><table>
+<colgroup>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Destinazione / origine</th>
+<th>Felicità</th>
+<th>Tristezza</th>
+<th>Ansia</th>
+<th>Solitudine</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Felicità</td>
+<td>−0,24</td>
+<td>1,10</td>
+<td>0,16</td>
+<td>−0,75</td>
+</tr>
+<tr class="even">
+<td>Tristezza</td>
+<td>−0,84</td>
+<td>−12,78</td>
+<td>6,02</td>
+<td>7,72</td>
+</tr>
+<tr class="odd">
+<td>Ansia</td>
+<td>0,62</td>
+<td>3,86</td>
+<td>−7,00</td>
+<td>0,33</td>
+</tr>
+<tr class="even">
+<td>Solitudine</td>
+<td>1,34</td>
+<td>14,08</td>
+<td>−2,03</td>
+<td>−12,12</td>
+</tr>
+</tbody>
+</table></div><p>Ad esempio, 14,08 è il drift da tristezza a solitudine, non un
+aumento di 14,08 punti dopo un’ora. I coefficienti sono parametri locali
+del modello. Le conclusioni riguardano il modello stimato nello studio;
+i parametri dinamici sono comuni ai partecipanti, non reti dinamiche
+specifiche per ciascuna persona. Il network non prova causalità. Le
+figure ricalcolate nei paragrafi successivi illustrano le proprietà della
+matrice arrotondata, non una nuova stima sui dati clinici.</p><p class="small"><a class="xref" href="#articolo">Leggere criticamente l’articolo (§ 9.9) ↗</a></p></section><section class="chapter-section" id="effetti"><span class="eyebrow section-tag">Livello 2 · Comprendere</span><h2>9.6. Dalla
+matrice di drift agli effetti implicati</h2><p>Il passaggio da A a Φ permette di rispondere a domande concrete su
+quanto persistano gli stati e su come si associno a distanza temporale.
+Nel network di Abplanalp, la felicità presenta un auto-effetto locale
+meno negativo rispetto a tristezza, ansia e solitudine. Il comportamento
+a distanza finita dipende però dal sistema intero. I grafici qui sotto
+sono ricalcolati dall’esponenziale della matrice arrotondata della
+sezione 9.5.</p><figure class="figure" id="fig-9-4"><img alt="Figura 9.4. Elementi diagonali di Φ(Δτ) per intervalli da zero a otto ore. Le curve sono predizioni teoriche della matrice arrotondata, non nuove stime empiriche." loading="lazy" src="c9/media/rId41.png"/><figcaption>Figura 9.4. Elementi diagonali di Φ(Δτ) per intervalli da zero a otto ore. Le curve sono predizioni teoriche della matrice arrotondata, non nuove stime empiriche.</figcaption><a class="zoom" href="c9/media/rId41.png" rel="noopener" target="_blank">Ingrandisci figura ↗</a></figure><figure class="figure" id="fig-9-5"><img alt="Figura 9.5. Tre elementi della riga solitudine di Φ(Δτ). La direzione è origine emotiva → solitudine successiva, condizionatamente allo stato iniziale completo." loading="lazy" src="c9/media/rId44.png"/><figcaption>Figura 9.5. Tre elementi della riga solitudine di Φ(Δτ). La direzione è origine emotiva → solitudine successiva, condizionatamente allo stato iniziale completo.</figcaption><a class="zoom" href="c9/media/rId44.png" rel="noopener" target="_blank">Ingrandisci figura ↗</a></figure><div aria-label="Tabella scorrevole" class="tablewrap" role="region" tabindex="0"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Effetto implicato</th>
+<th>A 0,2 h (12 min)</th>
+<th>A 3 h</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tristezza → solitudine</td>
+<td>0,486</td>
+<td>0,206</td>
+</tr>
+<tr class="even">
+<td>Felicità → solitudine</td>
+<td>0,078</td>
+<td>0,296</td>
+</tr>
+</tbody>
+</table></div><p>Il cross-effetto tristezza → solitudine è già elevato a 12 minuti,
+mentre quello felicità → solitudine cresce più lentamente. I tempi
+indicati nel menu del simulatore (12 minuti e 3 ore) sono utili punti di
+confronto, non necessariamente i massimi esatti. Con la matrice
+arrotondata, la ricerca numerica del massimo positivo dà circa 8,2
+minuti per tristezza → solitudine e 3,58 ore per felicità → solitudine.
+Non conosciamo la causa esatta della discrepanza; non sostituiamo questi
+risultati alle figure originali dell’articolo. La stima precisa dei
+tempi di picco richiede anche una valutazione dell’incertezza dei
+parametri.</p><p class="small"><a class="xref" href="#scheda-9j">Incertezza degli effetti implicati (scheda 9.J) ↗</a></p></section><section class="chapter-section" id="irf"><span class="eyebrow section-tag">Livello 2 · Comprendere</span><h2>9.7. Impulse
+response: come reagisce il sistema?</h2><p>L’impulse response function (IRF) descrive la risposta prevista del
+sistema a uno scostamento iniziale. È il corrispettivo multivariato
+della risposta all’impulso dell’AR(1) del capitolo 8. Nel caso lineare
+omogeneo, dopo un impulso iniziale
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝐯</mi><annotation encoding="application/x-tex">\mathbf{v}</annotation></semantics></math>
+al tempo zero:</p><p aria-label="Formula matematica" class="math-scroll" role="region" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo form="prefix" stretchy="true">[</mo><mi>𝐖</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>Δ</mi><mi>τ</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>∣</mo><mi>𝐖</mi><mrow><mo form="prefix" stretchy="true">(</mo><mn>0</mn><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mi>𝐯</mi><mo form="postfix" stretchy="true">]</mo></mrow><mo>=</mo><mo>exp</mo><mrow><mo form="prefix" stretchy="true">(</mo><mi>𝐀</mi><mi>Δ</mi><mi>τ</mi><mo form="postfix" stretchy="true">)</mo></mrow><mi>𝐯</mi></mrow><annotation encoding="application/x-tex">E\left\lbrack \mathbf{W}(\Delta\tau) \mid \mathbf{W}(0) = \mathbf{v} \right\rbrack = \exp\left( \mathbf{A}\Delta\tau \right)\mathbf{v}</annotation></semantics></math></p><p>Le nuove perturbazioni hanno media zero condizionatamente allo stato
+iniziale. L’impulso è ipotetico: descrive come il modello prevede la
+propagazione di uno scostamento, non l’effetto causalmente identificato
+di una manipolazione.</p><figure class="figure" id="fig-9-6"><img alt="Figura 9.6. IRF calcolata dalla matrice arrotondata: incremento di una unità nella solitudine, altri stati iniziali pari a zero. Non è un impulso di una deviazione standard, salvo che la variabile abbia DS pari a uno." loading="lazy" src="c9/media/rId48.png"/><figcaption>Figura 9.6. IRF calcolata dalla matrice arrotondata: incremento di una unità nella solitudine, altri stati iniziali pari a zero. Non è un impulso di una deviazione standard, salvo che la variabile abbia DS pari a uno.</figcaption><a class="zoom" href="c9/media/rId48.png" rel="noopener" target="_blank">Ingrandisci figura ↗</a></figure><p>Se imponiamo un impulso di +1 nella solitudine e zero negli altri
+stati, la traiettoria attesa coincide con la quarta colonna di Φ. A 12
+minuti, le componenti previste (ordine felicità, tristezza, ansia,
+solitudine) sono circa −0,023; +0,287; +0,124; +0,361. L’articolo di Abplanalp et al. (2024) presenta anche impulsi espressi in deviazioni
+standard; per riprodurli esattamente occorre usare la stessa scala e gli
+stessi parametri originali.</p><p>Un impulso negativo di uguale ampiezza produce la curva di segno
+opposto nel modello lineare. Un intervento mantenuto nel tempo (press) è
+un’ipotesi differente: richiede un ingresso persistente nella dinamica,
+non soltanto una modifica dello stato iniziale. Non tutte le risposte
+individuali seguiranno queste curve: l’IRF è una predizione attesa
+condizionata al modello.</p><section aria-labelledby="imp-sim-title" class="mini" id="imp-sim"><div class="eyebrow">Prova tu · 02</div><h3 id="imp-sim-title">Come si propaga un impulso?</h3><p class="lead">Usiamo la matrice di drift arrotondata della sezione 9.5, mantenuta fissa. Seleziona lo stato di origine, l’ampiezza dello scostamento iniziale e il tempo trascorso. Gli altri stati iniziali sono zero. Le quattro curve mostrano la risposta attesa calcolata dall’esponenziale dell’intera matrice; la linea verticale individua Δτ. I numeri sono espressi nelle unità dello stato, non in deviazioni standard.</p><div class="control"><label for="imp-origin">Stato di origine dell’impulso</label><select id="imp-origin"><option value="0">Felicità</option><option value="1">Tristezza</option><option value="2">Ansia</option><option selected="" value="3">Solitudine</option></select><span class="print-only">Solitudine</span></div><div class="control"><label for="imp-size">Ampiezza iniziale (unità)</label><output for="imp-size" id="imp-size-val"></output><input id="imp-size" max="2" min="-2" step="0.5" type="range" value="1"/></div><div class="control"><label for="imp-h">Intervallo Δτ (ore)</label><output for="imp-h" id="imp-h-val"></output><input id="imp-h" max="8" min="0" step="0.01" type="range" value="0.2"/></div><svg aria-label="Risposta attesa dei quattro stati a un impulso unitario o scalato" class="chart" id="imp-chart" role="img" viewbox="0 0 420 255"></svg><div class="metric-grid four"><div class="metric"><span>Felicità</span><strong aria-live="polite" id="imp-x0">—</strong></div><div class="metric"><span>Tristezza</span><strong aria-live="polite" id="imp-x1">—</strong></div><div class="metric"><span>Ansia</span><strong aria-live="polite" id="imp-x2">—</strong></div><div class="metric"><span>Solitudine</span><strong aria-live="polite" id="imp-x3">—</strong></div></div><div class="legend"><span><i style="background:#496b8a"></i>Felicità</span><span><i style="background:#d48745"></i>Tristezza</span><span><i style="background:#8c71ab"></i>Ansia</span><span><i style="background:#247c7b"></i>Solitudine</span></div><p class="caption">Prova +1 nella tristezza e confronta la solitudine a 0,20 h (12 minuti) e 3 h; poi −1 nella solitudine. Il calcolo usa la matrice arrotondata, non una nuova stima né l’effetto causale di un intervento. Per confrontare un impulso di una DS con l’articolo servirebbe la scala originale.</p><p aria-live="polite" class="explain" id="imp-sim-msg"></p><button class="secondary" id="imp-sim-reset">Ripristina esempio</button></section><h3 id="come-leggere-un-articolo-ct-sem">Come leggere un articolo
+ct-SEM</h3><p>Prima di interpretare i coefficienti, verificare come sono definiti
+stati e timestamp, l’unità temporale, il modello di misura e la
+separazione tra persone. Leggere il drift insieme alle curve implicate e
+alla diffusione. Chiedersi se il disegno osserva intervalli
+sufficientemente informativi e se vengono riportate incertezze e
+diagnostiche. Un modello lineare comune a tutti può essere utile, ma non
+dimostra l’omogeneità dei processi individuali. Eventuali
+raccomandazioni cliniche devono essere giustificate da evidenze
+ulteriori, non dal solo network.</p><p class="small"><a class="xref" href="#scheda-9l">Differenza fra impulso e intervento (scheda 9.L) ↗</a></p></section><section class="chapter-section" id="qualita-ctsem"><span class="eyebrow section-tag">Livello 2 · Comprendere</span><h2>9.8. Come valutare la solidità di un modello a
+tempo continuo</h2><h3 id="sei-giudizi">9.8.1. Le sei domande metodologiche, adattate al
+ct-SEM</h3><p>Riprendiamo i criteri del <a class="xref" href="capitolo2.html#qualita">capitolo
+2</a>. Un ct-SEM deve avere un modello di misura plausibile, parametri
+identificati e sufficientemente precisi, una buona descrizione dei dati
+e conclusioni proporzionate all’evidenza. Si aggiunge un problema
+specifico: <strong>la scala temporale alla quale il processo viene
+identificato</strong>. Un modello può prevedere adeguatamente le
+osservazioni distanti sei ore e non distinguere ciò che accade a
+distanza di cinque minuti.</p><div aria-label="Tabella scorrevole" class="tablewrap" role="region" tabindex="0"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Giudizio</th>
+<th>Cosa cercare nel resoconto di un ct-SEM</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dati</td>
+<td>Persone, occasioni, distribuzione dei gap, misure notturne, mancata
+risposta, item e unità temporale</td>
+</tr>
+<tr class="even">
+<td>Specificazione</td>
+<td>Stati, equazione di osservazione, drift, diffusione, condizioni
+iniziali, componenti between, variabili esogene e trend</td>
+</tr>
+<tr class="odd">
+<td>Stima</td>
+<td>Metodo (ML o Bayes), convergenza, identificazione pratica, matrice
+di covarianza delle stime o posterior, soluzioni ammissibili</td>
+</tr>
+<tr class="even">
+<td>Adeguatezza</td>
+<td>Residui di previsione, dipendenza residua, riproduzione di medie,
+varianze e associazioni a diverse durate</td>
+</tr>
+<tr class="odd">
+<td>Interpretazione locale</td>
+<td>Matrice A, intervalli, unità, matrice D, stabilità dell’intero
+sistema, scale dei costrutti</td>
+</tr>
+<tr class="even">
+<td>Conclusioni</td>
+<td>Effetti a distanza finita, IRF, incertezza, confronto con modelli
+alternativi e validazione temporale; limiti clinici e causali</td>
+</tr>
+</tbody>
+</table></div><p>La distinzione tra qualità della misura e qualità strutturale rimane
+quella discussa nel <a class="xref" href="capitolo5.html#overview">capitolo 5</a>. Se
+i punteggi osservati sono trattati come stati senza errore di misura, le
+conclusioni si riferiscono a quella scelta: un ct-SEM non rende
+automaticamente un item un indicatore affidabile. I criteri di
+separazione between/within del <a class="xref" href="capitolo3.html#overview">capitolo 3</a> continuano ad
+applicarsi. La dinamica continua non richiede necessariamente che i
+parametri siano uguali fra persone.</p><h3 id="scala-identificazione">9.8.2. Timestamp, unità e
+identificazione</h3><p>La matrice di drift A è espressa per unità di tempo e dipende anche
+dalle unità degli stati. Se X è in punti di stress e Y in punti di
+ansia, il coefficiente
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mrow><mi>Y</mi><mi>X</mi></mrow></msub><annotation encoding="application/x-tex">a_{YX}</annotation></semantics></math>
+ha unità punti di ansia / (punti di stress × ora). Un coefficiente
+numericamente più grande non è necessariamente psicologicamente più
+importante. Cambiando le unità di misura o passando da ore a minuti
+cambiano i coefficienti; le previsioni per la stessa durata fisica
+devono rimanere uguali (scheda <a href="#scheda-9j">9.J</a>).</p><p>Gli intervalli vanno descritti per persona e per fascia oraria:
+minimo, mediana, quantili, massimo, frequenza di intervalli brevi e
+lunghi. Occorre distinguere notifiche, risposte ed eventi auto-iniziati
+(capitolo 4). Anche un modello che usa timestamp esatti può essere
+distorto se la probabilità di rispondere dipende dallo stato psicologico
+non osservato. Un gap notturno attraversa una situazione fisiologica
+diversa: assumere lo stesso drift durante il sonno è una scelta
+sostantiva, non un obbligo matematico.</p><p><strong>Identificazione pratica.</strong> Se la dinamica di una
+componente si esaurisce prima della maggior parte delle rilevazioni, il
+coefficiente discreto implicato è quasi zero per molte coppie. Un drift
+molto negativo e uno ancora più negativo possono generare previsioni
+pressoché indistinguibili. In un sistema scalare con a = −4 per ora,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mn>6</mn><mi>a</mi></mrow></msup><annotation encoding="application/x-tex">e^{6a}</annotation></semantics></math>
+è circa 3,8 × 10⁻¹¹; con a = −6 per ora è circa 2,3 × 10⁻¹⁶. A sei ore le
+persistenze sono entrambe praticamente nulle. A 15 minuti sono invece
+0,368 e 0,223. La varianza e la struttura delle altre osservazioni
+possono fornire ulteriore informazione: questo esempio riguarda la
+sensibilità del coefficiente di transizione, non dimostra da solo la non
+identificazione dell’intero modello.</p><section class="mini" id="resolve-sim"><div class="eyebrow">Prova tu · Risoluzione temporale</div><h3>Due processi molto diversi possono apparire simili</h3><p class="lead">Due drift teorici, −4 e −6 per ora. Le curve mostrano la persistenza implicata, non misure osservate. Cambia la distanza fra osservazioni: la differenza tra le due persistenze è piccola a distanze prossime a zero, raggiunge un massimo e poi si attenua fino quasi a scomparire a gap lunghi.</p><div class="control"><label for="resolve-h">Intervallo h (ore)</label><output for="resolve-h" id="resolve-h-val"></output><input id="resolve-h" max="6" min="0.05" step="0.05" type="range" value="0.25"/></div><div class="metric-grid four"><div class="metric"><span>Persistenza, drift −4</span><strong id="resolve-a">—</strong></div><div class="metric"><span>Persistenza, drift −6</span><strong id="resolve-b">—</strong></div><div class="metric"><span>Differenza assoluta</span><strong id="resolve-d">—</strong></div><div class="metric"><span>Durata (minuti)</span><strong id="resolve-min">—</strong></div></div><div class="legend"><span style="color:#496b8a">● a = −4/ora</span> <span style="color:#247c7b">● a = −6/ora</span></div><svg aria-label="Persistenza di due processi rapidi al variare della durata" class="chart" id="resolve-chart" role="img" viewbox="0 0 420 245"></svg><p class="caption">A gap lunghi entrambi gli effetti sono quasi zero. Non è un calcolo della potenza o una prova di mancata identificazione dell'intero modello.</p><button class="secondary" id="resolve-reset">Ripristina esempio</button></section><h3 id="stabilita-ct">9.8.3. Stabilità e ammissibilità</h3><p>Una diagonale negativa è un contributo locale di ritorno, tenendo
+fermi gli altri stati. Non basta per la stabilità del sistema
+accoppiato. Consideriamo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo form="prefix" stretchy="true">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd></mtr></mtable><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">A=\begin{pmatrix}-1&amp;2\\2&amp;-1\end{pmatrix}</annotation></semantics></math>:
+entrambe le diagonali sono negative, ma gli autovalori sono +1 e −3. Uno
+scostamento comune positivo di entrambi gli stati cresce. Il criterio
+per un sistema lineare omogeneo è che la parte reale di ogni autovalore
+del drift sia negativa. Per un processo stocastico con diffusione
+costante questo garantisce l’esistenza di una distribuzione stazionaria
+gaussiana (eventualmente degenere); una condizione iniziale arbitraria
+non rende il processo immediatamente stazionario. Si vedano <a href="#scheda-9g">9.G</a> e <a href="#scheda-9h">9.H</a>.</p><p>Oltre alla stabilità, occorrono una diffusione semidefinita positiva,
+varianze di misura non negative e una parametrizzazione coerente delle
+condizioni iniziali. Con ML si controllano ottimizzazione, gradiente,
+Hessiana, errori standard e sensibilità a partenze differenti. Con Bayes
+si controllano prior, catene, R-hat, ESS, MCSE e adeguatezza predittiva
+(capitolo 8). Una restrizione di stabilità imposta a priori non è una
+verifica empirica che il processo reale sia stazionario. Se il drift è
+casuale, non basta controllare la sua media: occorre studiare la
+distribuzione delle dinamiche individuali.</p><h3 id="fit-ct">9.8.4. Fit, residui e confronto tra modelli</h3><p>Il ct-SEM lineare può essere stimato come modello a spazio di stato.
+Per ogni osservazione il modello prevede il valore e la sua incertezza
+usando il gap reale e l’informazione precedente. La differenza fra
+osservazione e previsione a un passo è l’innovazione di osservazione;
+non è lo stesso oggetto della perturbazione browniana o dell’errore di
+misura. La scheda <a href="#scheda-9i">9.I</a> mostra come queste
+previsioni contribuiscono alla verosimiglianza.</p><div aria-label="Tabella scorrevole" class="tablewrap" role="region" tabindex="0"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Controllo</th>
+<th>Segnale problematico</th>
+<th>Possibile approfondimento</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Residui standardizzati</td>
+<td>Media diversa da zero, dispersione anomala</td>
+<td>Rivedere modello di misura, medie, diffusione</td>
+</tr>
+<tr class="even">
+<td>Dipendenza dei residui</td>
+<td>Struttura temporale residua, oscillazioni</td>
+<td>Trend, periodicità, dinamica di ordine superiore</td>
+</tr>
+<tr class="odd">
+<td>Residui per durata</td>
+<td>Errore di previsione maggiore nei gap lunghi</td>
+<td>Modello non omogeneo, effetto notturno, incertezza mal
+descritta</td>
+</tr>
+<tr class="even">
+<td>Distribuzione predittiva</td>
+<td>Intervalli troppo stretti o ampi, valori implausibili</td>
+<td>Modello di osservazione per item ordinali/limitati, eterogeneità,
+diffusione</td>
+</tr>
+<tr class="odd">
+<td>Repliche simulate</td>
+<td>Autocorrelazioni o variazioni non riprodotte</td>
+<td>Controlli a durate e contesti comparabili</td>
+</tr>
+</tbody>
+</table></div><p>Nel caso ML, AIC e BIC possono confrontare modelli stimati sugli
+stessi dati osservati con verosimiglianze compatibili. Il test di
+rapporto di verosimiglianza richiede annidamento e condizioni di
+regolarità; varianze al bordo o identificazione assente sotto l’ipotesi
+nulla richiedono attenzione (capitoli 2 e 3). L’uso di una BIC in un
+modello gerarchico richiede di capire quale numerosità sia stata
+adottata. CFI, TLI, RMSEA e SRMR non sono automaticamente disponibili o
+trasferibili a tutte le implementazioni del ct-SEM: non pretendere una
+tabella di fit CFA se la funzione obiettivo e il modello di riferimento
+non la definiscono. In Bayes si possono usare controlli predittivi
+posteriori e criteri predittivi appropriati alla struttura
+longitudinale; confronti punto-per-punto che ignorano la dipendenza
+possono essere fuorvianti.</p><p>La validazione deve seguire l’obiettivo: blocchi futuri della stessa
+persona per la previsione individuale, persone lasciate fuori per la
+generalizzazione. Confrontare con un modello semplice di riferimento
+(per esempio previsione dall’equilibrio o AR su una griglia ben
+definita). Valutare errore medio, errore quadratico, copertura e
+ampiezza degli intervalli predittivi, senza selezionare sullo stesso
+insieme usato per il test finale. Una buona convergenza non sostituisce
+nessuno di questi controlli.</p><h3 id="incertezza-ct">9.8.5. Dalle stime alle implicazioni
+psicologiche</h3><p>La quantità più interessante potrebbe non essere un singolo elemento
+di A, ma il segno di una risposta dopo un’ora, il suo massimo, il tempo
+del massimo o la durata di una perturbazione. Queste sono funzioni di
+molti parametri. Propagare l’incertezza della matrice intera è
+necessario: esponenziare separatamente gli estremi degli intervalli
+marginali del drift non produce un intervallo valido per la risposta
+multivariata. Si può usare il metodo delta, un bootstrap appropriato per
+persone/serie o i draw posteriori, in funzione dell’estimatore. La
+scheda <a href="#scheda-9j">9.J</a> dà una formulazione.</p><p>Distinguere tre bande: intervallo per la risposta media del sistema;
+intervallo predittivo di una nuova traiettoria individuale (anche
+diffusione e misura); intervallo simultaneo per una curva intera. Un
+intervallo puntuale al 95% non garantisce copertura al 95% dell’intera
+curva. Il tempo di massimo ricavato da un grafico è una stima, non un
+orario esatto da prescrivere. Se il massimo cade tra due rilevazioni
+molto lontane, la sua interpretazione è fortemente dipendente dal
+modello. Una IRF è una previsione condizionata a uno scostamento
+iniziale, non la risposta causale a un intervento osservato (scheda <a href="#scheda-9l">9.L</a>).</p></section><section class="chapter-section" id="articolo"><span class="eyebrow section-tag">Lettura critica · Articolo applicativo</span><h2>9.9. Anatomia di un articolo scientifico: Abplanalp et
+al. (2024)</h2><p><strong>Fonte primaria:</strong> <a href="https://doi.org/10.1038/s44277-024-00004-x">Applying
+continuous-time models to ecological momentary assessments: A practical
+introduction to the method and demonstration with clinical data</a>, NPP
+– Digital Psychiatry and Neuroscience, 2, articolo 2. Il caso è già
+introdotto nel <a href="#clinica">§ 9.5</a>; qui non ripetiamo la
+descrizione, ma esaminiamo la qualità e il significato delle inferenze.
+I numeri indicati come pubblicati provengono dal testo dei Results e
+dalla figura 2; i calcoli didattici sono invece eseguiti sulla matrice
+arrotondata del § 9.5. Non sono nuove stime.</p><h3 id="tappa-1.-disegno-qualità-temporale-e-unità-di-analisi">Tappa 1.
+Disegno, qualità temporale e unità di analisi</h3><div aria-label="Tabella scorrevole" class="tablewrap keep-table" role="region" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Informazione (Methods/Results)</th>
+<th style="text-align: right;">Dato pubblicato</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Persone analizzate</td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr class="even">
+<td>Durata</td>
+<td style="text-align: right;">7 giorni</td>
+</tr>
+<tr class="odd">
+<td>Prompt programmati al giorno</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="even">
+<td>Questionari completati/persona, media (DS)</td>
+<td style="text-align: right;">32,20 (11,40)</td>
+</tr>
+<tr class="odd">
+<td>Intervallo medio in ore (DS)</td>
+<td style="text-align: right;">6,64 (2,34)</td>
+</tr>
+<tr class="even">
+<td>Risposte a distanza inferiore a un’ora</td>
+<td style="text-align: right;">163</td>
+</tr>
+</tbody>
+</table></div><p>Commento. Le risposte aggiuntive rendono 35 un denominatore
+inadeguato per calcolare il tasso di risposta dai questionari totali. La selezione richiedeva almeno
+10 questionari. La presenza di 163 intervalli brevi è rilevante, ma non
+basta a stabilire la risoluzione di dodici minuti: vorremmo sapere
+quanti appartengono alla fascia 0–15 minuti, come sono distribuiti fra
+persone e contesti, e se le risposte spontanee sono selettive.
+Venticinque persone non equivalgono a centinaia di persone indipendenti.
+Il disegno è una dimostrazione clinica, non una validazione generale di
+un modello individuale.</p><h3 id="tappa-2.-quale-equazione-è-stata-stimata">Tappa 2. Quale
+equazione è stata stimata?</h3><p>L’analisi usa quattro stati, centrati, un sistema stocastico lineare
+del primo ordine e ML con i pacchetti ctsem e ctnet. Il codice è
+indicato su <a href="https://osf.io/jt2k5/">OSF</a>. I dati sono item
+momentanei. Ricostruire la freccia da solitudine a felicità: nel network
+della <a href="#fig-9-3">figura 9.3</a> la freccia entra nella velocità
+di cambiamento della felicità, non nel valore dopo un’ora. Verificare
+che il drift sia parametrizzato per la stessa unità temporale nelle
+equazioni, nella tabella e nel codice.</p><div class="article-quote">
+<p lang="en">
+“we assume the effects are consistent across all participants.”
+</p>
+<p class="caption">
+Abplanalp et al., Statistical analysis, ultimo paragrafo.
+</p>
+</div><p>Commento. La dinamica comune è un vincolo assunto per rendere
+trattabile la dimostrazione; non è evidenza di omogeneità clinica.
+Vorremmo conoscere come siano trattate le differenze abituali, la
+diffusione, le condizioni iniziali e l’errore di misura. Non inferiamo
+una separazione latente between/within soltanto dalla centratura. La
+descrizione del modello di misura è decisiva per distinguere una
+fluttuazione del costrutto da una risposta imprecisa.</p><h3 id="tappa-3.-leggere-il-drift-e-gli-intervalli">Tappa 3. Leggere il
+drift e gli intervalli</h3><div aria-label="Tabella scorrevole" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Auto-effetto (Results)</th>
+<th style="text-align: right;">Stima</th>
+<th style="text-align: right;">IC 95%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Felicità</td>
+<td style="text-align: right;">−0,24</td>
+<td style="text-align: right;">[−0,35; −0,14]</td>
+</tr>
+<tr class="even">
+<td>Tristezza</td>
+<td style="text-align: right;">−12,78</td>
+<td style="text-align: right;">[−13,80; −11,61]</td>
+</tr>
+<tr class="odd">
+<td>Solitudine</td>
+<td style="text-align: right;">−12,12</td>
+<td style="text-align: right;">[−13,55; −10,71]</td>
+</tr>
+</tbody>
+</table></div><p>Commento. Questi sono contributi locali alla velocità, a parità degli
+altri stati. Tutti gli intervalli riportati escludono zero, ma per
+testare la differenza tra tristezza e solitudine occorre la covarianza
+delle stime, non il confronto visivo di due intervalli. In un sistema
+accoppiato, una diagonale più negativa non implica necessariamente una
+risposta complessiva più breve; bisogna calcolare l’esponenziale
+matriciale.</p><p>Il testo degli autori associa la stabilità alle diagonali negative.
+Verifichiamo la condizione corretta sulla matrice arrotondata di figura
+2 ripresa nel § 9.5. Gli autovalori ricalcolati sono circa −23,6045,
+−7,7784, −0,6854 e −0,07165. Sono tutti negativi: la matrice puntuale
+arrotondata è effettivamente stabile. La modalità più lenta ha un tempo
+di dimezzamento di circa 9,67 ore; non è il tempo di dimezzamento di un
+singolo sintomo. Per valutare l’incertezza della stabilità servirebbero
+stime congiunte o repliche. Questa verifica è nostra, non un nuovo
+risultato inferenziale degli autori.</p><h3 id="tappa-4.-dal-drift-agli-effetti-implicati">Tappa 4. Dal drift
+agli effetti implicati</h3><p>Nella figura 3 e nel relativo testo, gli autori riportano i seguenti
+effetti a distanza di dodici minuti. Si tratta di elementi della
+transizione a distanza finita, non derivate istantanee.</p><div aria-label="Tabella scorrevole" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Direzione</th>
+<th style="text-align: right;">Effetto pubblicato</th>
+<th style="text-align: right;">IC 95%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tristezza → solitudine</td>
+<td style="text-align: right;">0,48</td>
+<td style="text-align: right;">[0,43; 0,54]</td>
+</tr>
+<tr class="even">
+<td>Solitudine → tristezza</td>
+<td style="text-align: right;">0,28</td>
+<td style="text-align: right;">[0,24; 0,32]</td>
+</tr>
+</tbody>
+</table></div><p>Dalla matrice arrotondata otteniamo rispettivamente 0,486 e 0,287 a
+0,2 ore. La prossimità ai valori pubblicati è un controllo di coerenza,
+non una replica: arrotondamenti e specificazione effettiva possono
+produrre differenze. L’entità del contrasto non si testa sottraendo gli
+estremi marginali. Anche l’istante del massimo va accompagnato da
+incertezza.</p><h3 id="tappa-5.-perché-il-segno-può-cambiare">Tappa 5. Perché il segno
+può cambiare?</h3><p>Nella matrice A l’effetto locale solitudine → felicità è −0,75. La
+figura 3B mostra invece che a distanze successive l’associazione può
+diventare positiva. Non è un errore algebrico: la transizione tiene
+conto del percorso attraverso gli altri stati e delle ripercussioni
+reciproche. Calcolando dalla matrice arrotondata troviamo −0,023 a 12
+minuti, +0,020 a 42 minuti e +0,053 a 72 minuti. I valori ricalcolati
+non coincidono esattamente con quelli pubblicati; non attribuiamo la
+differenza a una causa specifica senza rieseguire la stima. Il testo
+pubblicato riporta a 72 minuti +0,04, IC [0,004; 0,08]. Non deduciamo
+che la solitudine faccia bene: è una previsione condizionale del
+sistema, potenzialmente sensibile a ritmi diurni, confondimento e
+specificazione.</p><figure class="figure" id="fig-9-7"><svg aria-label="Effetto implicato solitudine su felicità, calcolato dalla matrice arrotondata" role="img" viewbox="0 0 640 280" xmlns="http://www.w3.org/2000/svg"><rect fill="white" height="280" rx="8" width="640"></rect><line opacity="0.19" stroke="#627684" x1="66" x2="604" y1="230.00" y2="230.00"></line><text fill="#243746" font-size="12" text-anchor="end" x="56" y="234.00">-0.10</text><line opacity="0.19" stroke="#627684" x1="66" x2="604" y1="197.50" y2="197.50"></line><text fill="#243746" font-size="12" text-anchor="end" x="56" y="201.50">-0.05</text><line opacity="0.65" stroke="#627684" x1="66" x2="604" y1="165.00" y2="165.00"></line><text fill="#243746" font-size="12" text-anchor="end" x="56" y="169.00">0.00</text><line opacity="0.19" stroke="#627684" x1="66" x2="604" y1="132.50" y2="132.50"></line><text fill="#243746" font-size="12" text-anchor="end" x="56" y="136.50">0.05</text><line opacity="0.19" stroke="#627684" x1="66" x2="604" y1="100.00" y2="100.00"></line><text fill="#243746" font-size="12" text-anchor="end" x="56" y="104.00">0.10</text><line opacity="0.19" stroke="#627684" x1="66" x2="604" y1="67.50" y2="67.50"></line><text fill="#243746" font-size="12" text-anchor="end" x="56" y="71.50">0.15</text><line opacity="0.19" stroke="#627684" x1="66" x2="604" y1="35.00" y2="35.00"></line><text fill="#243746" font-size="12" text-anchor="end" x="56" y="39.00">0.20</text><text fill="#243746" font-size="12" text-anchor="middle" x="66.00" y="248">0</text><text fill="#243746" font-size="12" text-anchor="middle" x="155.67" y="248">0.5</text><text fill="#243746" font-size="12" text-anchor="middle" x="245.33" y="248">1</text><text fill="#243746" font-size="12" text-anchor="middle" x="335.00" y="248">1.5</text><text fill="#243746" font-size="12" text-anchor="middle" x="424.67" y="248">2</text><text fill="#243746" font-size="12" text-anchor="middle" x="514.33" y="248">2.5</text><text fill="#243746" font-size="12" text-anchor="middle" x="604.00" y="248">3</text><polyline fill="none" points="66.00,165.00 67.79,169.34 69.59,172.74 71.38,175.41 73.17,177.47 74.97,179.05 76.76,180.25 78.55,181.12 80.35,181.75 82.14,182.17 83.93,182.41 85.73,182.52 87.52,182.52 89.31,182.42 91.11,182.24 92.90,181.99 94.69,181.69 96.49,181.34 98.28,180.96 100.07,180.54 101.87,180.09 103.66,179.62 105.45,179.13 107.25,178.62 109.04,178.10 110.83,177.56 112.63,177.01 114.42,176.46 116.21,175.89 118.01,175.32 119.80,174.74 121.59,174.16 123.39,173.57 125.18,172.98 126.97,172.39 128.77,171.79 130.56,171.19 132.35,170.60 134.15,170.00 135.94,169.40 137.73,168.80 139.53,168.21 141.32,167.61 143.11,167.01 144.91,166.42 146.70,165.83 148.49,165.24 150.29,164.65 152.08,164.06 153.87,163.48 155.67,162.90 157.46,162.32 159.25,161.74 161.05,161.17 162.84,160.60 164.63,160.03 166.43,159.47 168.22,158.91 170.01,158.35 171.81,157.80 173.60,157.25 175.39,156.70 177.19,156.15 178.98,155.61 180.77,155.08 182.57,154.54 184.36,154.01 186.15,153.49 187.95,152.96 189.74,152.44 191.53,151.93 193.33,151.41 195.12,150.91 196.91,150.40 198.71,149.90 200.50,149.40 202.29,148.91 204.09,148.42 205.88,147.93 207.67,147.45 209.47,146.97 211.26,146.49 213.05,146.02 214.85,145.55 216.64,145.08 218.43,144.62 220.23,144.16 222.02,143.70 223.81,143.25 225.61,142.80 227.40,142.36 229.19,141.91 230.99,141.48 232.78,141.04 234.57,140.61 236.37,140.18 238.16,139.76 239.95,139.33 241.75,138.91 243.54,138.50 245.33,138.09 247.13,137.68 248.92,137.27 250.71,136.87 252.51,136.47 254.30,136.07 256.09,135.68 257.89,135.29 259.68,134.90 261.47,134.52 263.27,134.14 265.06,133.76 266.85,133.38 268.65,133.01 270.44,132.64 272.23,132.28 274.03,131.91 275.82,131.55 277.61,131.20 279.41,130.84 281.20,130.49 282.99,130.14 284.79,129.79 286.58,129.45 288.37,129.11 290.17,128.77 291.96,128.44 293.75,128.10 295.55,127.77 297.34,127.45 299.13,127.12 300.93,126.80 302.72,126.48 304.51,126.16 306.31,125.85 308.10,125.54 309.89,125.23 311.69,124.92 313.48,124.62 315.27,124.32 317.07,124.02 318.86,123.72 320.65,123.43 322.45,123.14 324.24,122.85 326.03,122.56 327.83,122.28 329.62,121.99 331.41,121.71 333.21,121.44 335.00,121.16 336.79,120.89 338.59,120.62 340.38,120.35 342.17,120.08 343.97,119.82 345.76,119.56 347.55,119.30 349.35,119.04 351.14,118.78 352.93,118.53 354.73,118.28 356.52,118.03 358.31,117.79 360.11,117.54 361.90,117.30 363.69,117.06 365.49,116.82 367.28,116.58 369.07,116.35 370.87,116.12 372.66,115.89 374.45,115.66 376.25,115.43 378.04,115.21 379.83,114.98 381.63,114.76 383.42,114.54 385.21,114.33 387.01,114.11 388.80,113.90 390.59,113.69 392.39,113.48 394.18,113.27 395.97,113.07 397.77,112.86 399.56,112.66 401.35,112.46 403.15,112.26 404.94,112.06 406.73,111.87 408.53,111.68 410.32,111.48 412.11,111.29 413.91,111.11 415.70,110.92 417.49,110.73 419.29,110.55 421.08,110.37 422.87,110.19 424.67,110.01 426.46,109.84 428.25,109.66 430.05,109.49 431.84,109.31 433.63,109.14 435.43,108.98 437.22,108.81 439.01,108.64 440.81,108.48 442.60,108.32 444.39,108.15 446.19,108.00 447.98,107.84 449.77,107.68 451.57,107.53 453.36,107.37 455.15,107.22 456.95,107.07 458.74,106.92 460.53,106.77 462.33,106.62 464.12,106.48 465.91,106.33 467.71,106.19 469.50,106.05 471.29,105.91 473.09,105.77 474.88,105.64 476.67,105.50 478.47,105.37 480.26,105.23 482.05,105.10 483.85,104.97 485.64,104.84 487.43,104.71 489.23,104.59 491.02,104.46 492.81,104.34 494.61,104.21 496.40,104.09 498.19,103.97 499.99,103.85 501.78,103.73 503.57,103.62 505.37,103.50 507.16,103.38 508.95,103.27 510.75,103.16 512.54,103.05 514.33,102.94 516.13,102.83 517.92,102.72 519.71,102.61 521.51,102.51 523.30,102.40 525.09,102.30 526.89,102.20 528.68,102.10 530.47,102.00 532.27,101.90 534.06,101.80 535.85,101.70 537.65,101.61 539.44,101.51 541.23,101.42 543.03,101.33 544.82,101.23 546.61,101.14 548.41,101.05 550.20,100.96 551.99,100.88 553.79,100.79 555.58,100.70 557.37,100.62 559.17,100.54 560.96,100.45 562.75,100.37 564.55,100.29 566.34,100.21 568.13,100.13 569.93,100.05 571.72,99.97 573.51,99.90 575.31,99.82 577.10,99.75 578.89,99.67 580.69,99.60 582.48,99.53 584.27,99.46 586.07,99.39 587.86,99.32 589.65,99.25 591.45,99.18 593.24,99.11 595.03,99.05 596.83,98.98 598.62,98.92 600.41,98.85 602.21,98.79 604.00,98.73" stroke="#247c7b" stroke-width="3"></polyline><circle cx="101.87" cy="180.09" fill="#d48745" r="5"></circle><text fill="#243746" font-size="12" x="109.87" y="169.09">-0.023</text><circle cx="191.53" cy="151.93" fill="#d48745" r="5"></circle><text fill="#243746" font-size="12" x="199.53" y="140.93">+0.020</text><circle cx="281.20" cy="130.49" fill="#d48745" r="5"></circle><text fill="#243746" font-size="12" x="289.20" y="119.49">+0.053</text><text fill="#243746" font-size="13" text-anchor="middle" x="335" y="269">Ore trascorse</text><text fill="#243746" font-size="12" text-anchor="middle" transform="rotate(-90 18 131)" x="18" y="131">Effetto implicato</text></svg><figcaption>Figura 9.7. Solitudine → felicità: transizione implicata dalla matrice arrotondata del § 9.5. I punti sono calcoli didattici a 12, 42 e 72 minuti, non dati osservati né IC. Il drift locale è −0,75 per ora; la curva rappresenta un coefficiente a distanza finita.</figcaption></figure><h3 id="tappa-6.-quali-prove-di-adeguatezza-chiedere">Tappa 6. Quali
+prove di adeguatezza chiedere?</h3><p>Il testo principale riporta stime ML, intervalli e curve. Per una
+valutazione completa vorremmo verificare anche la convergenza, le
+varianze di misura e diffusione, il trattamento dei gap, la covarianza
+delle stime, la distribuzione dei residui predittivi per intervallo, la
+riproduzione delle caratteristiche dei dati e la robustezza a
+specificazioni alternative. Non assegniamo valori di fit o diagnostica
+non ricavati dalle fonti consultate; non abbiamo rieseguito il codice né
+verificato integralmente i supplementi. L’assenza di un numero nel testo
+principale non dimostra che il controllo non sia stato svolto.</p><h3 id="tappa-7.-giudizio-psicologico-e-clinico">Tappa 7. Giudizio
+psicologico e clinico</h3><p>L’esempio dimostra l’interesse di interrogare una dinamica a più
+scale temporali. Non dimostra che il momento ottimale per intervenire
+sia esattamente dopo dodici minuti, né che i parametri siano validi per
+ogni paziente. Gli stessi autori discutono il rischio di estrapolare a
+intervalli molto brevi e possibili andamenti diurni. Un successivo
+studio potrebbe usare burst intensivi nelle fasce pertinenti,
+confrontare un modello con effetti dell’orario e stimare la precisione
+delle previsioni; per valutare l’effetto di un intervento serve un
+disegno causale appropriato. La distinzione fra monitoraggio e
+intervento rimane quella del capitolo EMA.</p><div class="article-task">
+<strong>Esercizio di lettura.</strong> Scrivere due frasi: una sostenuta
+dai dati e una che richiederebbe evidenza ulteriore.
+<details>
+<summary>
+Possibile risposta
+</summary>
+<p>
+Nel modello stimato le relazioni a distanza finita variano con la
+durata. Non possiamo invece concludere che un intervento sulla tristezza
+ridurrebbe la solitudine del singolo paziente entro dodici minuti: l’IRF
+osservazionale non identifica automaticamente l’effetto di un
+trattamento.
+</p>
+</details>
+</div></section><section class="chapter-section" id="griglia"><span class="eyebrow section-tag">Verifica · Griglia operativa</span><h2>9.10. Griglia riutilizzabile per la lettura di un
+articolo ct-SEM</h2><p>Usare la griglia insieme ai criteri generali del SEM, non come
+punteggio automatico. Per ogni risposta annotare la pagina/tabella, il
+valore e ciò che resta da verificare. Distinguere non riportato, non
+applicabile e valutato con esito problematico.</p><div aria-label="Tabella scorrevole" class="tablewrap" role="region" tabindex="0"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Area</th>
+<th>Domanda per il lettore</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Obiettivo</td>
+<td>Quale legge di evoluzione e quale scala temporale sono teoricamente
+plausibili?</td>
+</tr>
+<tr class="even">
+<td>Disegno</td>
+<td>Quante persone, quali gap, quali osservazioni brevi e in quali
+contesti?</td>
+</tr>
+<tr class="odd">
+<td>Misura</td>
+<td>Stati latenti o indicatori singoli? Errore separato dalla
+diffusione?</td>
+</tr>
+<tr class="even">
+<td>Specificazione</td>
+<td>Drift e diffusione costanti? Equilibrio, trend, effetti diurni,
+livelli e vincoli?</td>
+</tr>
+<tr class="odd">
+<td>Stima</td>
+<td>Metodo, convergenza, identificazione e precisione congiunta?</td>
+</tr>
+<tr class="even">
+<td>Stabilità</td>
+<td>Autovalori del drift e incertezza; ammissibilità delle
+covarianze?</td>
+</tr>
+<tr class="odd">
+<td>Fit</td>
+<td>Quali residui e controlli predittivi sono riportati? Quali
+alternative confrontate?</td>
+</tr>
+<tr class="even">
+<td>Effetti</td>
+<td>Drift o transizione? Unità, intervalli, IRF, scala dello shock?</td>
+</tr>
+<tr class="odd">
+<td>Generalizzazione</td>
+<td>Durate supportate dai dati? Nuove persone o periodi futuri?</td>
+</tr>
+<tr class="even">
+<td>Conclusioni</td>
+<td>Associazione condizionale, previsione o causalità? Quali
+applicazioni sono effettivamente validate?</td>
+</tr>
+</tbody>
+</table></div><p><strong>Il punto di arrivo.</strong> La differenza fondamentale non è
+che il ct-SEM usa un algoritmo più sofisticato. Nel SEM statico i path
+descrivono relazioni fra valori; nel DSEM discreto descrivono
+transizioni su un passo; nel ct-SEM descriviamo direttamente la legge di
+evoluzione, dalla quale ricaviamo transizioni. Un modello più articolato
+richiede ipotesi più esplicite: la sua utilità dipende da quanto queste
+siano giustificate dai dati e dalla teoria psicologica.</p></section><section class="chapter-section" id="laboratorio"><span class="eyebrow section-tag">Applicazione · Laboratorio</span><h2>9.11. Esercitazione facoltativa: confrontare tempo discreto e continuo</h2><div class="mini lab-guide"><div class="eyebrow">Percorso guidato · Solo argomenti del capitolo</div><h3>Confronta intervalli ed effetti implicati</h3><p class="lead">Riparti dal piano di campionamento del capitolo 4. Segui i quattro passi descritti qui sotto: Paper Defaults, poi Trait Variance (ICC), Measurement Error e Random Slope SD a zero; mantieni N fisso. Nei moduli 2 e 4 confronta le regressioni discrete su dati sintetici con le curve continue ricavate dalla matrice generativa nota. La matrice resta fissa, i dati simulati cambiano. Non confondere il confronto con una nuova stima clinica o con una prova generale della superiorità del ct-SEM. Il piano Hourly genera quattro giorni nel codice, non sette.</p><div class="actions"><a class="secondary lab-link" href="laboratori/msem_vs_ctm_simulator.html" id="lab-open" rel="noopener" target="_blank">Apri il laboratorio originale ↗</a><a class="secondary" download="msem_vs_ctm_simulator.html" href="laboratori/msem_vs_ctm_simulator.html">Scarica HTML originale</a></div><p class="small">L’esercitazione è facoltativa. Interfaccia in inglese; richiede una connessione per alcune librerie. I dati sono sintetici; le curve sono calcolate dalla matrice arrotondata.</p></div><p><strong>File:</strong> <code>msem_vs_ctm_simulator.html</code>.
+Durata orientativa: 20–25 minuti. Aprire nel browser. Il simulatore
+genera dati sintetici a partire dalla matrice drift arrotondata,
+aggiungendo componenti between, errore di misura e una perturbazione
+individuale nella relazione tristezza–solitudine. Non contiene i dati
+individuali dello studio clinico. Per concentrarsi sulla dinamica
+generativa di base, impostare <code>Trait Variance (ICC)</code>,
+<code>Measurement Error</code> e <code>Random Slope SD</code> a zero;
+mantenere N fisso (N = J nell’interfaccia). Il parametro ICC controlla
+la generazione della varianza between, non coincide necessariamente con
+ciascun ICC empirico.</p><div aria-label="Tabella scorrevole" class="tablewrap" role="region" tabindex="0"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Passo</th>
+<th>Attività</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Paper Defaults</td>
+<td>Annotare il riepilogo del piano irregolare e gli intervalli.
+Ripristinare gli stessi controlli per i confronti.</td>
+</tr>
+<tr class="even">
+<td>2. Modulo 2: Discrete Lag-1</td>
+<td>Confrontare la matrice discreta stimata e la Φ teorica a 12 minuti o
+3 ore. Provare a escludere coppie con gap lunghi.</td>
+</tr>
+<tr class="odd">
+<td>3. Cambiare campionamento</td>
+<td>Confrontare Burst (2 giorni, 50 osservazioni/persona), Hourly (4
+giorni, 52) e Daily (21 giorni, 21). Ricordare la discrepanza
+dell’etichetta Hourly (capitolo 4).</td>
+</tr>
+<tr class="even">
+<td>4. Modulo 4: IRF</td>
+<td>Selezionare Panel A e confrontare le curve con la previsione
+discreta sui punti temporali. Ripetere variando il campione.</td>
+</tr>
+</tbody>
+</table></div><p><strong>Interpretazione.</strong> La matrice A di riferimento resta
+fissata nel codice. Le stime discrete variano per distanza,
+distribuzione dei gap, centratura e variabilità campionaria. Il
+simulatore usa regressioni VAR su scarti dalle medie osservate (o
+pooled), non un fit DSEM completo. Le curve continue derivano dai
+parametri generativi noti, non da una nuova stima ct-SEM. Il confronto
+non costituisce una prova generale della superiorità di un modello; non
+isola la sola frequenza, perché cambia anche durata. Nel codice il
+filtro etichettato «drop overnight &gt; 8h» conserva in realtà Δτ &lt; 8
+ore, escludendo anche l’esatta uguaglianza. Una griglia discreta
+correttamente specificata non è il lag ingenuo del simulatore.</p><h3 id="dal-modello-al-software-calcolare-φ-in-r">Dal modello al
+software: calcolare Φ in R</h3><button class="secondary copy" type="button">Copia codice</button><pre><code># A nell'ordine felicita, tristezza, ansia, solitudine
+A &lt;- rbind(c(-.24, 1.10, .16, -.75),
+           c(-.84, -12.78, 6.02, 7.72),
+           c(.62, 3.86, -7, .33),
+           c(1.34, 14.08, -2.03, -12.12))
+Phi &lt;- expm::expm(A * .2) # 12 minuti, in ore
+Phi[4, 2]               # circa 0.486
+Phi %*% c(0, 0, 0, 1)    # risposta a un impulso unitario</code></pre><p>Il codice calcola le implicazioni di una matrice già nota. La stima
+dai dati richiede un modello di misura e di stato, i timestamp, le
+assunzioni su diffusione e parametri individuali; un pacchetto come
+<code>ctsem</code> è dedicato a questo tipo di analisi. Il frammento non
+esegue tale stima.</p></section><section class="chapter-section" id="verifica"><span class="eyebrow section-tag">Verifica · Mettersi alla prova</span><h2>9.12. Autovalutazione e risposte ragionate</h2><h3 id="domande">Domande</h3><p class="small">Scegli una risposta: riceverai una spiegazione ragionata. Il punteggio è locale e serve all’autovalutazione.</p><p aria-live="polite" class="score" id="score"></p><fieldset class="question" data-correct="1" id="q1"><legend>1. Perché un lag di una risposta non corrisponde necessariamente a un
+lag di un’ora?</legend><label class="choice"><input name="q1" type="radio" value="0"/><span>Un lag corrisponde sempre a un’ora.</span></label><label class="choice"><input name="q1" type="radio" value="1"/><span>L’ordine delle risposte non determina la distanza fisica tra timestamp.</span></label><label class="choice"><input name="q1" type="radio" value="2"/><span>Le risposte EMA avvengono necessariamente a intervalli uguali.</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong><div>t identifica l’ordine dell’occasione, mentre τ identifica il tempo
+effettivo. Il passo ordinale può coprire intervalli fisici differenti.
+Un modello discreto deve definire la durata del passo e trattare
+eventuali occasioni mancanti.</div></div></fieldset><fieldset class="question" data-correct="0" id="q2"><legend>2. Che differenza c’è tra drift −0,35 per ora e persistenza 0,705 a
+un’ora?</legend><label class="choice"><input name="q2" type="radio" value="0"/><span>Il drift è una velocità locale per unità di scostamento; la persistenza è una quota attesa dopo un intervallo.</span></label><label class="choice"><input name="q2" type="radio" value="1"/><span>Sono lo stesso coefficiente espresso in unità diverse.</span></label><label class="choice"><input name="q2" type="radio" value="2"/><span>Il drift indica direttamente la diminuzione di punteggio dopo un’ora.</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong><div>Il drift descrive la velocità locale di cambiamento per unità di
+scostamento e per ora. Il coefficiente discreto è la quota attesa dello
+scostamento che persiste dopo un’ora, secondo il modello scalare
+lineare.</div></div></fieldset><fieldset class="question" data-correct="2" id="q3"><legend>3. Se a = −0,35 per ora, quale frazione dello scostamento iniziale
+rimane dopo due ore? E se l’unità di tempo è il minuto, quale valore
+avrà a?</legend><label class="choice"><input name="q3" type="radio" value="0"/><span>0,705; a per minuto = −0,35.</span></label><label class="choice"><input name="q3" type="radio" value="1"/><span>0,30; a per minuto = −21.</span></label><label class="choice"><input name="q3" type="radio" value="2"/><span>Circa 0,497; a per minuto ≈ −0,00583.</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong><div><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mi>−</mi><mn>0</mn><mo>,</mo><mn>35</mn><mo>×</mo><mn>2</mn></mrow></msup><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>0</mn><mo>,</mo><mn>70</mn></mrow></msup><mo>≈</mo><mn>0</mn><mo>,</mo><mn>497</mn></mrow><annotation encoding="application/x-tex">e^{- 0,35 \times 2} = e^{- 0,70} \approx 0,497</annotation></semantics></math>.
+Il drift per minuto è −0,35/60 ≈ −0,00583. Una durata di 120 minuti
+produce lo stesso esponente −0,70. Il processo non cambia se cambiamo
+coerentemente le unità.</div></div></fieldset><fieldset class="question" data-correct="1" id="q4"><legend>4. Un elemento positivo fuori diagonale di A implica che il
+corrispondente elemento di Φ sia positivo a tutte le distanze?</legend><label class="choice"><input name="q4" type="radio" value="0"/><span>Sì, qualunque sia la durata.</span></label><label class="choice"><input name="q4" type="radio" value="1"/><span>No: a distanza finita intervengono tutti i cammini del sistema.</span></label><label class="choice"><input name="q4" type="radio" value="2"/><span>Sì, se il coefficiente è maggiore di zero.</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong><div>No. Per intervalli molto piccoli l’elemento di A determina il
+contributo di primo ordine; a distanza finita intervengono tutti i
+cammini, feedback e interazioni. È necessario calcolare l’esponenziale
+dell’intera matrice.</div></div></fieldset><fieldset class="question" data-correct="2" id="q5"><legend>5. Nel modello stocastico, perché diffusione ed errore di misura non
+rappresentano la stessa cosa?</legend><label class="choice"><input name="q5" type="radio" value="0"/><span>Sono entrambe errori di osservazione.</span></label><label class="choice"><input name="q5" type="radio" value="1"/><span>Entrambe modificano direttamente solo il punteggio misurato.</span></label><label class="choice"><input name="q5" type="radio" value="2"/><span>La diffusione perturba lo stato; l’errore di misura perturba la sua osservazione.</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong><div>La diffusione genera variazioni dello stato psicologico nel tempo.
+L’errore di misura genera discrepanze tra stato e risposta osservata.
+Confondere le due fonti può alterare la stima della persistenza.</div></div></fieldset><fieldset class="question" data-correct="0" id="q6"><legend>6. Il simulatore mostra una curva continua che differisce da un
+coefficiente discreto. Possiamo concludere che il modello continuo sia
+sempre empiricamente migliore?</legend><label class="choice"><input name="q6" type="radio" value="0"/><span>No: le curve continue derivano da parametri generativi noti; la stima discreta ha altre assunzioni e incertezza.</span></label><label class="choice"><input name="q6" type="radio" value="1"/><span>Sì, ogni modello continuo è migliore.</span></label><label class="choice"><input name="q6" type="radio" value="2"/><span>Sì, perché una curva più liscia prova una maggiore validità.</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong><div>No. La curva continua deriva dal modello generativo noto, mentre la
+regressione discreta è stimata su un campione finito e tratta in modo
+semplificato i lag. La validità empirica va valutata su dati reali,
+confrontando modelli appropriati e considerando l’incertezza.</div></div></fieldset><fieldset class="question" data-correct="1" id="q7"><legend>7. Che cosa descrive direttamente un drift scalare?</legend><label class="choice"><input name="q7" type="radio" value="0"/><span>Una correlazione tra punteggi.</span></label><label class="choice"><input name="q7" type="radio" value="1"/><span>La tendenza locale al cambiamento per unità di scostamento e tempo.</span></label><label class="choice"><input name="q7" type="radio" value="2"/><span>La quota di punteggio dopo un’ora.</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong> Il drift entra nella legge di evoluzione. Il coefficiente discreto implicato si ottiene risolvendo la legge per la durata desiderata.</div></fieldset><fieldset class="question" data-correct="0" id="q8"><legend>8. Se W=2 e a=−0,35/ora, che cosa significa −0,70?</legend><label class="choice"><input name="q8" type="radio" value="0"/><span>È la velocità istantanea sistematica in punti/ora.</span></label><label class="choice"><input name="q8" type="radio" value="1"/><span>È la differenza esatta dopo un’ora.</span></label><label class="choice"><input name="q8" type="radio" value="2"/><span>È la correlazione a lag 1.</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong> La velocità cambia con W. Dopo un’ora W≈1,409: la variazione finita è −0,591 punti.</div></fieldset><fieldset class="question" data-correct="2" id="q9"><legend>9. Due diagonali di A sono negative. Si può concludere che un sistema bivariato è stabile?</legend><label class="choice"><input name="q9" type="radio" value="0"/><span>Sì, sempre.</span></label><label class="choice"><input name="q9" type="radio" value="1"/><span>Sì, se le diagonali hanno IC che escludono zero.</span></label><label class="choice"><input name="q9" type="radio" value="2"/><span>No: occorre controllare le parti reali degli autovalori di A.</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong> Gli effetti incrociati possono produrre instabilità anche con diagonali negative.</div></fieldset><fieldset class="question" data-correct="0" id="q10"><legend>10. Perché i drift −4 e −6/ora sono difficili da distinguere usando solo transizioni di sei ore?</legend><label class="choice"><input name="q10" type="radio" value="0"/><span>Entrambi producono una persistenza quasi nulla a quella durata.</span></label><label class="choice"><input name="q10" type="radio" value="1"/><span>Sono lo stesso coefficiente.</span></label><label class="choice"><input name="q10" type="radio" value="2"/><span>L’unità temporale non conta.</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong> La sensibilità del coefficiente a quei drift è molto bassa. Non è una prova generale di non identificazione.</div></fieldset><fieldset class="question" data-correct="1" id="q11"><legend>11. Gli effetti solitudine → felicità possono avere segno diverso a diverse durate. Perché?</legend><label class="choice"><input name="q11" type="radio" value="0"/><span>Perché il drift cambia necessariamente nel tempo.</span></label><label class="choice"><input name="q11" type="radio" value="1"/><span>Perché la transizione incorpora effetti indiretti e feedback del sistema.</span></label><label class="choice"><input name="q11" type="radio" value="2"/><span>Perché il modello non converge.</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong> L’esponenziale dell’intera matrice propaga le interazioni; il drift locale può rimanere costante.</div></fieldset><fieldset class="question" data-correct="2" id="q12"><legend>12. Come si ottiene un IC di un effetto implicato multivariato?</legend><label class="choice"><input name="q12" type="radio" value="0"/><span>Si esponenziano separatamente gli estremi di ogni cella di A.</span></label><label class="choice"><input name="q12" type="radio" value="1"/><span>Si sommano gli errori standard.</span></label><label class="choice"><input name="q12" type="radio" value="2"/><span>Si propaga l’incertezza congiunta dei parametri o si ricalcola la funzione su repliche/draw.</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong> La covarianza delle stime è necessaria; gli intervalli marginali non bastano.</div></fieldset><fieldset class="question" data-correct="0" id="q13"><legend>13. Che cosa distingue l’IRF da una risposta causale al trattamento?</legend><label class="choice"><input name="q13" type="radio" value="0"/><span>L’IRF descrive una perturbazione ipotetica del modello; l’effetto clinico richiede un disegno identificante.</span></label><label class="choice"><input name="q13" type="radio" value="1"/><span>L’IRF è sempre un effetto randomizzato.</span></label><label class="choice"><input name="q13" type="radio" value="2"/><span>Nulla se il drift è significativo.</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong> La risposta condizionale e l’effetto causale di un trattamento sono oggetti diversi.</div></fieldset><fieldset class="question" data-correct="1" id="q14"><legend>14. La traiettoria stocastica con diffusione browniana è in generale derivabile?</legend><label class="choice"><input name="q14" type="radio" value="0"/><span>Sì, in ogni istante.</span></label><label class="choice"><input name="q14" type="radio" value="1"/><span>No; il drift descrive la tendenza locale attesa e non una derivata ordinaria del cammino.</span></label><label class="choice"><input name="q14" type="radio" value="2"/><span>Solo se il campione è ampio.</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong> I cammini browniani non sono ordinariamente differenziabili. La formulazione appropriata usa incrementi stocastici.</div></fieldset><button class="secondary" id="quiz-reset">Azzera risposte</button><h3 id="una-domanda-di-sintesi-del-corso">Una domanda di sintesi del
+corso</h3><p>Se il tuo interesse è spiegare perché alcuni pazienti hanno più
+sintomi di altri, non occorre necessariamente un modello dinamico. Se
+interessa il cambiamento entro persona, occorre una misura adeguata al
+livello within. Se interessa la dinamica, occorre inoltre un disegno con
+una scala temporale coerente. La complessità del modello deve seguire la
+domanda psicologica, non precederla.</p></section><section class="chapter-section" id="schede"><span class="eyebrow section-tag">Livello 3 · Approfondire</span><h2>Schede di approfondimento |
+Livello 3</h2><p>Apri solo le schede che ti interessano: il percorso principale resta indipendente dagli approfondimenti.</p><details class="sheet" id="scheda-9a"><summary>Scheda 9.A. Derivata e modello differenziale</summary><div class="sheet-body"><p>La derivata di W al tempo τ rappresenta il limite del rapporto tra
+variazione e durata:</p><p aria-label="Formula matematica" class="math-scroll" role="region" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>W</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>τ</mi><mo form="postfix" stretchy="true">)</mo></mrow></mrow><mrow><mi>d</mi><mi>τ</mi></mrow></mfrac><mo>=</mo><munder><mo>lim</mo><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mi>W</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>τ</mi><mo>+</mo><mi>h</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>−</mo><mi>W</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>τ</mi><mo form="postfix" stretchy="true">)</mo></mrow></mrow><mi>h</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{dW(\tau)}{d\tau} = \lim_{h \rightarrow 0}\frac{W(\tau + h) - W(\tau)}{h}</annotation></semantics></math></p><p>Nel modello deterministico
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>W</mi><mi>/</mi><mi>d</mi><mi>τ</mi><mo>=</mo><mi>a</mi><mi>W</mi></mrow><annotation encoding="application/x-tex">dW/d\tau = aW</annotation></semantics></math>,
+il cambiamento in un piccolo intervallo h è approssimativamente
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>W</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">aWh</annotation></semantics></math>.
+Con a = −0,35 per ora e W = 2, per h = 0,1 ore il cambiamento
+approssimato è −0,07 punti. La soluzione esatta dà
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msup><mi>e</mi><mrow><mi>−</mi><mn>0</mn><mo>,</mo><mn>035</mn></mrow></msup><mo>−</mo><mn>2</mn><mo>≈</mo><mi>−</mi><mn>0</mn><mo>,</mo><mn>0688</mn></mrow><annotation encoding="application/x-tex">2e^{- 0,035} - 2 \approx - 0,0688</annotation></semantics></math>.
+L’approssimazione lineare è utile per capire il significato locale del
+drift, non per sostituire la soluzione a intervalli lunghi. La
+traiettoria stocastica browniana non è ordinariamente derivabile: nella
+scheda D useremo un’equazione differenziale stocastica, non questa
+derivata classica per il termine casuale.</p></div></details><details class="sheet" id="scheda-9b"><summary>Scheda 9.B. Soluzione scalare ed equilibrio</summary><div class="sheet-body"><p>Integrando l’equazione deterministica lineare, con condizione
+iniziale
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mrow><mo form="prefix" stretchy="true">(</mo><mn>0</mn><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><msub><mi>w</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">W(0) = w_{0}</annotation></semantics></math>,
+si ottiene:</p><p aria-label="Formula matematica" class="math-scroll" role="region" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>τ</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><msub><mi>w</mi><mn>0</mn></msub><msup><mi>e</mi><mrow><mi>a</mi><mi>τ</mi></mrow></msup></mrow><annotation encoding="application/x-tex">W(\tau) = w_{0}e^{a\tau}</annotation></semantics></math></p><p>Se partiamo dalla variabile non centrata Y, l’equazione
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>Y</mi><mi>/</mi><mi>d</mi><mi>τ</mi><mo>=</mo><mi>a</mi><mi>Y</mi><mo>+</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">dY/d\tau = aY + c</annotation></semantics></math>
+ha equilibrio
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mi>−</mi><mi>c</mi><mi>/</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">\mu = - c/a</annotation></semantics></math>
+per a diverso da zero. Sostituendo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><mi>Y</mi><mo>−</mo><mi>μ</mi></mrow><annotation encoding="application/x-tex">W = Y - \mu</annotation></semantics></math>
+torniamo all’equazione centrata. Per a negativo l’equilibrio è stabile.
+Ponendo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mi>a</mi><msub><mi>τ</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msub></mrow></msup><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">e^{a\tau_{1/2}} = 1/2</annotation></semantics></math>
+si ricava:</p><p aria-label="Formula matematica" class="math-scroll" role="region" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msub><mo>=</mo><mfrac><mrow><mo>log</mo><mrow><mo form="prefix" stretchy="true">(</mo><mn>0</mn><mo>,</mo><mn>5</mn><mo form="postfix" stretchy="true">)</mo></mrow></mrow><mi>a</mi></mfrac></mrow><annotation encoding="application/x-tex">\tau_{1/2} = \frac{\log(0,5)}{a}</annotation></semantics></math></p><p>Con a = −0,35 per ora,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msub><mo>≈</mo><mn>1</mn><mo>,</mo><mn>9804</mn></mrow><annotation encoding="application/x-tex">\tau_{1/2} \approx 1,9804</annotation></semantics></math>
+ore (circa 119 minuti).</p></div></details><details class="sheet" id="scheda-9c"><summary>Scheda 9.C. Dal tempo continuo all’AR(1) discreto</summary><div class="sheet-body"><p>Per un intervallo costante h, il coefficiente discreto è
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>h</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><msup><mi>e</mi><mrow><mi>a</mi><mi>h</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\phi(h) = e^{ah}</annotation></semantics></math>.
+Viceversa, per un AR scalare con φ positivo,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mo>log</mo><mrow><mo form="prefix" stretchy="true">(</mo><mi>ϕ</mi><mo form="postfix" stretchy="true">)</mo></mrow><mi>/</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">a = \log(\phi)/h</annotation></semantics></math>;
+se 0 &lt; φ &lt; 1 il drift è negativo. Per φ negativo non esiste un
+drift scalare reale costante che produca tale coefficiente tramite
+l’esponenziale. Oscillazioni possono emergere da sistemi
+multidimensionali; non si applica meccanicamente il logaritmo
+scalare.</p><p>Se cambiamo unità di tempo da ore a minuti, il valore di a si divide
+per 60 e quello della durata si moltiplica per 60. Il prodotto aΔτ è
+invariato. Si confrontano parametri dinamici solo dopo aver verificato
+la coerenza di scala temporale e scala di misura.</p></div></details><details class="sheet" id="scheda-9d"><summary>Scheda 9.D. Il modello stocastico scalare</summary><div class="sheet-body"><p>L’equazione di Ornstein–Uhlenbeck centrata è
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>W</mi><mo>=</mo><mi>a</mi><mi>W</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>τ</mi><mo>+</mo><mi>g</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>ℬ</mi></mrow><annotation encoding="application/x-tex">dW = aW\, d\tau + g\, d\mathcal{B}</annotation></semantics></math>.
+Con a e g costanti, la transizione su un intervallo h è normale,
+condizionatamente allo stato precedente:</p><p aria-label="Formula matematica" class="math-scroll" role="region" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>τ</mi><mo>+</mo><mi>h</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><msup><mi>e</mi><mrow><mi>a</mi><mi>h</mi></mrow></msup><mi>W</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>τ</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>+</mo><mi>ζ</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>h</mi><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">W(\tau + h) = e^{ah}W(\tau) + \zeta(h)</annotation></semantics></math></p><p aria-label="Formula matematica" class="math-scroll" role="region" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ζ</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>h</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>∼</mo><mi>N</mi><mrow><mo form="prefix" stretchy="true">(</mo><mn>0</mn><mo>,</mo><mi>Q</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>h</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo form="postfix" stretchy="true">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mspace width="1.0em"></mspace><mi>Q</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>h</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mi>q</mi><mfrac><mrow><msup><mi>e</mi><mrow><mn>2</mn><mi>a</mi><mi>h</mi></mrow></msup><mo>−</mo><mn>1</mn></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\zeta(h) \sim N\left( 0,Q(h) \right),\quad\quad Q(h) = q\frac{e^{2ah} - 1}{2a}</annotation></semantics></math></p><p>con
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><msup><mi>g</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">q = g^{2}</annotation></semantics></math>
+e a diverso da zero; per a = 0,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>h</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mi>q</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">Q(h) = qh</annotation></semantics></math>.
+Se a è negativo, la varianza stazionaria è
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mi>/</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>−</mi><mn>2</mn><mi>a</mi><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">q/( - 2a)</annotation></semantics></math>.
+Q(h) è la varianza dell’innovazione durante l’intervallo h, non la
+varianza stazionaria. Esempio illustrativo: a = −0,35 per ora e g = 0,40
+punti per radice di ora; q = 0,16 punti quadrati/ora. La varianza
+stazionaria è 0,16/0,70 ≈ 0,229 punti quadrati. A un’ora Q(1) ≈ 0,115,
+mentre a due ore Q(2) ≈ 0,172. La varianza dell’innovazione cresce verso
+quella stazionaria.</p><p>Verifica con il capitolo 8: a intervalli di un’ora,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>0</mn><mo>,</mo><mn>35</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\phi = e^{- 0,35}</annotation></semantics></math>
+e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>σ</mi><mi>ζ</mi><mn>2</mn></msubsup><mo>=</mo><mi>Q</mi><mrow><mo form="prefix" stretchy="true">(</mo><mn>1</mn><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sigma_{\zeta}^{2} = Q(1)</annotation></semantics></math>.
+La varianza AR(1) è
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mrow><mo form="prefix" stretchy="true">(</mo><mn>1</mn><mo form="postfix" stretchy="true">)</mo></mrow><mi>/</mi><mrow><mo form="prefix" stretchy="true">(</mo><mn>1</mn><mo>−</mo><msup><mi>ϕ</mi><mn>2</mn></msup><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mi>q</mi><mi>/</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>−</mi><mn>2</mn><mi>a</mi><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">Q(1)/\left( 1 - \phi^{2} \right) = q/( - 2a)</annotation></semantics></math>.
+Le due rappresentazioni sono coerenti.</p><section aria-labelledby="diff-sim-title" class="mini" id="diff-sim"><div class="eyebrow">Prova tu · 03</div><h3 id="diff-sim-title">La varianza che si accumula tra due occasioni</h3><p class="lead">Approfondimento facoltativo: nella formula della scheda 9.D, q = g² e Q(h) è la varianza dell’innovazione durante h ore. Partiamo da a = −0,35 per ora e g = 0,40 punti per radice di ora. Varia g, h e a; il grafico mostra Q lungo l’intervallo. Quando a è negativo, la varianza stazionaria è q/(−2a). Quando a = 0 si usa il caso limite Q(h) = qh.</p><div class="control"><label for="diff-a">Drift a (per ora)</label><output for="diff-a" id="diff-a-val"></output><input id="diff-a" max="0" min="-1" step="0.05" type="range" value="-0.35"/></div><div class="control"><label for="diff-g">Diffusione g (punti / radice di ora)</label><output for="diff-g" id="diff-g-val"></output><input id="diff-g" max="1" min="0" step="0.05" type="range" value="0.4"/></div><div class="control"><label for="diff-h">Intervallo h (ore)</label><output for="diff-h" id="diff-h-val"></output><input id="diff-h" max="5" min="0" step="0.1" type="range" value="1"/></div><svg aria-label="Varianza dell’innovazione implicata per durata dell’intervallo" class="chart" id="diff-chart" role="img" viewbox="0 0 420 245"></svg><div class="metric-grid"><div class="metric"><span>Tasso q (punti²/ora)</span><strong aria-live="polite" id="diff-q">—</strong></div><div class="metric"><span>Q(h) (punti²)</span><strong aria-live="polite" id="diff-Q">—</strong></div><div class="metric"><span>Varianza stazionaria (punti²)</span><strong aria-live="polite" id="diff-stat">—</strong></div></div><p class="caption">Prova h = 2 e poi g = 0, mantenendo a fisso. Non confondere Q(h) con la varianza stazionaria o con l’errore di misura. Per a = 0 non c’è un’unica varianza stazionaria attrattiva; con g positivo la varianza cresce senza limite.</p><p aria-live="polite" class="explain" id="diff-sim-msg"></p><button class="secondary" id="diff-sim-reset">Ripristina esempio</button></section></div></details><details class="sheet" id="scheda-9e"><summary>Scheda 9.E. Diffusione e drift in più dimensioni</summary><div class="sheet-body"><p>Per un vettore di stati within, il modello diventa:</p><p aria-label="Formula matematica" class="math-scroll" role="region" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>𝐖</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>τ</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mi>𝐀</mi><mi>𝐖</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>τ</mi><mo form="postfix" stretchy="true">)</mo></mrow><mi>d</mi><mi>τ</mi><mo>+</mo><mi>𝐆</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>ℬ</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>τ</mi><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">d\mathbf{W}(\tau) = \mathbf{A}\mathbf{W}(\tau)d\tau + \mathbf{G}\, d\mathcal{B}(\tau)</annotation></semantics></math></p><p>Il vettore browniano ha componenti standard indipendenti; la matrice
+G trasforma le perturbazioni. La covarianza istantanea di diffusione per
+unità di tempo è
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐃</mi><mo>=</mo><mi>𝐆</mi><msup><mi>𝐆</mi><mi>𝖳</mi></msup></mrow><annotation encoding="application/x-tex">\mathbf{D} = \mathbf{G}\mathbf{G}^{\mathsf{T}}</annotation></semantics></math>,
+semidefinita positiva. Gli elementi fuori diagonale di D rappresentano
+covariazioni delle perturbazioni continue; non sono path di drift. La
+matrice D indica la covarianza di diffusione;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝒟</mi><annotation encoding="application/x-tex">\mathcal{D}</annotation></semantics></math>
+indica invece i dati nella formula bayesiana del capitolo 8.</p><p>In un modello gerarchico possiamo sostituire A e G con parametri
+individuali, e modellare i livelli di equilibrio
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>μ</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\mu_{i}</annotation></semantics></math>.
+Ciò richiede vincoli di stabilità, una distribuzione dei parametri e
+dati sufficienti. L’applicazione clinica del § 9.5 non stima drift
+individuali; il simulatore aggiunge eterogeneità in modo didattico, non
+stima un ct-SEM gerarchico completo.</p></div></details><details class="sheet" id="scheda-9f"><summary>Scheda 9.F. L’esponenziale di una matrice</summary><div class="sheet-body"><p>L’esponenziale matriciale si definisce mediante una serie di
+potenze:</p><p aria-label="Formula matematica" class="math-scroll" role="region" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>exp</mo><mrow><mo form="prefix" stretchy="true">(</mo><mi>𝐀</mi><mi>h</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mi>𝐈</mi><mo>+</mo><mi>𝐀</mi><mi>h</mi><mo>+</mo><mfrac><msup><mrow><mo form="prefix" stretchy="true">(</mo><mi>𝐀</mi><mi>h</mi><mo form="postfix" stretchy="true">)</mo></mrow><mn>2</mn></msup><mrow><mn>2</mn><mi>!</mi></mrow></mfrac><mo>+</mo><mfrac><msup><mrow><mo form="prefix" stretchy="true">(</mo><mi>𝐀</mi><mi>h</mi><mo form="postfix" stretchy="true">)</mo></mrow><mn>3</mn></msup><mrow><mn>3</mn><mi>!</mi></mrow></mfrac><mo>+</mo><mi>⋯</mi></mrow><annotation encoding="application/x-tex">\exp\left( \mathbf{A}h \right) = \mathbf{I} + \mathbf{A}h + \frac{\left( \mathbf{A}h \right)^{2}}{2!} + \frac{\left( \mathbf{A}h \right)^{3}}{3!} + \cdots</annotation></semantics></math></p><p>I prodotti sono prodotti matriciali; I è la matrice identità. Per h =
+0, Φ(0) = I. Per h molto piccolo, Φ(h) ≈ I + Ah. La proprietà di
+composizione, se A è costante, è
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝚽</mi><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>h</mi><mn>1</mn></msub><mo>+</mo><msub><mi>h</mi><mn>2</mn></msub><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mi>𝚽</mi><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>h</mi><mn>2</mn></msub><mo form="postfix" stretchy="true">)</mo></mrow><mi>𝚽</mi><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>h</mi><mn>1</mn></msub><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{\Phi}\left( h_{1} + h_{2} \right) = \mathbf{\Phi}\left( h_{2} \right)\mathbf{\Phi}\left( h_{1} \right)</annotation></semantics></math>.
+In particolare,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝚽</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>k</mi><mi>h</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mi>𝚽</mi><msup><mrow><mo form="prefix" stretchy="true">(</mo><mi>h</mi><mo form="postfix" stretchy="true">)</mo></mrow><mi>k</mi></msup></mrow><annotation encoding="application/x-tex">\mathbf{\Phi}(kh) = \mathbf{\Phi}(h)^{k}</annotation></semantics></math>.
+Questa proprietà è la versione continua delle previsioni a più passi del
+VAR(1).</p><p>Come esempio didattico autonomo, immaginiamo due stati con drift (per
+ora):</p><p aria-label="Formula matematica" class="math-scroll" role="region" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐀</mi><mo>=</mo><mrow><mo form="prefix" stretchy="true">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>0</mn><mo>,</mo><mn>35</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn><mo>,</mo><mn>20</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>0</mn><mo>,</mo><mn>70</mn></mtd></mtr></mtable><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{A} = \begin{pmatrix}
+ - 0,35 &amp; 0 \\
+0,20 &amp; - 0,70
+\end{pmatrix}</annotation></semantics></math></p><p>X influenza la velocità di Y, ma Y non influenza X. Il cross-effetto
+implicato da X a Y è
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>20</mn><mrow><mo form="prefix" stretchy="true">(</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>0</mn><mo>,</mo><mn>35</mn><mi>h</mi></mrow></msup><mo>−</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>0</mn><mo>,</mo><mn>70</mn><mi>h</mi></mrow></msup><mo form="postfix" stretchy="true">)</mo></mrow><mi>/</mi><mn>0</mn><mo>,</mo><mn>35</mn></mrow><annotation encoding="application/x-tex">0,20\left( e^{- 0,35h} - e^{- 0,70h} \right)/0,35</annotation></semantics></math>.
+A un’ora è circa 0,119, non 0,20. Se h cresce molto, l’effetto torna
+verso zero. Il drift diretto è costante, ma l’associazione lagged cambia
+con la durata. Si tratta di un esempio aggiuntivo, distinto dai risultati empirici di Abplanalp et al.</p></div></details><details class="sheet" id="scheda-9g"><summary>Scheda 9.G. Autovalori e stabilità del sistema</summary><div class="sheet-body"><p>In un sistema lineare continuo con A costante, l’equilibrio centrato
+è asintoticamente stabile quando la parte reale di tutti gli autovalori
+di A è negativa. In un modello discreto la condizione corrispondente è
+che tutti gli autovalori di Φ abbiano modulo minore di 1 (capitolo 8).
+Gli autovalori di Φ(h) sono gli esponenziali di quelli di A moltiplicati
+per h.</p><p>La matrice arrotondata clinica ha autovalori approssimativamente
+−23,6045; −7,7784; −0,6854; −0,0716 per ora. In questo esempio sono
+tutti reali negativi. Il modo più lento ha tempo caratteristico circa
+1/0,0716 = 14 ore. È una proprietà del sistema, non una stima del tempo
+di recupero clinico di un singolo paziente. Gli autovalori non
+corrispondono uno a uno ai quattro item; le dinamiche dei singoli stati
+sono combinazioni dei modi del sistema. Con parametri stimati occorre
+considerare l’incertezza sulla stabilità.</p></div></details><details class="sheet" id="scheda-9h"><summary>Scheda 9.H. Transizione, covarianza e osservazione</summary><div class="sheet-body"><p>Il modello lineare continuo con diffusione costante implica una
+transizione tra due osservazioni, condizionata allo stato precedente.
+Per
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mi>Δ</mi><msub><mi>τ</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">h = \Delta\tau_{it}</annotation></semantics></math>:</p><p aria-label="Formula matematica" class="math-scroll" role="region" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐖</mi><mi>i</mi></msub><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>τ</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><msub><mi>𝚽</mi><mi>i</mi></msub><mrow><mo form="prefix" stretchy="true">(</mo><mi>h</mi><mo form="postfix" stretchy="true">)</mo></mrow><msub><mi>𝐖</mi><mi>i</mi></msub><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>τ</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo form="postfix" stretchy="true">)</mo></mrow><mo>+</mo><msub><mi>𝛇</mi><mi>i</mi></msub><mrow><mo form="prefix" stretchy="true">(</mo><mi>h</mi><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{W}_{i}\left( \tau_{it} \right) = \mathbf{\Phi}_{i}(h)\mathbf{W}_{i}\left( \tau_{i,t - 1} \right) + \mathbf{\zeta}_{i}(h)</annotation></semantics></math></p><p aria-label="Formula matematica" class="math-scroll" role="region" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝚽</mi><mi>i</mi></msub><mrow><mo form="prefix" stretchy="true">(</mo><mi>h</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mo>exp</mo><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>𝐀</mi><mi>i</mi></msub><mi>h</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mspace width="1.0em"></mspace><msub><mi>𝛇</mi><mi>i</mi></msub><mrow><mo form="prefix" stretchy="true">(</mo><mi>h</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>∼</mo><mi>N</mi><mrow><mo form="prefix" stretchy="true">(</mo><mn>𝟎</mn><mo>,</mo><msub><mi>𝐐</mi><mi>i</mi></msub><mrow><mo form="prefix" stretchy="true">(</mo><mi>h</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{\Phi}_{i}(h) = \exp\left( \mathbf{A}_{i}h \right),\quad\quad\mathbf{\zeta}_{i}(h) \sim N\left( \mathbf{0},\mathbf{Q}_{i}(h) \right)</annotation></semantics></math></p><p aria-label="Formula matematica" class="math-scroll" role="region" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐐</mi><mi>i</mi></msub><mrow><mo form="prefix" stretchy="true">(</mo><mi>h</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>h</mi></msubsup><msup><mi>e</mi><mrow><msub><mi>𝐀</mi><mi>i</mi></msub><mi>s</mi></mrow></msup><msub><mi>𝐃</mi><mi>i</mi></msub><msup><mi>e</mi><mrow><msubsup><mi>𝐀</mi><mi>i</mi><mi>𝖳</mi></msubsup><mi>s</mi></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">\mathbf{Q}_{i}(h) = \int_{0}^{h}e^{\mathbf{A}_{i}s}\mathbf{D}_{i}e^{\mathbf{A}_{i}^{\mathsf{T}}s}\, ds</annotation></semantics></math></p><p>La covarianza Q(h) è l’analogo della covarianza delle innovazioni
+discrete Q del capitolo 8. La transizione usa il tempo effettivo tra le
+rilevazioni. Se il processo è stabile, la covarianza stazionaria within
+soddisfa l’equazione di Lyapunov continua:</p><p aria-label="Formula matematica" class="math-scroll" role="region" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐀</mi><mi>i</mi></msub><msub><mi>𝚺</mi><mrow><mi>W</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>+</mo><msub><mi>𝚺</mi><mrow><mi>W</mi><mo>,</mo><mi>i</mi></mrow></msub><msubsup><mi>𝐀</mi><mi>i</mi><mi>𝖳</mi></msubsup><mo>+</mo><msub><mi>𝐃</mi><mi>i</mi></msub><mo>=</mo><mn>𝟎</mn></mrow><annotation encoding="application/x-tex">\mathbf{A}_{i}\mathbf{\Sigma}_{W,i} + \mathbf{\Sigma}_{W,i}\mathbf{A}_{i}^{\mathsf{T}} + \mathbf{D}_{i} = \mathbf{0}</annotation></semantics></math></p><p>Ne consegue
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐐</mi><mi>i</mi></msub><mrow><mo form="prefix" stretchy="true">(</mo><mi>h</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><msub><mi>𝚺</mi><mrow><mi>W</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>−</mo><msub><mi>𝚽</mi><mi>i</mi></msub><mrow><mo form="prefix" stretchy="true">(</mo><mi>h</mi><mo form="postfix" stretchy="true">)</mo></mrow><msub><mi>𝚺</mi><mrow><mi>W</mi><mo>,</mo><mi>i</mi></mrow></msub><msub><mi>𝚽</mi><mi>i</mi></msub><msup><mrow><mo form="prefix" stretchy="true">(</mo><mi>h</mi><mo form="postfix" stretchy="true">)</mo></mrow><mi>𝖳</mi></msup></mrow><annotation encoding="application/x-tex">\mathbf{Q}_{i}(h) = \mathbf{\Sigma}_{W,i} - \mathbf{\Phi}_{i}(h)\mathbf{\Sigma}_{W,i}\mathbf{\Phi}_{i}(h)^{\mathsf{T}}</annotation></semantics></math>,
+coerente con l’equazione discreta della scheda 8.B. Il simulatore usa
+questa relazione per generare transizioni stocastiche, con covarianza
+stazionaria scelta a scopo didattico; non usa una covarianza clinica
+stimata integralmente dall’articolo.</p><h3 id="modello-di-misura-e-verosimiglianza">Modello di misura e
+verosimiglianza</h3><p>Per indicatori multipli, possiamo scrivere in forma compatta:</p><p aria-label="Formula matematica" class="math-scroll" role="region" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐘</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>=</mo><mi>𝛎</mi><mo>+</mo><msub><mi>𝚲</mi><mi>B</mi></msub><msubsup><mi>𝛈</mi><mi>i</mi><mi>B</mi></msubsup><mo>+</mo><msubsup><mi>𝛆</mi><mi>i</mi><mi>B</mi></msubsup><mo>+</mo><msub><mi>𝚲</mi><mi>W</mi></msub><msub><mi>𝐖</mi><mi>i</mi></msub><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>τ</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo form="postfix" stretchy="true">)</mo></mrow><mo>+</mo><msubsup><mi>𝛆</mi><mrow><mi>i</mi><mi>t</mi></mrow><mi>W</mi></msubsup></mrow><annotation encoding="application/x-tex">\mathbf{Y}_{it} = \mathbf{\nu} + \mathbf{\Lambda}_{B}\mathbf{\eta}_{i}^{B} + \mathbf{\varepsilon}_{i}^{B} + \mathbf{\Lambda}_{W}\mathbf{W}_{i}\left( \tau_{it} \right) + \mathbf{\varepsilon}_{it}^{W}</annotation></semantics></math></p><p>La struttura riprende la scheda 8.C. La dinamica continua riguarda W,
+mentre i residui ε riguardano la misura. Si possono usare modelli di
+stato e algoritmi di filtraggio (ad es. filtro di Kalman nel caso
+lineare gaussiano) per collegare lo stato non osservato agli indicatori
+e costruire la verosimiglianza. La stima bayesiana è un’altra
+possibilità. In entrambi i casi sono essenziali i vincoli di
+identificazione, la qualità della misura e la specificazione della
+distribuzione iniziale. Se le rilevazioni non sono casuali rispetto al
+processo, l’uso dei timestamp non risolve automaticamente il problema
+dei missing o del campionamento informativo.</p></div></details><details class="sheet" id="scheda-9i"><summary>Scheda 9.I. Modello di stato, filtro e
+verosimiglianza</summary><div class="sheet-body"><p>Questa scheda approfondisce la formulazione già introdotta nella <a href="#scheda-9h">9.H</a>. Consideriamo il caso lineare gaussiano, con
+parametri fissi e stato centrato. Le rilevazioni sono discrete e possono
+avere gap differenti. Le equazioni sono</p><p class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐖</mi><mi>t</mi></msub><mo>=</mo><mi>Φ</mi><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>h</mi><mi>t</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow><msub><mi>𝐖</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>𝛇</mi><mi>t</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>𝛇</mi><mi>t</mi></msub><mo>∼</mo><mi>N</mi><mrow><mo form="prefix" stretchy="true">(</mo><mn>0</mn><mo>,</mo><mi>Q</mi><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>h</mi><mi>t</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow><mo form="postfix" stretchy="true">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">\mathbf W_t=\Phi(h_t)\mathbf W_{t-1}+\boldsymbol\zeta_t,\qquad \boldsymbol\zeta_t\sim N(0,Q(h_t)),</annotation></semantics></math></p><p class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐲</mi><mi>t</mi></msub><mo>=</mo><mi>𝛎</mi><mo>+</mo><mi>Λ</mi><msub><mi>𝐖</mi><mi>t</mi></msub><mo>+</mo><msub><mi>𝛜</mi><mi>t</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>𝛜</mi><mi>t</mi></msub><mo>∼</mo><mi>N</mi><mrow><mo form="prefix" stretchy="true">(</mo><mn>0</mn><mo>,</mo><mi>R</mi><mo form="postfix" stretchy="true">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbf y_t=\boldsymbol\nu+\Lambda\mathbf W_t+\boldsymbol\epsilon_t,\qquad \boldsymbol\epsilon_t\sim N(0,R).</annotation></semantics></math></p><p>Il simbolo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>
+è qui la covarianza dell’errore di osservazione, non un coefficiente di
+affidabilità. Le innovazioni di stato e gli errori di osservazione sono
+indipendenti fra loro e nel tempo, condizionatamente al modello. I
+parametri da stimare possono includere drift, diffusione, misura,
+condizioni iniziali, equilibri e componenti gerarchiche.</p><h3 id="predire-osservare-aggiornare">Predire, osservare,
+aggiornare</h3><p>Indichiamo con
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>m</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow><mo>+</mo></msubsup><annotation encoding="application/x-tex">m_{t-1}^{+}</annotation></semantics></math>
+e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>P</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow><mo>+</mo></msubsup><annotation encoding="application/x-tex">P_{t-1}^{+}</annotation></semantics></math>
+media e covarianza dello stato condizionate alle osservazioni fino al
+passo precedente. Con il gap reale
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mi>t</mi></msub><annotation encoding="application/x-tex">h_t</annotation></semantics></math>
+si ottengono la previsione e la sua incertezza:</p><p class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>m</mi><mi>t</mi><mo>−</mo></msubsup><mo>=</mo><mi>Φ</mi><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>h</mi><mi>t</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow><msubsup><mi>m</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow><mo>+</mo></msubsup><mo>,</mo><mspace width="2.0em"></mspace><msubsup><mi>P</mi><mi>t</mi><mo>−</mo></msubsup><mo>=</mo><mi>Φ</mi><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>h</mi><mi>t</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow><msubsup><mi>P</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow><mo>+</mo></msubsup><mi>Φ</mi><msup><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>h</mi><mi>t</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow><mi>𝖳</mi></msup><mo>+</mo><mi>Q</mi><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>h</mi><mi>t</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">m_t^{-}=\Phi(h_t)m_{t-1}^{+},\qquad P_t^{-}=\Phi(h_t)P_{t-1}^{+}\Phi(h_t)^\mathsf{T}+Q(h_t).</annotation></semantics></math></p><p>La prima equazione propaga lo stato medio, la seconda propaga la sua
+incertezza e aggiunge quella accumulata durante il gap. La previsione
+osservabile, il residuo predittivo e la sua covarianza sono</p><p class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>𝐲</mi><mo accent="true">̂</mo></mover><mi>t</mi></msub><mo>=</mo><mi>𝛎</mi><mo>+</mo><mi>Λ</mi><msubsup><mi>m</mi><mi>t</mi><mo>−</mo></msubsup><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>v</mi><mi>t</mi></msub><mo>=</mo><msub><mi>𝐲</mi><mi>t</mi></msub><mo>−</mo><msub><mover><mi>𝐲</mi><mo accent="true">̂</mo></mover><mi>t</mi></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">\widehat{\mathbf y}_t=\boldsymbol\nu+\Lambda m_t^{-},\quad v_t=\mathbf y_t-\widehat{\mathbf y}_t,</annotation></semantics></math></p><p class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>t</mi></msub><mo>=</mo><mi>Λ</mi><msubsup><mi>P</mi><mi>t</mi><mo>−</mo></msubsup><msup><mi>Λ</mi><mi>𝖳</mi></msup><mo>+</mo><mi>R</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">S_t=\Lambda P_t^{-}\Lambda^\mathsf{T}+R.</annotation></semantics></math></p><p>Il filtro di Kalman aggiorna lo stato attraverso
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>t</mi></msub><mo>=</mo><msubsup><mi>P</mi><mi>t</mi><mo>−</mo></msubsup><msup><mi>Λ</mi><mi>𝖳</mi></msup><msubsup><mi>S</mi><mi>t</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup></mrow><annotation encoding="application/x-tex">K_t=P_t^{-}\Lambda^\mathsf{T} S_t^{-1}</annotation></semantics></math>:</p><p class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>m</mi><mi>t</mi><mo>+</mo></msubsup><mo>=</mo><msubsup><mi>m</mi><mi>t</mi><mo>−</mo></msubsup><mo>+</mo><msub><mi>K</mi><mi>t</mi></msub><msub><mi>v</mi><mi>t</mi></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">m_t^{+}=m_t^{-}+K_t v_t,</annotation></semantics></math></p><p class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>P</mi><mi>t</mi><mo>+</mo></msubsup><mo>=</mo><msubsup><mi>P</mi><mi>t</mi><mo>−</mo></msubsup><mo>−</mo><msub><mi>K</mi><mi>t</mi></msub><msub><mi>S</mi><mi>t</mi></msub><msubsup><mi>K</mi><mi>t</mi><mi>𝖳</mi></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">P_t^{+}=P_t^{-}-K_t S_t K_t^\mathsf{T}.</annotation></semantics></math></p><p>L’aggiornamento pesa la nuova osservazione in base alla sua
+informazione rispetto alla previsione. Non equivale a interpolare
+linearmente i punteggi. Se una misurazione manca, si propaga senza
+aggiornarla; se mancano soltanto alcuni indicatori, si utilizzano le
+righe osservate di
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Λ</mi><annotation encoding="application/x-tex">\Lambda</annotation></semantics></math>
+e i corrispondenti elementi di
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>.</p><h3 id="la-funzione-obiettivo-e-i-residui">La funzione obiettivo e i
+residui</h3><p>Se le osservazioni al tempo t hanno dimensione
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>t</mi></msub><annotation encoding="application/x-tex">p_t</annotation></semantics></math>,
+il contributo condizionale gaussiano è</p><p class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>ℓ</mo><mi>t</mi></msub><mo>=</mo><mi>−</mi><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mrow><mo form="prefix" stretchy="true">[</mo><msub><mi>p</mi><mi>t</mi></msub><mo>log</mo><mrow><mo form="prefix" stretchy="true">(</mo><mn>2</mn><mi>π</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>+</mo><mo>log</mo><mrow><mo form="prefix" stretchy="true">|</mo><msub><mi>S</mi><mi>t</mi></msub><mo form="postfix" stretchy="true">|</mo></mrow><mo>+</mo><msubsup><mi>v</mi><mi>t</mi><mi>𝖳</mi></msubsup><msubsup><mi>S</mi><mi>t</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><msub><mi>v</mi><mi>t</mi></msub><mo form="postfix" stretchy="true">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\ell_t=-\tfrac12\left[p_t\log(2\pi)+\log|S_t|+v_t^\mathsf{T}S_t^{-1}v_t\right].</annotation></semantics></math></p><p>Con persone indipendenti e parametri fissi, la log-verosimiglianza è
+la somma dei contributi condizionali all’interno di ciascuna persona e
+poi tra persone. Gli effetti casuali richiedono anche l’integrazione
+rispetto alla loro distribuzione (o un’analisi bayesiana); non basta
+trattare le osservazioni come indipendenti. Si può usare il residuo
+sbiancato
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>S</mi><mi>t</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msubsup><msub><mi>v</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">S_t^{-1/2}v_t</annotation></semantics></math>:
+nel caso correttamente specificato è centrato e ha covarianza identità.
+In pratica i parametri sono stimati, e i grafici diagnostici hanno
+valore indiziario, non costituiscono automaticamente un test esatto.</p><p><strong>Esempio.</strong> Stato previsto 1, varianza 0,25;
+osservazione 1,5, errore di misura di varianza 0,25; caricamento 1 e
+intercetta zero. Allora S = 0,50, K = 0,50, media aggiornata 1,25 e
+varianza 0,125. La risposta di 1,5 non viene assunta come stato vero: è
+combinata con la previsione. Modelli non lineari o ordinali possono
+richiedere tecniche diverse.</p></div></details><details class="sheet" id="scheda-9j"><summary>Scheda 9.J. Unità, trasformazioni, incertezza delle
+transizioni</summary><div class="sheet-body"><h3 id="cambiare-unità-senza-cambiare-processo">Cambiare unità senza
+cambiare processo</h3><p>Sia
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mi>′</mi><mo>=</mo><mi>c</mi><mi>τ</mi></mrow><annotation encoding="application/x-tex">\tau'=c\tau</annotation></semantics></math>
+(per esempio c=60 passando da ore a minuti). Allora
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>′</mi><mo>=</mo><mi>A</mi><mi>/</mi><mi>c</mi></mrow><annotation encoding="application/x-tex">A'=A/c</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>′</mi><mo>=</mo><mi>D</mi><mi>/</mi><mi>c</mi></mrow><annotation encoding="application/x-tex">D'=D/c</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mi>′</mi><mo>=</mo><mi>G</mi><mi>/</mi><msqrt><mi>c</mi></msqrt></mrow><annotation encoding="application/x-tex">G'=G/\sqrt c</annotation></semantics></math>,
+e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mi>′</mi><mo>=</mo><mi>c</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">h'=ch</annotation></semantics></math>.
+Da queste relazioni seguono</p><p class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mi>A</mi><mi>′</mi><mi>h</mi><mi>′</mi></mrow></msup><mo>=</mo><msup><mi>e</mi><mrow><mi>A</mi><mi>h</mi></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>Q</mi><mi>′</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>h</mi><mi>′</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mi>Q</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>h</mi><mo form="postfix" stretchy="true">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">e^{A'h'}=e^{Ah},\qquad Q'(h')=Q(h).</annotation></semantics></math></p><p>Se trasformiamo le coordinate dello stato con
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐖</mi><mi>′</mi><mo>=</mo><mi>C</mi><mi>𝐖</mi></mrow><annotation encoding="application/x-tex">\mathbf W'=C\mathbf W</annotation></semantics></math>,
+C invertibile, otteniamo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>′</mi><mo>=</mo><mi>C</mi><mi>A</mi><msup><mi>C</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">A'=CAC^{-1}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>′</mi><mo>=</mo><mi>C</mi><mi>D</mi><msup><mi>C</mi><mi>𝖳</mi></msup></mrow><annotation encoding="application/x-tex">D'=CDC^\mathsf{T}</annotation></semantics></math>
+e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Φ</mi><mi>′</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>h</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mi>C</mi><mi>Φ</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>h</mi><mo form="postfix" stretchy="true">)</mo></mrow><msup><mi>C</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\Phi'(h)=C\Phi(h)C^{-1}</annotation></semantics></math>.
+Il drift non è in generale adimensionale. Una standardizzazione degli
+stati cambia i valori numerici degli effetti incrociati. Gli autovalori
+sono invarianti rispetto a cambi di coordinate dello stato, non rispetto
+all’unità temporale. Per confronti tra studi, specificare entrambe le
+unità.</p><h3 id="dalla-covarianza-delle-stime-agli-effetti-implicati">Dalla
+covarianza delle stime agli effetti implicati</h3><p>Nel caso scalare
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>h</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><msup><mi>e</mi><mrow><mi>a</mi><mi>h</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\phi(h)=e^{ah}</annotation></semantics></math>,
+la derivata rispetto ad a è
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><msup><mi>e</mi><mrow><mi>a</mi><mi>h</mi></mrow></msup></mrow><annotation encoding="application/x-tex">h e^{ah}</annotation></semantics></math>.
+Se
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>a</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\widehat a</annotation></semantics></math>
+ha varianza stimata
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>s</mi><mi>a</mi><mn>2</mn></msubsup><annotation encoding="application/x-tex">s_a^2</annotation></semantics></math>,
+il metodo delta dà</p><p class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Var</mo><mrow><mo form="prefix" stretchy="true">(</mo><mover><mi>ϕ</mi><mo accent="true">̂</mo></mover><mrow><mo form="prefix" stretchy="true">(</mo><mi>h</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo form="postfix" stretchy="true">)</mo></mrow><mo>≈</mo><msup><mi>h</mi><mn>2</mn></msup><msup><mi>e</mi><mrow><mn>2</mn><mover><mi>a</mi><mo accent="true">̂</mo></mover><mi>h</mi></mrow></msup><msubsup><mi>s</mi><mi>a</mi><mn>2</mn></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">\operatorname{Var}(\widehat\phi(h))\approx h^2e^{2\widehat a h}s_a^2.</annotation></semantics></math></p><p>Per esempio, a = −0,35 per ora e SE = 0,05 per ora: a due ore
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>ϕ</mi><mo accent="true">̂</mo></mover><mo>=</mo><mn>0</mn><mo>,</mo><mn>497</mn></mrow><annotation encoding="application/x-tex">\widehat\phi=0,497</annotation></semantics></math>,
+SE delta ≈ 0,0497. L’intervallo Wald approssimato è [0,399; 0,594].
+Trasformare invece gli estremi di un IC valido per a è possibile in
+questo caso scalare monotono, per h positivo; non è lo stesso
+procedimento che trasformare gli estremi marginali di una matrice.</p><p>In più dimensioni l’esponenziale non commuta generalmente con la
+perturbazione dei singoli elementi. Per una piccola perturbazione
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>
+di A, la derivata direzionale è</p><p class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">d</mi><mi>Φ</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>h</mi><mo form="postfix" stretchy="true">)</mo></mrow><mrow><mo form="prefix" stretchy="true">[</mo><mi>E</mi><mo form="postfix" stretchy="true">]</mo></mrow><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>h</mi></msubsup><msup><mi>e</mi><mrow><mi>A</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>h</mi><mo>−</mo><mi>s</mi><mo form="postfix" stretchy="true">)</mo></mrow></mrow></msup><mi>E</mi><msup><mi>e</mi><mrow><mi>A</mi><mi>s</mi></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathrm d\Phi(h)[E]=\int_0^h e^{A(h-s)}E e^{As}\,ds.</annotation></semantics></math></p><p>Sia
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>
+il vettore dei parametri e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>θ</mi><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">g(\theta)</annotation></semantics></math>
+una quantità di interesse (elemento di
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Φ</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>h</mi><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Phi(h)</annotation></semantics></math>,
+differenza tra due risposte, IRF). Con
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>J</mi><mi>g</mi></msub><annotation encoding="application/x-tex">J_g</annotation></semantics></math>
+Jacobiana e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mi>θ</mi></msub><annotation encoding="application/x-tex">V_\theta</annotation></semantics></math>
+covarianza delle stime:</p><p class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>g</mi></msub><mo>≈</mo><msub><mi>J</mi><mi>g</mi></msub><msub><mi>V</mi><mi>θ</mi></msub><msubsup><mi>J</mi><mi>g</mi><mi>𝖳</mi></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">V_g\approx J_g V_\theta J_g^\mathsf{T}.</annotation></semantics></math></p><p>Alternativamente, per ciascuna replica bootstrap o draw posteriore
+ricalcolare l’intera matrice esponenziale e la quantità desiderata.
+Conservare la dipendenza fra parametri. Una banda predittiva richiede
+anche la distribuzione dello stato iniziale e le innovazioni future (e,
+per dati osservati, l’errore di misura). Nei modelli gerarchici bisogna
+inoltre chiarire se la risposta riguarda una persona nota, una persona
+nuova o una media di popolazione. In generale
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo form="prefix" stretchy="true">[</mo><msup><mi>e</mi><mrow><msub><mi>A</mi><mi>i</mi></msub><mi>h</mi></mrow></msup><mo form="postfix" stretchy="true">]</mo></mrow><mo>≠</mo><msup><mi>e</mi><mrow><mi>E</mi><mrow><mo form="prefix" stretchy="true">[</mo><msub><mi>A</mi><mi>i</mi></msub><mo form="postfix" stretchy="true">]</mo></mrow><mi>h</mi></mrow></msup></mrow><annotation encoding="application/x-tex">E[e^{A_i h}]\ne e^{E[A_i]h}</annotation></semantics></math>.</p></div></details><details class="sheet" id="scheda-9k"><summary>Scheda 9.K. Informazione temporale, identificazione e
+confronto</summary><div class="sheet-body"><h3 id="la-transizione-come-funzione-di-una-durata">La transizione come
+funzione di una durata</h3><p>Per un modello lineare omogeneo:</p><p class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Φ</mi><mrow><mo form="prefix" stretchy="true">(</mo><mn>0</mn><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mi>I</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>Φ</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>h</mi><mo>+</mo><mi>k</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mi>Φ</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>h</mi><mo form="postfix" stretchy="true">)</mo></mrow><mi>Φ</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>k</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">\Phi(0)=I,\qquad \Phi(h+k)=\Phi(h)\Phi(k),</annotation></semantics></math></p><p class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>h</mi><mo>+</mo><mi>k</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mi>Φ</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>k</mi><mo form="postfix" stretchy="true">)</mo></mrow><mi>Q</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>h</mi><mo form="postfix" stretchy="true">)</mo></mrow><mi>Φ</mi><msup><mrow><mo form="prefix" stretchy="true">(</mo><mi>k</mi><mo form="postfix" stretchy="true">)</mo></mrow><mi>𝖳</mi></msup><mo>+</mo><mi>Q</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>k</mi><mo form="postfix" stretchy="true">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">Q(h+k)=\Phi(k)Q(h)\Phi(k)^\mathsf{T}+Q(k).</annotation></semantics></math></p><p>Le transizioni non sono coefficienti liberi da stimare separatamente
+per ogni intervallo. Con A costante, l’intera famiglia è vincolata da
+una stessa legge. Se A dipende dall’orario o dallo stato, la soluzione
+richiede una diversa propagazione: la semplice espressione
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>A</mi><mi>h</mi></mrow></msup><annotation encoding="application/x-tex">e^{Ah}</annotation></semantics></math>
+non è in generale sufficiente. Anche una matrice discreta invertibile
+non garantisce un logaritmo matriciale reale unico. Un autovalore
+negativo in un AR(1) scalare, per esempio, non è rappresentabile da
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>a</mi><mi>h</mi></mrow></msup><annotation encoding="application/x-tex">e^{ah}</annotation></semantics></math>
+con a reale e h positivo.</p><h3 id="dove-si-trova-linformazione-sulla-rapidità">Dove si trova
+l’informazione sulla rapidità?</h3><p>Per
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a&lt;0</annotation></semantics></math>,
+la sensibilità della persistenza al drift è
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><msup><mi>e</mi><mrow><mi>a</mi><mi>h</mi></mrow></msup></mrow><annotation encoding="application/x-tex">h e^{ah}</annotation></semantics></math>:
+tende a zero sia quando h tende a zero sia quando h diventa molto
+grande, con massimo in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mi>−</mi><mn>1</mn><mi>/</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">h=-1/a</annotation></semantics></math>.
+Non è un criterio generale di campionamento ottimale: la varianza della
+transizione, il rumore di misura, il numero di occasioni, le altre
+componenti e i costi della raccolta influenzano l’informazione
+effettiva.</p><p>In un modello scalare stazionario con varianza V, senza errore di
+misura, la correlazione teorica a distanza h è
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>a</mi><mi>h</mi></mrow></msup><annotation encoding="application/x-tex">e^{ah}</annotation></semantics></math>.
+Con errore di misura indipendente di varianza r, per h positivo:</p><p class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Corr</mo><mrow><mo form="prefix" stretchy="true">(</mo><mi>y</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>τ</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>,</mo><mi>y</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>τ</mi><mo>+</mo><mi>h</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mfrac><mi>V</mi><mrow><mi>V</mi><mo>+</mo><mi>r</mi></mrow></mfrac><msup><mi>e</mi><mrow><mi>a</mi><mi>h</mi></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\operatorname{Corr}(y(\tau),y(\tau+h))=\frac{V}{V+r} e^{ah}.</annotation></semantics></math></p><p>Una correlazione bassa a breve distanza può dipendere da un processo
+rapido o da scarsa affidabilità; osservare diverse durate e usare più
+indicatori, quando possibile, aiuta a distinguere questi casi. Non è
+garanzia di identificazione. Verificare anche Hessiana, profili di
+verosimiglianza o posterior e correlazioni tra stime; un coefficiente
+puntuale molto preciso dipende dalle assunzioni specificate.</p><h3 id="confrontare-due-specificazioni">Confrontare due
+specificazioni</h3><p>Per modelli ML confrontabili,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>A</mi><mi>I</mi><mi>C</mi><mo>=</mo><mi>−</mi><mn>2</mn><mrow><mo form="prefix" stretchy="true">(</mo><msub><mo>ℓ</mo><mn>2</mn></msub><mo>−</mo><msub><mo>ℓ</mo><mn>1</mn></msub><mo form="postfix" stretchy="true">)</mo></mrow><mo>+</mo><mn>2</mn><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>k</mi><mn>2</mn></msub><mo>−</mo><msub><mi>k</mi><mn>1</mn></msub><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Delta AIC=-2(\ell_2-\ell_1)+2(k_2-k_1)</annotation></semantics></math>.
+Un miglioramento del likelihood può non compensare la complessità
+aggiuntiva. Per un confronto predittivo, valutare la log-densità dei
+dati futuri sotto la previsione costruita soltanto sui dati precedenti.
+L’intera procedura deve rispettare l’unità di generalizzazione. In
+Bayes, la probabilità posteriore di stabilità, quando non imposta, è
+stimabile dalla frazione di draw in cui
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>max</mo><mi>j</mi></msub><mo>Re</mo><msub><mi>λ</mi><mi>j</mi></msub><mrow><mo form="prefix" stretchy="true">(</mo><mi>A</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\max_j\operatorname{Re}\lambda_j(A)&lt;0</annotation></semantics></math>;
+questa probabilità è condizionata al modello e alla prior. Se la
+stabilità è imposta vale 1 per costruzione e non costituisce una
+verifica di fit.</p></div></details><details class="sheet" id="scheda-9l"><summary>Scheda 9.L. Perturbazioni, input esterni e ipotesi
+cliniche</summary><div class="sheet-body"><p>Una risposta all’impulso è la differenza tra due traiettorie attese
+che partono da stati iniziali differenti, a parità di legge. Un
+intervento reale può invece agire ripetutamente, cambiare l’equilibrio o
+modificare la legge stessa. Introduciamo un input esterno noto
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>τ</mi><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">u(\tau)</annotation></semantics></math>
+e una matrice di effetti
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>u</mi></msub><annotation encoding="application/x-tex">B_u</annotation></semantics></math>:</p><p class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>𝐖</mi><mo>=</mo><mrow><mo form="prefix" stretchy="true">(</mo><mi>A</mi><mi>𝐖</mi><mo>+</mo><msub><mi>B</mi><mi>u</mi></msub><mi>u</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>τ</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo form="postfix" stretchy="true">)</mo></mrow><mi>d</mi><mi>τ</mi><mo>+</mo><mi>G</mi><mi>d</mi><mi>𝐁</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>τ</mi><mo form="postfix" stretchy="true">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">d\mathbf W=(A\mathbf W+B_u u(\tau))d\tau+Gd\mathbf B(\tau).</annotation></semantics></math></p><p>L’incremento atteso rispetto a una traiettoria senza input, con
+stesso stato iniziale e stessi parametri, è</p><p class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>m</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>h</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>h</mi></msubsup><msup><mi>e</mi><mrow><mi>A</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>h</mi><mo>−</mo><mi>s</mi><mo form="postfix" stretchy="true">)</mo></mrow></mrow></msup><msub><mi>B</mi><mi>u</mi></msub><mi>u</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>s</mi><mo form="postfix" stretchy="true">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\delta m(h)=\int_0^h e^{A(h-s)}B_u u(s)\,ds.</annotation></semantics></math></p><p>Se l’input è costante
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mn>0</mn></msub><annotation encoding="application/x-tex">u_0</annotation></semantics></math>
+e A è invertibile, l’incremento atteso è
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mrow><mo form="prefix" stretchy="true">(</mo><msup><mi>e</mi><mrow><mi>A</mi><mi>h</mi></mrow></msup><mo>−</mo><mi>I</mi><mo form="postfix" stretchy="true">)</mo></mrow><msub><mi>B</mi><mi>u</mi></msub><msub><mi>u</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">A^{-1}(e^{Ah}-I)B_u u_0</annotation></semantics></math>.
+Con A stabile tende a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msup><mi>A</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><msub><mi>B</mi><mi>u</mi></msub><msub><mi>u</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">-A^{-1}B_u u_0</annotation></semantics></math>.
+Non coincide con la risposta a uno shock iniziale, che tende invece a
+zero.</p><p><strong>Esempio scalare.</strong> Con a=−0,35 per ora, un impulso
+iniziale di −1 punto ha una risposta attesa di −0,497 dopo due ore. Un
+input costante di −0,35 punti/ora, mantenuto per due ore, ha invece una
+risposta attesa di −0,503 punti dopo due ore e tende a −1 se mantenuto
+indefinitamente. In entrambi i casi sono esempi matematici, non un
+protocollo terapeutico. Una perturbazione ipotetica del modello non è un
+intervento randomizzato e non identifica da sola la risposta al
+trattamento.</p><p>Il passaggio dal SEM al ct-SEM rende possibile formulare ipotesi
+sulla legge di evoluzione, ma non rende causale la legge stimata. Per
+attribuire un effetto a un trattamento occorrono un disegno adeguato,
+misure valide, controllo dei confondenti, un modello appropriato del
+trattamento e verifica prospettica. Un modello clinico può anche
+prevedere che la stessa legge non valga prima e dopo un intervento:
+confrontare questi modelli costituisce una domanda empirica, non una
+deduzione dalla sola IRF.</p></div></details></section><section class="chapter-section" id="sintesi"><span class="eyebrow section-tag">Livello 2 · Comprendere</span><h2>Sintesi
+del percorso | Quale modello per quale domanda?</h2><p>Il modello segue la domanda psicologica, non la disponibilità del
+software.</p><div aria-label="Tabella scorrevole" class="tablewrap" role="region" tabindex="0"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Modello</th>
+<th>Domanda principale</th>
+<th>Dati e attenzione metodologica</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Regressione / path analysis</td>
+<td>Quali variabili sono associate, direttamente o indirettamente?</td>
+<td>Misura osservata; assunzioni causali non implicite.</td>
+</tr>
+<tr class="even">
+<td>CFA / SEM</td>
+<td>Come sono misurati i costrutti e come sono associati?</td>
+<td>Indicatori, identificazione, fit e validità.</td>
+</tr>
+<tr class="odd">
+<td>MCFA</td>
+<td>La struttura di misura coincide tra e entro persone?</td>
+<td>Item ripetuti; due strutture di covarianza.</td>
+</tr>
+<tr class="even">
+<td>MSEM</td>
+<td>Le relazioni strutturali differiscono tra e entro persone?</td>
+<td>Osservazioni nidificate; distinguere stime within e between.</td>
+</tr>
+<tr class="odd">
+<td>CLPM / RI-CLPM</td>
+<td>Quali stati precedono altri stati a più occasioni?</td>
+<td>Panel; separare stabilità tra persone e dinamica within.</td>
+</tr>
+<tr class="even">
+<td>DSEM</td>
+<td>Come si propagano le deviazioni entro persona? Le dinamiche
+differiscono tra persone?</td>
+<td>Serie intensive, lag definito, innovazioni, eterogeneità.</td>
+</tr>
+<tr class="odd">
+<td>ct-SEM</td>
+<td>Come varia la predizione con l’intervallo temporale?</td>
+<td>Timestamp esatti, anche irregolari; drift, diffusione e modello di
+misura.</td>
+</tr>
+</tbody>
+</table></div><p>EMA è un disegno di raccolta dati, non un modello statistico: può
+alimentare modelli contemporanei o dinamici, discreti o continui.</p><h3 id="notazione-condivisa-dei-capitoli-8-e-9">Notazione condivisa dei
+capitoli 8 e 9</h3><div aria-label="Tabella scorrevole" class="tablewrap" role="region" tabindex="0"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Simbolo</th>
+<th>Interpretazione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>,</mo><msub><mi>τ</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>,</mo><mi>Δ</mi><msub><mi>τ</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">i,t,\tau_{it},\Delta\tau_{it}</annotation></semantics></math></td>
+<td>Persona, occasione, tempo effettivo, durata</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mi>i</mi></msub><mo>,</mo><msub><mi>B</mi><mi>i</mi></msub><mo>,</mo><msub><mi>W</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\mu_{i},B_{i},W_{it}</annotation></semantics></math></td>
+<td>Livello abituale, deviazione between, deviazione within</td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mi>i</mi></msub><mo>,</mo><msubsup><mi>β</mi><mi>i</mi><mrow><mi>Y</mi><mi>X</mi></mrow></msubsup><mo>,</mo><msub><mi>𝚽</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\phi_{i},\beta_{i}^{YX},\mathbf{\Phi}_{i}</annotation></semantics></math></td>
+<td>Auto-effetto scalare, cross-lag X → Y, transizione discreta</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><msub><mi>𝐀</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">a,\mathbf{A}_{i}</annotation></semantics></math></td>
+<td>Drift scalare e matrice drift (per unità di tempo)</td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝛇</mi><mo>,</mo><msub><mi>𝐐</mi><mi>i</mi></msub><mrow><mo form="prefix" stretchy="true">(</mo><mi>h</mi><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{\zeta},\mathbf{Q}_{i}(h)</annotation></semantics></math></td>
+<td>Innovazione e covarianza nell’intervallo</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐆</mi><mi>i</mi></msub><mo>,</mo><msub><mi>𝐃</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\mathbf{G}_{i},\mathbf{D}_{i}</annotation></semantics></math></td>
+<td>Coefficiente di diffusione e covarianza per unità di tempo</td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝛆</mi><annotation encoding="application/x-tex">\mathbf{\varepsilon}</annotation></semantics></math></td>
+<td>Residui di misura, distinti dalle innovazioni</td>
+</tr>
+</tbody>
+</table></div><p><strong>Conclusione.</strong> Il problema iniziale del corso rimane
+centrale: ciò che distingue le persone non coincide necessariamente con
+ciò che cambia nella persona. Per studiare quest’ultimo cambiamento
+dobbiamo misurarlo adeguatamente, osservare il processo alla scala
+temporale pertinente e scegliere un modello coerente con la domanda.
+Nessun coefficiente, da solo, sostituisce una teoria psicologica o un
+disegno di ricerca appropriato.</p></section><section class="chapter-section" id="riferimenti"><span class="eyebrow section-tag">Biblioteca · Riferimenti</span><h2>Riferimenti e materiali
+applicativi</h2><h3 id="letture-consigliate">Letture consigliate</h3><p>Abplanalp, S. J., Reavis, E. A., Le, T. P., &amp; Green, M. F.
+(2024). Applying continuous-time models to ecological momentary
+assessments: A practical introduction to the method and demonstration
+with clinical data. <em>NPP – Digital Psychiatry and Neuroscience</em>.
+<a href="https://doi.org/10.1038/s44277-024-00004-x">https://doi.org/10.1038/s44277-024-00004-x</a></p><p>Driver, C. C., Oud, J. H. L., &amp; Voelkle, M. C. (2017). Continuous
+time structural equation modeling with R package ctsem. <em>Journal of
+Statistical Software, 77</em>(5), 1–35.
+<a href="https://doi.org/10.18637/jss.v077.i05">https://doi.org/10.18637/jss.v077.i05</a></p><p>Voelkle, M. C., Oud, J. H. L., Davidov, E., &amp; Schmidt, P. (2012).
+An SEM approach to continuous time modeling of panel data: Relating
+authoritarianism and anomia. <em>Psychological Methods, 17</em>(2),
+176–192.</p><p>McNeish, D., &amp; Hamaker, E. L. (2020). A primer on two-level
+dynamic structural equation models for intensive longitudinal data in
+Mplus. <em>Psychological Methods, 25</em>(5), 610–635.</p><p>de Haan-Rietdijk, S., Voelkle, M. C., Keijsers, L., &amp; Hamaker, E. L. (2017). Discrete- vs. continuous-time modeling of unequally spaced experience sampling method data. <em>Frontiers in Psychology, 8</em>, 1849. <a href="https://doi.org/10.3389/fpsyg.2017.01849">DOI</a>.</p><p>Ryan, O., &amp; Hamaker, E. L. (2022). Time to intervene: A continuous-time approach to network analysis and centrality. <em>Psychometrika, 87</em>, 214–252. Riferimento per la distinzione tra perturbazioni e interventi.</p><h3 id="materiali-del-corso">Materiali complementari facoltativi</h3><ul>
+<li><a class="xref" href="materiali/Dal_MSEM_al_DSEM_e_ctSEM_formule_LaTeX.pptx">Presentazione: dal MSEM al ct-SEM</a>, slide 19–28:
+dal tempo discreto al continuo, drift e scelta del modello.</li>
+<li><a class="xref" href="materiali/Articolo_Abplanalp_ctSEM_PONTE_DSEM_revisionato.pptx">Presentazione: applicazione clinica di Abplanalp</a>, slide
+1–11: protocollo, network, effetti implicati e IRF.</li>
+<li><em>msem_vs_ctm_simulator.html</em>, moduli 2 e 4 e costante
+<code>PAPER_A</code>: simulazioni e confronto metodologico. Le curve
+delle Figure 9.4–9.6 e i valori delle sezioni 9.6–9.7 sono ricavati
+dalla matrice arrotondata tramite esponenziale matriciale.</li>
+<li><em>Capitolo 4 – EMA</em> e <em>Capitolo 8 – DSEM</em>:
+campionamento, notazione temporale, VAR(1) e innovazioni.</li>
+</ul><h3 id="percorso-consigliato-per-lo-studio-autonomo">Percorso
+consigliato per lo studio autonomo</h3><p>Leggere il § 9.1 e provare il simulatore della derivata. I §§ 9.2–9.7 sviluppano drift, diffusione e IRF; §§ 9.8–9.10 sviluppano la valutazione quantitativa e la lettura critica. Le schede A–C fondano il passaggio matematico, D–H la dinamica multivariata e stocastica, I–L la stima, la precisione, l’identificazione e gli interventi. Non occorre risolvere a mano sistemi complessi per comprenderne il significato.</p></section><section class="chapter-section" id="materiali"><span class="eyebrow section-tag">Biblioteca</span><h2>Materiali scaricabili</h2><p>Il PDF è generato automaticamente dalla stessa fonte HTML, con schede, soluzioni e valori iniziali dei simulatori. Presentazioni ed esercitazione sono risorse facoltative.</p><div class="material-grid"><a download="Capitolo_9_ctSEM.pdf" href="materiali/Capitolo_9_ctSEM.pdf"><strong>↓ Dispensa PDF</strong><span>PDF completo · generato dall’HTML</span></a><a download="Capitolo_9_Complemento_Laboratorio.pptx" href="materiali/Capitolo_9_Complemento_Laboratorio.pptx"><strong>↓ Slide applicative</strong><span>PowerPoint · 3 slide</span></a><a download="msem_vs_ctm_simulator.html" href="laboratori/msem_vs_ctm_simulator.html"><strong>↓ Laboratorio HTML originale</strong><span>File originale · segui il percorso guidato</span></a><a href="#overview"><strong>↑ Torna all’inizio</strong><span>Rileggi l’overview</span></a><a download="Dal_MSEM_al_DSEM_e_ctSEM_formule_LaTeX.pptx" href="materiali/Dal_MSEM_al_DSEM_e_ctSEM_formule_LaTeX.pptx"><strong>↓ Dal MSEM al tempo continuo</strong><span>PowerPoint · materiale complementare</span></a><a download="Articolo_Abplanalp_ctSEM_PONTE_DSEM_revisionato.pptx" href="materiali/Articolo_Abplanalp_ctSEM_PONTE_DSEM_revisionato.pptx"><strong>↓ Applicazione clinica: Abplanalp</strong><span>PowerPoint · materiale complementare</span></a></div></section><footer>Metodologia longitudinale in psicologia · Capitolo 9. HTML come fonte editoriale; PDF generato dalla stessa fonte. Autovalutazione locale, senza registro centralizzato.</footer></main></div><script src="app.js"></script></body></html>

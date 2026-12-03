@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SEM vs. MSEM su dati EMA — Guida Visiva Interattiva</title>
+<style>
+  :root {
+    --background: #f6f8fb;
+    --card: #ffffff;
+    --secondary: #f1f5f9;
+    --border: #e2e8f0;
+    --foreground: #0f172a;
+    --muted-foreground: #64748b;
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    line-height: 1.55;
+    font-size: 14px;
+  }
+
+  .topnav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+  }
+  .topnav-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 9px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--foreground);
+  }
+  .brand-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: linear-gradient(135deg, #0d9488, #d97706);
+    display: inline-block;
+  }
+  .nav-links { display: flex; gap: 5px; flex-wrap: wrap; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted-foreground);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 999px;
+    transition: background 0.15s, color 0.15s;
+  }
+  .nav-links a:hover { background: var(--secondary); color: var(--foreground); }
+
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 22px 18px 64px;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 58%, #134e4a 100%);
+    color: #ffffff;
+    border-radius: 18px;
+    padding: 28px 30px;
+    margin-bottom: 22px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #5eead4;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.16);
+    padding: 4px 11px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .hero h1 { margin: 0 0 8px; font-size: clamp(22px, 3vw, 32px); line-height: 1.18; letter-spacing: -0.02em; }
+  .hero-sub { margin: 0 0 18px; color: #cbd5e1; font-size: 14.5px; max-width: 780px; }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .stat-pill {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 11px;
+    padding: 10px 13px;
+  }
+  .stat-pill .val { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; color: #fff; }
+  .stat-pill .lbl { font-size: 11.5px; color: #cbd5e1; }
+  .hero-contrast {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+  }
+  .contrast-box { border-radius: 11px; padding: 12px 14px; font-size: 13.5px; line-height: 1.48; }
+  .contrast-box.sem { background: rgba(225, 29, 72, 0.2); border: 1px solid rgba(251, 113, 133, 0.5); }
+  .contrast-box.msem { background: rgba(13, 148, 136, 0.24); border: 1px solid rgba(94, 234, 212, 0.5); }
+  .contrast-box strong { display: block; margin-bottom: 3px; }
+
+  .legend-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 16px;
+    margin-bottom: 22px;
+    font-size: 12.5px;
+    color: var(--muted-foreground);
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--foreground); }
+  .swatch { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+
+  section { scroll-margin-top: 64px; margin-bottom: 26px; }
+  .section-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px;
+  }
+  .section-head {
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .step-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #0d9488;
+    background: rgba(13,148,136,0.12);
+    border: 1px solid rgba(13,148,136,0.3);
+    padding: 2px 9px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  h2 { margin: 0 0 4px; font-size: 19px; letter-spacing: -0.015em; }
+  .section-desc { margin: 0; color: var(--muted-foreground); font-size: 13.5px; max-width: 800px; }
+
+  .controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 15px;
+  }
+  .seg-group {
+    display: inline-flex;
+    background: var(--secondary);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 3px;
+    gap: 3px;
+    flex-wrap: wrap;
+  }
+  .seg-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted-foreground);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .seg-btn:hover { color: var(--foreground); }
+  .seg-btn.active { background: var(--card); color: var(--foreground); box-shadow: 0 1px 3px rgba(0,0,0,0.14); }
+  .seg-btn.active.sem-tone { background: #e11d48; color: #fff; }
+  .seg-btn.active.msem-tone { background: #0d9488; color: #fff; }
+  .seg-btn.active.within-tone { background: #d97706; color: #fff; }
+  .seg-btn.active.obs-tone { background: #4f46e5; color: #fff; }
+
+  .control-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted-foreground);
+  }
+  select.clean-select {
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--foreground);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 5px 9px;
+    cursor: pointer;
+  }
+  label.check-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--foreground);
+    background: var(--secondary);
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .grid-asym { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 16px; }
+  @media (max-width: 880px) {
+    .grid-2, .grid-asym { grid-template-columns: 1fr; }
+    .hero { padding: 20px; }
+    .section-card { padding: 16px; }
+  }
+
+  .panel {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .panel-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    margin: 0 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .badge-sem { background: rgba(225,29,72,0.13); color: #f43f5e; border: 1px solid rgba(225,29,72,0.32); }
+  .badge-between { background: rgba(13,148,136,0.14); color: #14b8a6; border: 1px solid rgba(13,148,136,0.34); }
+  .badge-within { background: rgba(217,119,6,0.14); color: #f59e0b; border: 1px solid rgba(217,119,6,0.34); }
+  .badge-obs { background: rgba(79,70,229,0.14); color: #818cf8; border: 1px solid rgba(79,70,229,0.34); }
+
+  .callout {
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+    margin-top: 12px;
+    border-left: 4px solid;
+    background: var(--card);
+    border-top: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .callout-warn { border-left-color: #e11d48; }
+  .callout-teal { border-left-color: #0d9488; }
+  .callout-amber { border-left-color: #d97706; }
+  .callout-indigo { border-left-color: #4f46e5; }
+
+  .eq-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background: var(--secondary);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px;
+    margin-bottom: 14px;
+  }
+  .eq-chip { padding: 2px 8px; border-radius: 6px; font-weight: 700; }
+
+  .icc-row {
+    margin-bottom: 11px;
+    cursor: pointer;
+    padding: 7px 9px;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    transition: background 0.14s, border-color 0.14s;
+  }
+  .icc-row:hover { background: var(--card); border-color: var(--border); }
+  .icc-row.selected { background: var(--card); border-color: #0d9488; }
+  .icc-meta { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; margin-bottom: 4px; }
+  .icc-bar { height: 14px; border-radius: 999px; overflow: hidden; display: flex; background: var(--secondary); }
+  .icc-b { background: #0d9488; height: 100%; }
+  .icc-w { background: #d97706; height: 100%; }
+  .icc-sub {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: var(--muted-foreground);
+    margin-top: 3px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .viz-wrap { position: relative; width: 100%; overflow: hidden; }
+  svg.viz { width: 100%; height: auto; display: block; user-select: none; }
+  .svg-paper {
+    background: #ffffff;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    padding: 6px;
+  }
+
+  .tooltip {
+    position: fixed;
+    pointer-events: none;
+    z-index: 999;
+    background: rgba(15, 23, 42, 0.96);
+    color: #f8fafc;
+    padding: 8px 11px;
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.45;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    max-width: 275px;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.12s ease, transform 0.12s ease;
+  }
+  .tooltip.show { opacity: 1; transform: translateY(0); }
+  .tooltip .tt-title { font-weight: 800; color: #5eead4; margin-bottom: 3px; }
+  .tooltip .tt-row { display: flex; justify-content: space-between; gap: 12px; font-variant-numeric: tabular-nums; }
+
+  .diagram-card {
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--background);
+    padding: 14px;
+  }
+  .diagram-card.sem-card { border-color: rgba(225,29,72,0.45); }
+  .diagram-card.msem-card { border-color: rgba(13,148,136,0.45); }
+  .path-hit { cursor: pointer; transition: opacity 0.16s; }
+  .path-hit:hover { opacity: 0.8; }
+
+  .interp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+  @media (max-width: 820px) { .interp-grid { grid-template-columns: 1fr; } }
+  .interp-card {
+    border-radius: 10px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-top: 3px solid;
+    background: var(--background);
+    font-size: 13px;
+  }
+  .interp-card h4 { margin: 0 0 5px; font-size: 13px; }
+  .interp-card .num { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 800; font-size: 13.5px; margin-bottom: 5px; }
+
+  .inspector-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+  .mini-kpi { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; text-align: center; }
+  .mini-kpi .k { font-size: 11px; color: var(--muted-foreground); font-weight: 600; }
+  .mini-kpi .v { font-size: 14.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+  .quiz-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .quiz-card {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .quiz-q { font-weight: 700; font-size: 13.5px; }
+  .quiz-opts { display: flex; flex-direction: column; gap: 6px; }
+  .quiz-opt {
+    text-align: left;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 11px;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: var(--foreground);
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+  .quiz-opt:hover { border-color: #0d9488; }
+  .quiz-opt.correct { background: rgba(16,185,129,0.16); border-color: #10b981; font-weight: 700; }
+  .quiz-opt.wrong { background: rgba(244,63,94,0.16); border-color: #f43f5e; }
+  .quiz-fb {
+    display: none;
+    font-size: 12.5px;
+    padding: 9px 11px;
+    border-radius: 8px;
+    background: var(--card);
+    border-left: 3px solid #0d9488;
+    color: var(--muted-foreground);
+  }
+  .quiz-fb.show { display: block; }
+
+  table.comp-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 14px; }
+  table.comp-table th, table.comp-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  table.comp-table th { background: var(--secondary); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em; }
+  table.comp-table tr:last-child td { border-bottom: none; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+  footer { text-align: center; color: var(--muted-foreground); font-size: 12px; margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <div class="brand"><span class="brand-dot"></span> SEM vs. MSEM · Laboratorio Visivo EMA</div>
+    <div class="nav-links">
+      <a href="#sec-nesting">1. Nidificazione e ICC</a>
+      <a href="#sec-paths">2. Diagrammi di Path</a>
+      <a href="#sec-scatter">3. Laboratorio Scatterplot</a>
+      <a href="#sec-bias">4. Bias, SE e R&sup2;</a>
+      <a href="#sec-quiz">5. Autoverifica e Riepilogo</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <header class="hero">
+    <div class="hero-eyebrow">Ecological Momentary Assessment (EMA) · Dataset Bailon (Apr–Giu 2020)</div>
+    <h1>SEM Standard vs. SEM Multilivello (MSEM)</h1>
+    <p class="hero-sub">
+      Perché analizzare misurazioni settimanali ripetute con un SEM monolivello confonde <strong>chi sono le persone</strong> (tratti Between-Person) con <strong>come variano di settimana in settimana</strong> (stati Within-Person) — esplorazione interattiva su tutte le 319 osservazioni reali di <span class="mono" style="color:#5eead4;">0018_bailon_lab_jamovi.csv</span>.
+    </p>
+    <div class="hero-stats">
+      <div class="stat-pill"><div class="val">319</div><div class="lbl">Osservazioni EMA settimanali (Livello 1)</div></div>
+      <div class="stat-pill"><div class="val">49</div><div class="lbl">Partecipanti unici (Livello 2)</div></div>
+      <div class="stat-pill"><div class="val">3 – 12 sett.</div><div class="lbl">Misure ripetute / persona (M = 6,51)</div></div>
+      <div class="stat-pill"><div class="val">4 Variabili</div><div class="lbl">Salute, Attività Fisica, Sonno, Contatti</div></div>
+    </div>
+    <div class="hero-contrast">
+      <div class="contrast-box sem">
+        <strong>SEM Standard (Inadeguato per dati EMA)</strong>
+        Tratta tutte le 319 righe come 319 persone indipendenti. Stima <em>un solo</em> effetto confuso per ogni relazione, mescolando tratti e stati e sottostimando gli errori standard.
+      </div>
+      <div class="contrast-box msem">
+        <strong>SEM Multilivello / MSEM (Corretto per dati EMA)</strong>
+        Scompone ogni variabile in una componente latente <strong>Between-Person</strong> (Livello 2) e una componente <strong>Within-Person</strong> (Livello 1), stimando modelli strutturali distinti sui due livelli simultaneamente.
+      </div>
+    </div>
+  </header>
+
+  <div class="legend-strip">
+    <span style="font-weight:700;color:var(--foreground);">Legenda Colori:</span>
+    <span class="legend-item"><span class="swatch" style="background:#e11d48"></span> SEM Standard (Aggregato, N = 319)</span>
+    <span class="legend-item"><span class="swatch" style="background:#0d9488"></span> MSEM Between-Person (Livello 2 · Tratto, J = 49)</span>
+    <span class="legend-item"><span class="swatch" style="background:#d97706"></span> MSEM Within-Person (Livello 1 · Scarti settimanali)</span>
+    <span class="legend-item"><span class="swatch" style="background:#4f46e5"></span> Medie Individuali Osservate (jamovi <span class="mono">*_between</span>)</span>
+  </div>
+
+  <!-- SEZIONE 1 -->
+  <section id="sec-nesting">
+    <div class="section-card">
+      <div class="section-head">
+        <span class="step-tag">Modulo 1 · La Struttura dei Dati</span>
+        <h2>Perché la nidificazione viola il SEM standard: scomposizione della varianza e ICC</h2>
+        <p class="section-desc">
+          Alterna tra ciò che vede il <strong>SEM</strong> e ciò che vede l'<strong>MSEM</strong>. Clicca su qualsiasi partecipante per esaminarne la traiettoria settimanale e vedere come <span class="mono">Y<sub>ij</sub> = &mu; + Y<sup>B</sup><sub>j</sub> + Y<sup>W</sup><sub>ij</sub></span> separa i suoi punteggi.
+        </p>
+      </div>
+
+      <div class="eq-box">
+        <span>Y<sub>ij</sub> (Punteggio osservato)</span><span>=</span>
+        <span class="eq-chip" style="background:rgba(100,116,139,0.2);">&mu; (Media generale)</span><span>+</span>
+        <span class="eq-chip" style="background:rgba(13,148,136,0.18);color:#14b8a6;">Y<sup>B</sup><sub>j</sub> (Tratto Between-Person)</span><span>+</span>
+        <span class="eq-chip" style="background:rgba(217,119,6,0.18);color:#f59e0b;">Y<sup>W</sup><sub>ij</sub> (Scarto settimanale Within-Person)</span>
+      </div>
+
+      <div class="controls-bar">
+        <span class="control-label">Vista:</span>
+        <div class="seg-group" id="nesting-mode-group">
+          <button class="seg-btn sem-tone" data-mode="sem">Cosa vede il SEM (319 righe piatte)</button>
+          <button class="seg-btn msem-tone active" data-mode="msem">Cosa vede l'MSEM (49 persone nidificate)</button>
+        </div>
+        <span class="control-label">Variabile:</span>
+        <div class="seg-group" id="nesting-var-group">
+          <button class="seg-btn active" data-var="h">Salute Percepita</button>
+          <button class="seg-btn" data-var="pa">Attività Fisica</button>
+          <button class="seg-btn" data-var="slp">Sonno</button>
+          <button class="seg-btn" data-var="soc">Contatti Sociali</button>
+        </div>
+      </div>
+
+      <div class="grid-asym">
+        <div>
+          <div class="panel">
+            <div class="panel-title">
+              <span id="nesting-chart-title">Salute Percepita: 49 partecipanti ordinati per media individuale</span>
+              <span id="nesting-chart-badge" class="badge badge-between">ICC = 0.667</span>
+            </div>
+            <div class="viz-wrap svg-paper"><svg id="svg-nesting" class="viz" viewBox="0 0 720 330"></svg></div>
+            <div id="nesting-caption" style="font-size:12px;color:var(--muted-foreground);margin-top:6px;"></div>
+          </div>
+
+          <div class="panel" style="margin-top:12px;">
+            <div class="panel-title">
+              <span id="insp-title">Partecipante selezionato: P023</span>
+              <select id="insp-select" class="clean-select" aria-label="Scegli partecipante"></select>
+            </div>
+            <div class="viz-wrap svg-paper"><svg id="svg-spark" class="viz" viewBox="0 0 720 116"></svg></div>
+            <div class="inspector-grid" id="insp-kpis"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title"><span>Quota di Varianza (ICC ML)</span><span class="badge badge-between">Between vs. Within</span></div>
+          <p style="font-size:12.5px;color:var(--muted-foreground);margin:0 0 10px;">
+            L'<strong>ICC</strong> (Correlazione Intraclasse) indica la quota di varianza dovuta a differenze stabili <em>tra persone</em>. Clicca una barra per esplorare la variabile a sinistra:
+          </p>
+          <div id="icc-bars"></div>
+          <div class="callout callout-warn">
+            <strong>L'illusione della numerosità campionaria:</strong><br/>
+            L'effetto disegno è <span class="mono">DEFF = 1 + (n&#772; &minus; 1)&middot;ICC</span>. Per l'Attività Fisica (ICC = 0,797), <span class="mono">DEFF = 5,39</span> &rarr; 319 righe nidificate equivalgono all'informazione di appena <strong>59 persone indipendenti</strong>!
+          </div>
+          <div class="callout callout-amber">
+            <strong>Tratti vs. Stati a confronto:</strong><br/>
+            L'Attività Fisica (79,7% Between) si comporta quasi come un'abitudine stabile, mentre i Contatti Sociali (76,0% Within) oscillano molto di settimana in settimana.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEZIONE 2 -->
+  <section id="sec-paths">
+    <div class="section-card">
+      <div class="section-head">
+        <span class="step-tag">Modulo 2 · Modelli di Path Strutturali</span>
+        <h2>Diagrammi di Path a Confronto: SEM Standard vs. SEM Multilivello</h2>
+        <p class="section-desc">
+          Lo stesso modello (<strong>Attività Fisica, Contatti Sociali e Sonno &rarr; Salute Percepita</strong>), ma conclusioni radicalmente diverse. Lo spessore delle frecce è proporzionale a |&beta;|. <strong>Clicca su qualsiasi freccia</strong> per leggere l'interpretazione dettagliata qui sotto.
+        </p>
+      </div>
+
+      <div class="controls-bar">
+        <span class="control-label">Stime:</span>
+        <div class="seg-group" id="path-metric-group">
+          <button class="seg-btn active" data-metric="std">Standardizzate (&beta;)</button>
+          <button class="seg-btn" data-metric="unstd">Non standardizzate (b, SE)</button>
+        </div>
+        <span class="control-label">Metodo MSEM:</span>
+        <div class="seg-group" id="path-method-group">
+          <button class="seg-btn msem-tone active" data-method="ml">MSEM Latente (ML a 2 Livelli)</button>
+          <button class="seg-btn obs-tone" data-method="obs">Decomposizione Osservata (jamovi)</button>
+        </div>
+        <span class="control-label">Esplora:</span>
+        <div class="seg-group" id="path-focus-group">
+          <button class="seg-btn active" data-path="slp">Sonno &rarr; Salute</button>
+          <button class="seg-btn" data-path="pa">Attività Fisica &rarr; Salute</button>
+          <button class="seg-btn" data-path="soc">Contatti &rarr; Salute</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="diagram-card sem-card">
+          <div class="panel-title">
+            <span style="color:#f43f5e;">A. SEM Standard (Monolivello)</span>
+            <span class="badge badge-sem">N = 319 righe (ignora nidificazione)</span>
+          </div>
+          <div class="viz-wrap svg-paper"><svg id="svg-sem" class="viz" viewBox="0 0 540 390"></svg></div>
+          <div class="callout callout-warn" style="margin-top:8px;">
+            <strong>Trappola:</strong> Effetti molto significativi (Sonno e Attività Fisica <em>p</em> &lt; .001, R&sup2; = 24,1%), ma ogni coefficiente è una <strong>miscela ambigua</strong> di effetti Between e Within!
+          </div>
+        </div>
+
+        <div class="diagram-card msem-card">
+          <div class="panel-title">
+            <span style="color:#14b8a6;" id="msem-card-title">B. SEM Multilivello (ML Latente a 2 Livelli)</span>
+            <span class="badge badge-between" id="msem-card-badge">Livello 1 + Livello 2</span>
+          </div>
+          <div class="viz-wrap svg-paper"><svg id="svg-msem" class="viz" viewBox="0 0 540 390"></svg></div>
+          <div class="callout callout-teal" id="msem-method-note" style="margin-top:8px;"></div>
+        </div>
+      </div>
+
+      <div class="interp-grid" id="path-interp-grid"></div>
+    </div>
+  </section>
+
+  <!-- SEZIONE 3 -->
+  <section id="sec-scatter">
+    <div class="section-card">
+      <div class="section-head">
+        <span class="step-tag">Modulo 3 · Prova Visiva sui Dati Reali</span>
+        <h2>Il Laboratorio Scatterplot: vedere dal vivo la Fallacia Cross-Level</h2>
+        <p class="section-desc">
+          Passa in sequenza dalle viste 1 &rarr; 4 su tutte le 319 osservazioni reali. Osserva come la forte pendenza positiva <strong>Sonno &rarr; Salute Percepita</strong> del SEM standard si azzeri completamente quando centriamo i punteggi all'interno delle persone!
+        </p>
+      </div>
+
+      <div class="controls-bar">
+        <span class="control-label">Predittore (X):</span>
+        <div class="seg-group" id="scat-pred-group">
+          <button class="seg-btn active" data-pred="slp">Sonno</button>
+          <button class="seg-btn" data-pred="pa">Attività Fisica</button>
+          <button class="seg-btn" data-pred="soc">Contatti Sociali</button>
+        </div>
+        <span class="control-label">Livello di Analisi:</span>
+        <div class="seg-group" id="scat-mode-group">
+          <button class="seg-btn sem-tone active" data-mode="pooled">1. SEM Aggregato</button>
+          <button class="seg-btn msem-tone" data-mode="between">2. Between (L2)</button>
+          <button class="seg-btn within-tone" data-mode="within">3. Within (L1)</button>
+          <button class="seg-btn obs-tone" data-mode="overlay">4. Sovrapposizione Multilivello</button>
+        </div>
+      </div>
+
+      <div class="controls-bar" style="margin-top:-4px;">
+        <label class="check-pill"><input type="checkbox" id="chk-jitter" checked /> Leggero jitter visivo (separa punti sovrapposti)</label>
+        <span class="control-label">Evidenzia partecipante:</span>
+        <select id="scat-person" class="clean-select"><option value="">Nessuno (mostra tutti i 49 allo stesso modo)</option></select>
+      </div>
+
+      <div class="grid-asym">
+        <div class="panel">
+          <div class="panel-title">
+            <span id="scat-title">1. Vista SEM Standard</span>
+            <span id="scat-stat-badge" class="badge badge-sem"></span>
+          </div>
+          <div class="viz-wrap svg-paper"><svg id="svg-scatter" class="viz" viewBox="0 0 680 410"></svg></div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="panel" id="scat-explain-panel"></div>
+          <div class="panel">
+            <div class="panel-title"><span>Confronto Pendenze Bivariate</span></div>
+            <div id="scat-mini-table"></div>
+          </div>
+          <div class="callout callout-teal" style="margin-top:0;">
+            <strong>Prova la Vista 4 (&ldquo;Sovrapposizione Multilivello&rdquo;) sul Sonno:</strong><br/>
+            La retta verde-acqua sale nettamente attraverso i 49 centroidi individuali, ma i singoli segmenti ambra interni alle persone sono piatti o addirittura inclinati verso il basso (prova a evidenziare <strong>P356</strong> o <strong>P023</strong>)!
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEZIONE 4 -->
+  <section id="sec-bias">
+    <div class="section-card">
+      <div class="section-head">
+        <span class="step-tag">Modulo 4 · Conseguenze Statistiche</span>
+        <h2>Due errori silenziosi del SEM ingenuo: stime distorte e intervalli di confidenza troppo stretti</h2>
+        <p class="section-desc">
+          Confronta stime puntuali, intervalli di confidenza al 95% e varianza spiegata (<span class="mono">R&sup2;</span>) tra tutti gli approcci. Nota quanto sono artificialmente strette le barre rosse del SEM standard rispetto agli intervalli corretti di Livello 2!
+        </p>
+      </div>
+
+      <div class="controls-bar">
+        <span class="control-label">Scala:</span>
+        <div class="seg-group" id="forest-scale-group">
+          <button class="seg-btn active" data-scale="std">Standardizzata (&beta; &plusmn; IC 95%)</button>
+          <button class="seg-btn" data-scale="unstd">Non standardizzata (b &plusmn; IC 95%)</button>
+        </div>
+      </div>
+
+      <div class="grid-asym">
+        <div class="panel">
+          <div class="panel-title">
+            <span>Stime dei Parametri e Intervalli di Confidenza al 95%</span>
+            <span class="badge badge-sem">IC del SEM artificialmente stretti</span>
+          </div>
+          <div class="viz-wrap svg-paper"><svg id="svg-forest" class="viz" viewBox="0 0 680 400"></svg></div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="panel">
+            <div class="panel-title"><span>Varianza Spiegata (R&sup2;) nella Salute Percepita</span></div>
+            <div class="viz-wrap svg-paper"><svg id="svg-r2" class="viz" viewBox="0 0 420 210"></svg></div>
+            <p style="font-size:12.5px;color:var(--muted-foreground);margin:8px 0 0;">
+              Le variabili comportamentali spiegano il <strong>47,8%</strong> del perché alcune <em>persone</em> si sentono più in salute di altre, ma solo l'<strong>1,6%</strong> del perché la stessa persona si senta meglio in una <em>settimana</em> rispetto a un'altra!
+            </p>
+          </div>
+
+          <div class="callout callout-indigo" style="margin-top:0;">
+            <strong>MSEM Latente vs. Medie Osservate (jamovi):</strong><br/>
+            Le medie individuali calcolate su 3–12 settimane contengono errore di campionamento che attenua le pendenze Between (L&uuml;dtke et al., 2008):<br/>
+            &bull; Between osservato (jamovi): Sonno &beta; = <strong>0,480</strong>, R&sup2; = <strong>38,3%</strong><br/>
+            &bull; MSEM Latente (ML): Sonno &beta; = <strong>0,558</strong>, R&sup2; = <strong>47,8%</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEZIONE 5 -->
+  <section id="sec-quiz">
+    <div class="section-card">
+      <div class="section-head">
+        <span class="step-tag">Modulo 5 · Verifica della Comprensione</span>
+        <h2>Autoverifica per Studenti e Tabella Riepilogativa SEM vs. MSEM</h2>
+        <p class="section-desc">Clicca una risposta in ciascuno dei tre scenari basati sul dataset Bailon per verificare la tua comprensione.</p>
+      </div>
+
+      <div class="quiz-grid" id="quiz-container"></div>
+
+      <h3 style="margin:22px 0 6px;font-size:16px;">Confronto Rapido: SEM Standard vs. SEM Multilivello (MSEM)</h3>
+      <div style="overflow-x:auto;">
+        <table class="comp-table">
+          <thead>
+            <tr>
+              <th style="width:18%;">Dimensione</th>
+              <th style="width:40%;color:#f43f5e;">SEM Standard (Monolivello)</th>
+              <th style="width:42%;color:#14b8a6;">SEM Multilivello (MSEM)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Struttura dei dati</strong></td><td>Assume 1 riga = 1 persona indipendente (tratta 319 righe come 319 persone).</td><td>Modella 319 osservazioni settimanali (L1) nidificate in 49 persone (L2).</td></tr>
+            <tr><td><strong>Domanda di ricerca</strong></td><td>Mescola domande di tratto e di stato in un'unica pendenza ambigua.</td><td>Distingue chiaramente <em>Between</em> (differenze tra persone) e <em>Within</em> (variazioni settimanali nella stessa persona).</td></tr>
+            <tr><td><strong>Sonno &rarr; Salute</strong></td><td><span class="mono">b = +0,302 (&beta; = .396), p &lt; .001</span> (fuorviante!).</td><td><strong>Within:</strong> <span class="mono">b = &minus;0,013, p = .775</span> · <strong>Between:</strong> <span class="mono">b = +0,455, p &lt; .001</span>.</td></tr>
+            <tr><td><strong>Errori Standard (SE)</strong></td><td>Sottostimati quando ICC &gt; 0 &rarr; aumento dei falsi positivi (errore di I tipo).</td><td>Tiene conto della nidificazione e di J = 49 &rarr; intervalli di confidenza corretti.</td></tr>
+            <tr><td><strong>Varianza spiegata (R&sup2;)</strong></td><td><span class="mono">24,1%</span> (miscela non interpretabile).</td><td><span class="mono">R&sup2;<sub>Within</sub> = 1,6%</span> e <span class="mono">R&sup2;<sub>Between</sub> = 47,8%</span>.</td></tr>
+            <tr><td><strong>Software</strong></td><td>SEM monolivello senza variabile di cluster.</td><td><span class="mono">lavaan(..., cluster="participant_id")</span> / Mplus <span class="mono">TYPE=TWOLEVEL</span> (oppure in jamovi con variabili <span class="mono">*_within</span> + <span class="mono">*_between</span> filtrate per <span class="mono">between_filter == 1</span>).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer>Realizzato direttamente su <strong>0018_bailon_lab_jamovi.csv</strong> (N = 319, J = 49). Stime MSEM a 2 livelli calcolate via Massima Verosimiglianza esatta su distribuzione normale multivariata a due livelli.</footer>
+</div>
+
+<div id="tooltip" class="tooltip"></div>
+
+<script>
+const RAW = [[2,1,5,3,-1,0],[2,2,5,7,0,0],[2,3,5,5,0,0],[2,4,5,5,-1,-1],[2,5,5,5,0,-1],[2,6,5,5,0,-1],[9,1,4,1,-1,0],[9,2,4,1,-1,-1],[9,3,3,1,0,1],[14,1,5,3,-1,0],[14,2,5,3,1,1],[14,3,4,3,-1,1],[14,4,5,5,-1,1],[14,5,5,3,-1,0],[14,6,4,5,-1,-1],[14,9,4,3,-1,0],[14,11,4,3,-1,-1],[15,1,5,1,0,2],[15,2,5,1,0,1],[15,3,5,1,0,1],[15,4,5,1,0,1],[18,1,5,5,0,0],[18,2,5,5,0,0],[18,3,5,7,0,-1],[18,4,5,7,0,-1],[18,5,5,7,0,-1],[18,6,5,7,0,-1],[18,7,5,7,0,-1],[18,8,5,7,0,-1],[18,9,5,9,-1,-1],[18,10,4,9,-1,-1],[18,11,5,9,-1,-1],[18,12,5,9,-1,0],[23,1,4,3,0,0],[23,2,5,5,0,0],[23,3,4,3,0,-1],[23,4,5,3,0,-1],[23,6,3,3,0,1],[23,7,4,3,0,1],[23,8,5,3,0,0],[23,9,5,5,0,0],[23,10,5,3,0,0],[23,11,5,3,0,0],[23,12,4,3,0,-1],[27,4,4,1,0,-1],[27,5,4,3,-1,-1],[27,6,4,3,-1,-1],[27,7,4,1,0,-1],[27,10,4,1,0,0],[49,1,5,1,0,-1],[49,2,4,1,1,-1],[49,3,4,1,-1,0],[49,4,4,3,-1,0],[49,5,5,1,0,-1],[49,6,5,3,0,-1],[49,7,5,1,0,-1],[49,8,4,1,-1,-1],[49,9,4,1,-1,-1],[59,1,4,3,0,-1],[59,2,4,3,0,-1],[59,3,4,3,1,-1],[114,2,5,1,0,-1],[114,3,4,1,0,0],[114,5,5,1,-1,0],[114,7,5,1,0,0],[114,8,5,1,-1,0],[121,1,3,3,0,-2],[121,2,4,3,1,-2],[121,3,4,3,1,-2],[121,4,4,3,1,-1],[121,5,4,3,-1,-2],[121,6,3,1,-1,-1],[121,7,3,3,-1,1],[121,8,3,3,0,-1],[127,1,4,7,1,0],[127,5,5,5,0,0],[127,6,5,5,0,0],[134,1,4,5,0,0],[134,2,5,5,-1,0],[134,3,5,5,0,0],[134,4,4,5,0,-1],[134,5,4,5,0,0],[134,6,4,5,0,-1],[134,7,4,5,0,-1],[134,8,5,7,0,-1],[152,1,4,3,0,1],[152,2,5,7,0,1],[152,3,4,5,0,1],[152,5,5,3,0,1],[152,6,4,1,0,1],[152,7,4,1,0,1],[152,8,4,1,0,1],[152,11,4,1,0,1],[152,12,4,1,1,-1],[191,1,4,7,1,-1],[191,2,5,1,1,2],[191,3,5,1,1,0],[191,4,5,1,1,2],[201,1,4,3,0,0],[201,2,4,3,0,0],[201,3,4,3,0,0],[201,5,5,3,0,0],[220,1,4,1,0,1],[220,2,4,1,1,1],[220,5,4,1,0,1],[255,2,5,1,1,-1],[255,3,5,1,-1,0],[255,4,5,1,-1,-1],[255,6,4,1,0,-1],[255,7,4,1,0,-1],[255,9,4,1,0,-1],[255,10,4,1,-1,-1],[255,11,4,1,1,-1],[274,1,5,3,1,-2],[274,2,4,1,0,-2],[274,3,4,1,0,-2],[308,1,4,3,-1,0],[308,2,5,5,1,1],[308,3,4,5,-1,1],[308,4,5,5,-1,1],[308,6,4,5,0,1],[308,8,4,5,0,1],[308,9,5,5,0,1],[339,2,5,9,0,1],[339,6,5,9,-1,-1],[339,7,5,9,-1,1],[339,8,5,9,-1,1],[339,9,5,9,-1,-1],[339,11,5,9,-1,-2],[356,1,3,3,-1,0],[356,2,4,3,0,-2],[356,3,3,1,0,-2],[356,4,3,1,0,-1],[356,5,3,1,0,-2],[356,6,4,1,0,-2],[356,7,3,3,0,-1],[356,8,3,5,-1,0],[357,1,5,1,0,1],[357,2,5,1,0,1],[357,3,5,1,-1,1],[357,4,5,1,-1,1],[357,5,5,1,-1,1],[357,6,5,1,-1,1],[357,7,5,1,1,1],[357,8,5,1,-1,1],[357,9,5,1,-1,1],[357,10,5,1,-1,1],[357,11,5,1,-1,1],[357,12,5,1,-1,0],[368,2,4,5,0,0],[368,7,4,5,0,-1],[368,8,4,7,0,-1],[382,7,5,1,0,-1],[382,10,5,3,-1,-1],[382,12,5,1,0,-1],[385,2,4,1,1,0],[385,3,4,1,1,0],[385,4,4,1,-1,-2],[385,5,5,3,1,-1],[385,6,5,3,-1,0],[385,7,5,1,-1,-1],[385,8,5,3,1,0],[385,9,5,3,-1,0],[385,10,5,5,0,-2],[388,2,4,3,0,-1],[388,4,4,1,0,-2],[388,5,4,1,0,-1],[388,6,4,1,0,-2],[388,7,4,1,0,-1],[388,8,4,1,0,-2],[388,10,4,1,0,-2],[388,12,3,1,-1,-2],[533,2,4,3,0,1],[533,3,4,3,0,-1],[533,4,4,3,0,-1],[533,5,4,3,0,0],[533,6,4,3,0,-1],[533,7,4,3,1,0],[533,8,4,3,0,-1],[533,9,4,3,0,0],[533,10,4,3,0,1],[533,11,4,1,0,0],[533,12,4,3,-1,1],[596,2,4,3,0,2],[596,3,4,3,0,1],[596,4,5,3,0,1],[596,5,5,3,0,1],[596,6,5,3,0,1],[596,7,4,3,-1,0],[596,8,5,3,0,0],[596,9,5,3,-1,0],[658,2,4,1,1,-1],[658,3,4,1,0,-1],[658,4,4,1,1,-1],[658,6,4,1,1,-1],[658,9,4,1,0,-1],[658,10,4,1,1,-1],[658,11,4,1,-1,-1],[658,12,4,1,-1,-1],[674,2,5,1,0,0],[674,4,5,1,0,0],[674,12,5,1,1,0],[692,3,3,3,-1,-1],[692,4,5,1,-1,-1],[692,5,4,1,0,-1],[692,6,3,1,0,-1],[692,8,4,5,-1,0],[692,9,3,1,0,0],[714,2,4,1,0,-1],[714,3,4,1,0,-1],[714,4,4,1,0,-1],[714,6,3,1,0,-1],[714,7,4,1,0,-2],[714,9,3,1,-1,-2],[714,11,4,1,0,-2],[714,12,4,1,0,-2],[726,2,5,1,1,0],[726,3,5,1,1,0],[726,4,5,1,1,0],[726,5,5,1,0,0],[726,6,5,1,-1,0],[726,8,5,1,0,0],[730,2,4,1,0,-1],[730,5,4,1,0,-1],[730,9,4,5,1,-1],[734,2,3,1,0,-2],[734,3,3,1,1,-2],[734,4,3,1,0,-2],[734,5,4,1,-1,-2],[734,6,3,1,-1,-2],[734,7,3,1,1,-2],[734,8,3,1,1,-2],[734,9,4,1,-1,-2],[734,11,3,1,0,-2],[734,12,4,1,-1,-2],[742,2,3,1,1,-2],[742,3,2,1,0,-2],[742,6,2,1,-1,-1],[742,10,2,1,-1,-2],[749,2,4,3,0,-1],[749,4,3,3,0,-2],[749,5,4,3,1,-1],[749,7,3,1,1,-1],[749,8,3,1,0,-2],[749,9,3,1,0,-1],[749,10,3,1,0,-1],[749,11,3,1,0,-1],[749,12,3,1,0,-2],[759,3,5,5,0,1],[759,4,5,5,-1,1],[759,5,5,3,-1,1],[759,6,5,5,0,1],[759,7,5,5,0,1],[759,8,5,7,1,1],[759,9,5,5,1,2],[759,10,5,5,-1,1],[759,11,5,1,0,1],[759,12,5,3,-1,1],[765,3,4,1,1,-1],[765,4,3,1,0,-1],[765,5,3,1,-1,-1],[765,6,4,3,-1,-1],[765,7,4,3,0,-1],[765,8,4,3,-1,-2],[765,9,3,3,-1,-1],[765,10,3,3,-1,-1],[765,11,3,3,-1,-1],[775,4,5,3,1,1],[775,5,5,3,1,1],[775,6,5,3,1,0],[775,7,4,3,1,-1],[775,9,4,3,1,0],[775,11,5,3,1,-1],[812,3,2,3,-1,0],[812,4,2,3,-1,-1],[812,6,2,1,-1,-1],[812,7,2,3,-1,-1],[842,4,4,1,0,-1],[842,5,4,1,0,-1],[842,6,4,1,0,-2],[842,7,4,1,0,-1],[842,8,4,1,0,-2],[842,10,4,1,0,-1],[842,11,4,1,0,-1],[842,12,4,1,0,-1],[922,3,4,1,0,0],[922,5,4,1,0,0],[922,6,4,1,-1,0],[922,7,4,1,-1,0],[1007,3,4,3,0,-1],[1007,5,4,5,0,-1],[1007,6,3,3,-1,-1],[1007,11,4,1,0,-1],[1067,3,4,3,-1,-1],[1067,4,4,3,-1,-1],[1067,5,4,3,-1,-1],[1067,6,4,3,-1,-1],[1067,7,4,3,-1,-1],[1067,8,3,3,-1,-1],[1067,9,3,3,-1,-1],[1067,10,4,3,-1,-1],[1067,11,5,3,-1,-1],[1067,12,5,3,-1,-1],[1074,3,4,7,0,0],[1074,4,4,7,-1,0],[1074,5,4,7,0,-1],[1074,6,5,7,0,-1],[1074,7,5,9,0,-1],[1074,8,5,7,0,-1],[1074,10,3,9,0,-1],[1074,11,3,5,0,-1],[1074,12,3,7,0,-1],[1112,4,5,5,-1,0],[1112,6,4,7,0,0],[1112,8,4,5,0,-1],[1207,5,5,7,0,-1],[1207,6,5,7,0,-1],[1207,7,5,9,0,-1],[1207,8,5,9,0,-1]];
+
+function seededRand(seed) { const x = Math.sin(seed * 9301 + 49297) * 233280; return x - Math.floor(x); }
+
+const PEOPLE_MAP = new Map();
+const ROWS = RAW.map((r, i) => {
+  const pid = 'P' + String(r[0]).padStart(3, '0');
+  const row = {
+    idx: i, pid, week: r[1], h: r[2], pa: r[3], soc: r[4], slp: r[5],
+    jx: (seededRand(i * 2 + 1) - 0.5) * 0.28,
+    jy: (seededRand(i * 2 + 2) - 0.5) * 0.24
+  };
+  if (!PEOPLE_MAP.has(pid)) PEOPLE_MAP.set(pid, { pid, rows: [] });
+  PEOPLE_MAP.get(pid).rows.push(row);
+  return row;
+});
+
+const PEOPLE = Array.from(PEOPLE_MAP.values()).map(p => {
+  p.rows.sort((a, b) => a.week - b.week);
+  p.n = p.rows.length;
+  const avg = k => p.rows.reduce((s, r) => s + r[k], 0) / p.n;
+  p.hb = avg('h'); p.pab = avg('pa'); p.socb = avg('soc'); p.slpb = avg('slp');
+  p.rows.forEach(r => {
+    r.hb = p.hb; r.pab = p.pab; r.socb = p.socb; r.slpb = p.slpb;
+    r.hw = r.h - p.hb; r.paw = r.pa - p.pab; r.socw = r.soc - p.socb; r.slpw = r.slp - p.slpb;
+  });
+  return p;
+});
+
+const VARS = {
+  h:   { key: 'h',   bKey: 'hb',   wKey: 'hw',   name: 'Salute Percepita', short: 'Salute',      unit: 'scala 1–5',          icc: 0.6667, deff: 4.67, neff: 68.3,  min: 1.5,   max: 5.5,  ticks: [2,3,4,5],     mean: 4.20 },
+  pa:  { key: 'pa',  bKey: 'pab',  wKey: 'paw',  name: 'Attività Fisica',  short: 'Att. Fisica', unit: 'ore/sett. (valore centrale)', icc: 0.7970, deff: 5.39, neff: 59.2,  min: 0,     max: 10,   ticks: [1,3,5,7,9],   mean: 2.91 },
+  slp: { key: 'slp', bKey: 'slpb', wKey: 'slpw', name: 'Sonno',            short: 'Sonno',       unit: 'da -2 a +2',         icc: 0.6391, deff: 4.52, neff: 70.5,  min: -2.4,  max: 2.4,  ticks: [-2,-1,0,1,2], mean: -0.48 },
+  soc: { key: 'soc', bKey: 'socb', wKey: 'socw', name: 'Contatti Sociali', short: 'Contatti',    unit: '-1, 0, +1',          icc: 0.2402, deff: 2.32, neff: 137.3, min: -1.35, max: 1.35, ticks: [-1,0,1],     mean: -0.16 }
+};
+
+const MODELS = {
+  sem: {
+    r2: 0.2411,
+    paths: {
+      pa:  { b: 0.0829, se: 0.0167, p: 0.0000, beta: 0.2455, betaSe: 0.0495 },
+      soc: { b: 0.1038, se: 0.0566, p: 0.0679, beta: 0.0903, betaSe: 0.0493 },
+      slp: { b: 0.3022, se: 0.0377, p: 0.0000, beta: 0.3957, betaSe: 0.0494 }
+    }
+  },
+  msem_ml: {
+    within: {
+      r2: 0.0155,
+      paths: {
+        pa:  { b: 0.0470, se: 0.0269, p: 0.0803, beta: 0.1059, betaSe: 0.0602 },
+        soc: { b: 0.0509, se: 0.0469, p: 0.2774, beta: 0.0657, betaSe: 0.0604 },
+        slp: { b: -0.0133, se: 0.0464, p: 0.7751, beta: -0.0173, betaSe: 0.0606 }
+      }
+    },
+    between: {
+      r2: 0.4776,
+      paths: {
+        pa:  { b: 0.0932, se: 0.0393, p: 0.0178, beta: 0.2942, betaSe: 0.1221 },
+        soc: { b: 0.4192, se: 0.2980, p: 0.1595, beta: 0.2151, betaSe: 0.1513 },
+        slp: { b: 0.4548, se: 0.1019, p: 0.0000, beta: 0.5583, betaSe: 0.1097 }
+      }
+    }
+  },
+  msem_obs: {
+    within: {
+      r2: 0.0150,
+      paths: {
+        pa:  { b: 0.0470, se: 0.0248, p: 0.0589, beta: 0.1061, betaSe: 0.0560 },
+        soc: { b: 0.0480, se: 0.0432, p: 0.2683, beta: 0.0621, betaSe: 0.0560 },
+        slp: { b: -0.0106, se: 0.0428, p: 0.8050, beta: -0.0138, betaSe: 0.0559 }
+      }
+    },
+    between: {
+      r2: 0.3831,
+      paths: {
+        pa:  { b: 0.0930, se: 0.0390, p: 0.0212, beta: 0.2834, betaSe: 0.1187 },
+        soc: { b: 0.3562, se: 0.1925, p: 0.0709, beta: 0.2191, betaSe: 0.1184 },
+        slp: { b: 0.3944, se: 0.0970, p: 0.0002, beta: 0.4796, betaSe: 0.1180 }
+      }
+    }
+  }
+};
+
+const BIVAR = {
+  slp: { pooled: { r: 0.421, b: 0.321, a: 4.358, p: '< .001' }, between: { r: 0.522, b: 0.429, a: 4.414, p: '< .001', rLat: 0.608, bLat: 0.495 }, within: { r: -0.016, b: -0.013, p: '.770' } },
+  pa:  { pooled: { r: 0.279, b: 0.094, a: 3.930, p: '< .001' }, between: { r: 0.302, b: 0.099, a: 3.917, p: '.035',   rLat: 0.321, bLat: 0.100 }, within: { r: 0.104,  b: 0.046,  p: '.062' } },
+  soc: { pooled: { r: 0.067, b: 0.077, a: 4.216, p: '.233'   }, between: { r: 0.217, b: 0.353, a: 4.252, p: '.135',   rLat: 0.205, bLat: 0.398 }, within: { r: 0.059,  b: 0.046,  p: '.292' } }
+};
+
+const fmtSign = (v, d = 3) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(d);
+const fmtP = p => p < 0.001 ? 'p < .001' : `p = .${Math.round(p * 1000).toString().padStart(3, '0')}`;
+const sigStars = p => p < 0.001 ? '***' : (p < 0.01 ? '**' : (p < 0.05 ? '*' : ''));
+const svgEl = (tag, attrs = {}) => {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+};
+
+const tooltip = document.getElementById('tooltip');
+function showTip(evt, html) { tooltip.innerHTML = html; tooltip.classList.add('show'); moveTip(evt); }
+function moveTip(evt) {
+  let x = evt.clientX + 14, y = evt.clientY + 14;
+  const r = tooltip.getBoundingClientRect();
+  if (x + r.width > window.innerWidth - 10) x = evt.clientX - r.width - 14;
+  if (y + r.height > window.innerHeight - 10) y = evt.clientY - r.height - 14;
+  tooltip.style.left = x + 'px'; tooltip.style.top = y + 'px';
+}
+function hideTip() { tooltip.classList.remove('show'); }
+
+// MODULO 1
+let nestState = { mode: 'msem', varKey: 'h', selectedPid: 'P023' };
+
+function initNestingControls() {
+  const sel = document.getElementById('insp-select');
+  [...PEOPLE].sort((a, b) => a.pid.localeCompare(b.pid)).forEach(p => {
+    const opt = document.createElement('option');
+    opt.value = p.pid; opt.textContent = `${p.pid} (${p.n} sett.)`;
+    if (p.pid === nestState.selectedPid) opt.selected = true;
+    sel.appendChild(opt);
+  });
+  sel.addEventListener('change', () => { nestState.selectedPid = sel.value; renderNesting(); renderInspector(); });
+
+  document.querySelectorAll('#nesting-mode-group .seg-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#nesting-mode-group .seg-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active'); nestState.mode = btn.dataset.mode; renderNesting();
+    });
+  });
+  document.querySelectorAll('#nesting-var-group .seg-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#nesting-var-group .seg-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active'); nestState.varKey = btn.dataset.var;
+      renderIccBars(); renderNesting(); renderInspector();
+    });
+  });
+}
+
+function renderIccBars() {
+  const container = document.getElementById('icc-bars');
+  container.innerHTML = '';
+  ['pa', 'h', 'slp', 'soc'].forEach(vk => {
+    const v = VARS[vk];
+    const bPct = (v.icc * 100).toFixed(1), wPct = ((1 - v.icc) * 100).toFixed(1);
+    const div = document.createElement('div');
+    div.className = 'icc-row' + (nestState.varKey === vk ? ' selected' : '');
+    div.innerHTML = `
+      <div class="icc-meta"><span>${v.name}</span><span class="mono" style="color:#0d9488;">ICC = ${v.icc.toFixed(3)}</span></div>
+      <div class="icc-bar"><div class="icc-b" style="width:${bPct}%"></div><div class="icc-w" style="width:${wPct}%"></div></div>
+      <div class="icc-sub"><span><strong style="color:#0d9488;">${bPct}%</strong> Between</span><span>DEFF=${v.deff.toFixed(2)} (N<sub>eff</sub>=${v.neff.toFixed(0)})</span><span><strong style="color:#d97706;">${wPct}%</strong> Within</span></div>`;
+    div.addEventListener('click', () => {
+      nestState.varKey = vk;
+      document.querySelectorAll('#nesting-var-group .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.var === vk));
+      renderIccBars(); renderNesting(); renderInspector();
+    });
+    container.appendChild(div);
+  });
+}
+
+function renderNesting() {
+  const svg = document.getElementById('svg-nesting');
+  svg.innerHTML = '';
+  const v = VARS[nestState.varKey];
+  const W = 720, H = 330, pad = { l: 46, r: 20, t: 24, b: 34 };
+  const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+  const yScale = val => pad.t + ph * (1 - (val - v.min) / (v.max - v.min));
+
+  const titleEl = document.getElementById('nesting-chart-title');
+  const badgeEl = document.getElementById('nesting-chart-badge');
+  const capEl = document.getElementById('nesting-caption');
+  if (nestState.mode === 'sem') {
+    titleEl.textContent = `${v.name}: Vista SEM Standard (319 righe non raggruppate)`;
+    badgeEl.className = 'badge badge-sem'; badgeEl.textContent = 'ID dei partecipanti ignorati!';
+    capEl.textContent = 'Il SEM standard vede una nuvola piatta di 319 osservazioni confrontate solo con la singola Media Generale.';
+  } else {
+    titleEl.textContent = `${v.name}: Vista MSEM (49 partecipanti ordinati per media individuale)`;
+    badgeEl.className = 'badge badge-between'; badgeEl.textContent = `ICC = ${v.icc.toFixed(3)} (${(v.icc*100).toFixed(1)}% Between)`;
+    capEl.textContent = 'Pallini verde-acqua = medie individuali (Livello 2). Segmenti verticali ambra = fluttuazioni settimanali Within (Livello 1). Clicca una colonna!';
+  }
+
+  v.ticks.forEach(t => {
+    const y = yScale(t);
+    svg.appendChild(svgEl('line', { x1: pad.l, x2: W - pad.r, y1: y, y2: y, stroke: '#e2e8f0', 'stroke-width': 1 }));
+    const txt = svgEl('text', { x: pad.l - 8, y: y + 4, 'text-anchor': 'end', fill: '#64748b', 'font-size': 11, 'font-family': 'monospace' });
+    txt.textContent = t; svg.appendChild(txt);
+  });
+
+  const gmY = yScale(v.mean);
+  svg.appendChild(svgEl('line', { x1: pad.l, x2: W - pad.r, y1: gmY, y2: gmY, stroke: '#475569', 'stroke-width': 1.5, 'stroke-dasharray': '5,4' }));
+  const gmLbl = svgEl('text', { x: W - pad.r - 4, y: gmY - 6, 'text-anchor': 'end', fill: '#334155', 'font-size': 11, 'font-weight': 700 });
+  gmLbl.textContent = `Media Generale μ = ${v.mean.toFixed(2)}`; svg.appendChild(gmLbl);
+
+  const sortedPeople = [...PEOPLE].sort((a, b) => a[v.bKey] - b[v.bKey] || a.pid.localeCompare(b.pid));
+  const laneW = pw / sortedPeople.length;
+
+  if (nestState.mode === 'sem') {
+    ROWS.forEach((r, i) => {
+      const cx = pad.l + (seededRand(i * 7 + 13) * 0.94 + 0.03) * pw;
+      const cy = yScale(r[v.key]) + r.jy * 12;
+      const isSel = r.pid === nestState.selectedPid;
+      const dot = svgEl('circle', { cx, cy, r: isSel ? 4.8 : 3.5, fill: isSel ? '#0f172a' : '#e11d48', 'fill-opacity': isSel ? 0.95 : 0.45, stroke: isSel ? '#fff' : 'none', 'stroke-width': 1.4, style: 'cursor:pointer;' });
+      dot.addEventListener('mouseenter', e => showTip(e, `<div class="tt-title">Riga #${i+1} (ID nascosto: ${r.pid}, Sett. ${r.week})</div><div class="tt-row"><span>${v.short}:</span><strong>${r[v.key]}</strong></div><div class="tt-row"><span>Il SEM la tratta come:</span><span>Persona indipendente</span></div>`));
+      dot.addEventListener('mousemove', moveTip); dot.addEventListener('mouseleave', hideTip);
+      dot.addEventListener('click', () => { nestState.selectedPid = r.pid; document.getElementById('insp-select').value = r.pid; renderNesting(); renderInspector(); });
+      svg.appendChild(dot);
+    });
+    const axLbl = svgEl('text', { x: pad.l + pw / 2, y: H - 8, 'text-anchor': 'middle', fill: '#e11d48', 'font-size': 11.5, 'font-weight': 700 });
+    axLbl.textContent = '319 Osservazioni Aggregate (Nessun Raggruppamento per Partecipante)'; svg.appendChild(axLbl);
+  } else {
+    sortedPeople.forEach((p, idx) => {
+      const cx = pad.l + (idx + 0.5) * laneW, meanY = yScale(p[v.bKey]), isSel = p.pid === nestState.selectedPid;
+      const lane = svgEl('rect', { x: cx - laneW / 2, y: pad.t, width: laneW, height: ph, fill: isSel ? 'rgba(13,148,136,0.14)' : 'transparent', style: 'cursor:pointer;' });
+      lane.addEventListener('mouseenter', e => showTip(e, `<div class="tt-title">${p.pid} · ${p.n} settimane</div><div class="tt-row"><span>Media Individuale (L2):</span><strong>${p[v.bKey].toFixed(2)}</strong></div><div class="tt-row"><span>Intervallo (min–max):</span><strong>${Math.min(...p.rows.map(r=>r[v.key]))} – ${Math.max(...p.rows.map(r=>r[v.key]))}</strong></div>`));
+      lane.addEventListener('mousemove', moveTip); lane.addEventListener('mouseleave', hideTip);
+      lane.addEventListener('click', () => { nestState.selectedPid = p.pid; document.getElementById('insp-select').value = p.pid; renderNesting(); renderInspector(); });
+      svg.appendChild(lane);
+
+      svg.appendChild(svgEl('line', { x1: cx, x2: cx, y1: gmY, y2: meanY, stroke: '#0d9488', 'stroke-width': isSel ? 2.2 : 1, 'stroke-opacity': isSel ? 0.85 : 0.25 }));
+      const vals = p.rows.map(r => r[v.key]);
+      const minY = yScale(Math.max(...vals)), maxY = yScale(Math.min(...vals));
+      if (maxY !== minY) svg.appendChild(svgEl('line', { x1: cx, x2: cx, y1: minY, y2: maxY, stroke: '#d97706', 'stroke-width': isSel ? 2.6 : 1.5, 'stroke-opacity': isSel ? 0.95 : 0.72 }));
+      p.rows.forEach((r, wi) => svg.appendChild(svgEl('circle', { cx: cx + ((wi % 3) - 1) * 1.4, cy: yScale(r[v.key]), r: isSel ? 3.2 : 2.1, fill: '#d97706', 'fill-opacity': 0.75, 'pointer-events': 'none' })));
+      svg.appendChild(svgEl('circle', { cx, cy: meanY, r: isSel ? 5.5 : 3.9, fill: isSel ? '#0f766e' : '#0d9488', stroke: '#fff', 'stroke-width': isSel ? 2 : 1.1, 'pointer-events': 'none' }));
+      if (isSel) {
+        const tag = svgEl('text', { x: cx, y: pad.t - 7, 'text-anchor': 'middle', fill: '#0f766e', 'font-size': 11, 'font-weight': 800 });
+        tag.textContent = p.pid; svg.appendChild(tag);
+      }
+    });
+    const axLbl = svgEl('text', { x: pad.l + pw / 2, y: H - 8, 'text-anchor': 'middle', fill: '#0f766e', 'font-size': 11.5, 'font-weight': 700 });
+    axLbl.textContent = '49 Partecipanti Ordinati per Media Individuale (Clicca una Colonna)'; svg.appendChild(axLbl);
+  }
+}
+
+function renderInspector() {
+  const p = PEOPLE_MAP.get(nestState.selectedPid), v = VARS[nestState.varKey];
+  document.getElementById('insp-title').textContent = `Andamento Settimanale: ${p.pid} (${p.n} settimane) — ${v.name}`;
+  const svg = document.getElementById('svg-spark'); svg.innerHTML = '';
+  const W = 720, H = 116, pad = { l: 42, r: 20, t: 16, b: 24 }, pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+  const xScale = wk => pad.l + ((wk - 1) / 11) * pw;
+  const yScale = val => pad.t + ph * (1 - (val - v.min) / (v.max - v.min));
+
+  for (let w = 1; w <= 12; w++) {
+    const x = xScale(w);
+    svg.appendChild(svgEl('line', { x1: x, x2: x, y1: pad.t, y2: H - pad.b, stroke: '#f1f5f9', 'stroke-width': 1 }));
+    const t = svgEl('text', { x, y: H - 6, 'text-anchor': 'middle', fill: '#64748b', 'font-size': 10.5 });
+    t.textContent = `S${w}`; svg.appendChild(t);
+  }
+  const gmY = yScale(v.mean), pmY = yScale(p[v.bKey]);
+  svg.appendChild(svgEl('line', { x1: pad.l, x2: W - pad.r, y1: gmY, y2: gmY, stroke: '#94a3b8', 'stroke-width': 1.2, 'stroke-dasharray': '4,4' }));
+  svg.appendChild(svgEl('line', { x1: pad.l, x2: W - pad.r, y1: pmY, y2: pmY, stroke: '#0d9488', 'stroke-width': 2 }));
+  const pmLbl = svgEl('text', { x: W - pad.r, y: pmY - 4, 'text-anchor': 'end', fill: '#0d9488', 'font-size': 10.5, 'font-weight': 700 });
+  pmLbl.textContent = `Media = ${p[v.bKey].toFixed(2)}`; svg.appendChild(pmLbl);
+
+  svg.appendChild(svgEl('polyline', { points: p.rows.map(r => `${xScale(r.week)},${yScale(r[v.key])}`).join(' '), fill: 'none', stroke: '#cbd5e1', 'stroke-width': 2 }));
+  p.rows.forEach(r => {
+    const x = xScale(r.week), y = yScale(r[v.key]);
+    svg.appendChild(svgEl('line', { x1: x, x2: x, y1: pmY, y2: y, stroke: '#d97706', 'stroke-width': 2.5 }));
+    const c = svgEl('circle', { cx: x, cy: y, r: 5, fill: '#d97706', stroke: '#fff', 'stroke-width': 1.4, style: 'cursor:pointer;' });
+    c.addEventListener('mouseenter', e => showTip(e, `<div class="tt-title">${p.pid} · Settimana ${r.week}</div><div class="tt-row"><span>${v.short} grezzo:</span><strong>${r[v.key]}</strong></div><div class="tt-row"><span>Between (Media):</span><strong style="color:#5eead4;">${r[v.bKey].toFixed(2)}</strong></div><div class="tt-row"><span>Within (Scarto):</span><strong style="color:#fcd34d;">${fmtSign(r[v.wKey],2)}</strong></div>`));
+    c.addEventListener('mousemove', moveTip); c.addEventListener('mouseleave', hideTip);
+    svg.appendChild(c);
+  });
+
+  const wv = p.rows.map(r => r[v.wKey]);
+  const wsd = Math.sqrt(wv.reduce((s, x) => s + x * x, 0) / Math.max(1, wv.length - 1));
+  document.getElementById('insp-kpis').innerHTML = `
+    <div class="mini-kpi"><div class="k">Settimane</div><div class="v">${p.n} / 12</div></div>
+    <div class="mini-kpi"><div class="k">Media Individuale (L2)</div><div class="v" style="color:#0d9488;">${p[v.bKey].toFixed(2)}</div></div>
+    <div class="mini-kpi"><div class="k">vs. Media Generale</div><div class="v" style="color:#0d9488;">${fmtSign(p[v.bKey] - v.mean, 2)}</div></div>
+    <div class="mini-kpi"><div class="k">DS Within (L1)</div><div class="v" style="color:#d97706;">${wsd.toFixed(2)}</div></div>`;
+}
+
+// MODULO 2
+let pathState = { metric: 'std', method: 'ml', focus: 'slp' };
+function initPathControls() {
+  [['#path-metric-group', 'metric'], ['#path-method-group', 'method'], ['#path-focus-group', 'focus']].forEach(([sel, prop]) => {
+    document.querySelectorAll(`${sel} .seg-btn`).forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll(`${sel} .seg-btn`).forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        pathState[prop] = btn.dataset[prop === 'focus' ? 'path' : prop];
+        renderPathDiagrams();
+      });
+    });
+  });
+}
+
+function addArrowDefs(svg, prefix) {
+  const defs = svgEl('defs');
+  for (const [k, c] of Object.entries({ sem: '#e11d48', between: '#0d9488', within: '#d97706', obs: '#4f46e5', muted: '#94a3b8' })) {
+    const m = svgEl('marker', { id: `${prefix}-arr-${k}`, viewBox: '0 0 10 10', refX: 8.5, refY: 5, markerWidth: 6, markerHeight: 6, orient: 'auto-start-reverse' });
+    m.appendChild(svgEl('path', { d: 'M 0 1.2 L 9.5 5 L 0 8.8 z', fill: c }));
+    defs.appendChild(m);
+  }
+  svg.appendChild(defs);
+}
+
+function drawPathArrow(svg, opts) {
+  const { x1, y1, x2, y2, stat, colorKey, strokeHex, isFocus, prefix, labelOffset, pathKey, levelTag } = opts;
+  const sig = stat.p < 0.05;
+  const width = Math.max(1.8, Math.min(6.2, 1.5 + Math.abs(stat.beta) * 8.5));
+  const g = svgEl('g', { class: 'path-hit' });
+  if (isFocus) g.appendChild(svgEl('line', { x1, y1, x2, y2, stroke: strokeHex, 'stroke-width': width + 6, 'stroke-opacity': 0.18, 'stroke-linecap': 'round' }));
+  g.appendChild(svgEl('line', { x1, y1, x2, y2, stroke: sig ? strokeHex : '#94a3b8', 'stroke-width': width, 'stroke-dasharray': sig ? 'none' : '6,4', 'marker-end': `url(#${prefix}-arr-${sig ? colorKey : 'muted'})` }));
+
+  const mx = (x1 + x2) / 2 + (labelOffset?.x || 0), my = (y1 + y2) / 2 + (labelOffset?.y || 0);
+  const mainTxt = pathState.metric === 'std' ? `β = ${fmtSign(stat.beta,2)}${sigStars(stat.p)}` : `b = ${fmtSign(stat.b,2)}${sigStars(stat.p)} (${stat.se.toFixed(2)})`;
+  const pillW = pathState.metric === 'std' ? 92 : 132;
+  g.appendChild(svgEl('rect', { x: mx - pillW / 2, y: my - 11, width: pillW, height: 22, rx: 6, fill: isFocus ? (sig ? strokeHex : '#475569') : '#ffffff', stroke: sig ? strokeHex : '#cbd5e1', 'stroke-width': isFocus ? 1.8 : 1.2 }));
+  const txt = svgEl('text', { x: mx, y: my + 4, 'text-anchor': 'middle', fill: isFocus ? '#ffffff' : (sig ? strokeHex : '#64748b'), 'font-size': 11, 'font-weight': 800, 'font-family': 'monospace' });
+  txt.textContent = mainTxt; g.appendChild(txt);
+
+  g.addEventListener('click', () => {
+    pathState.focus = pathKey;
+    document.querySelectorAll('#path-focus-group .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.path === pathKey));
+    renderPathDiagrams();
+  });
+  g.addEventListener('mouseenter', e => showTip(e, `<div class="tt-title">${levelTag}: ${VARS[pathKey].name} → Salute</div><div class="tt-row"><span>b (SE):</span><strong>${fmtSign(stat.b,3)} (${stat.se.toFixed(3)})</strong></div><div class="tt-row"><span>β:</span><strong>${fmtSign(stat.beta,3)}</strong></div><div class="tt-row"><span>Significatività:</span><strong>${fmtP(stat.p)}</strong></div>`));
+  g.addEventListener('mousemove', moveTip); g.addEventListener('mouseleave', hideTip);
+  svg.appendChild(g);
+}
+
+function drawNode(svg, x, y, w, h, label, sub, shape, stroke, fill) {
+  if (shape === 'oval') svg.appendChild(svgEl('ellipse', { cx: x, cy: y, rx: w / 2, ry: h / 2, fill, stroke, 'stroke-width': 2 }));
+  else svg.appendChild(svgEl('rect', { x: x - w / 2, y: y - h / 2, width: w, height: h, rx: 6, fill, stroke, 'stroke-width': 2 }));
+  const t1 = svgEl('text', { x, y: sub ? y - 3 : y + 4, 'text-anchor': 'middle', fill: '#0f172a', 'font-size': 12, 'font-weight': 800 });
+  t1.textContent = label; svg.appendChild(t1);
+  if (sub) {
+    const t2 = svgEl('text', { x, y: y + 12, 'text-anchor': 'middle', fill: '#64748b', 'font-size': 10, 'font-weight': 600 });
+    t2.textContent = sub; svg.appendChild(t2);
+  }
+}
+
+function renderPathDiagrams() {
+  const svgSem = document.getElementById('svg-sem'); svgSem.innerHTML = ''; addArrowDefs(svgSem, 'sem');
+  ['M 72 95 C 24 125, 24 165, 72 195', 'M 72 195 C 24 225, 24 265, 72 295', 'M 72 88 C 6 155, 6 235, 72 302'].forEach(d =>
+    svgSem.appendChild(svgEl('path', { d, fill: 'none', stroke: '#cbd5e1', 'stroke-width': 1.4, 'stroke-dasharray': '3,3' }))
+  );
+  drawNode(svgSem, 138, 90, 130, 46, 'Attività Fisica', 'Osservata (N=319)', 'rect', '#e11d48', '#ffffff');
+  drawNode(svgSem, 138, 195, 130, 46, 'Contatti Sociali', 'Osservata (N=319)', 'rect', '#e11d48', '#ffffff');
+  drawNode(svgSem, 138, 300, 130, 46, 'Sonno', 'Osservata (N=319)', 'rect', '#e11d48', '#ffffff');
+  drawNode(svgSem, 442, 195, 136, 54, 'Salute Percepita', `R² = ${(MODELS.sem.r2*100).toFixed(1)}%`, 'rect', '#e11d48', '#fff1f2');
+  drawPathArrow(svgSem, { x1: 204, y1: 95,  x2: 372, y2: 180, stat: MODELS.sem.paths.pa,  colorKey: 'sem', strokeHex: '#e11d48', isFocus: pathState.focus === 'pa',  prefix: 'sem', labelOffset: { x: 0, y: -14 }, pathKey: 'pa',  levelTag: 'SEM Standard' });
+  drawPathArrow(svgSem, { x1: 204, y1: 195, x2: 372, y2: 195, stat: MODELS.sem.paths.soc, colorKey: 'sem', strokeHex: '#e11d48', isFocus: pathState.focus === 'soc', prefix: 'sem', labelOffset: { x: -4, y: -16 }, pathKey: 'soc', levelTag: 'SEM Standard' });
+  drawPathArrow(svgSem, { x1: 204, y1: 295, x2: 372, y2: 210, stat: MODELS.sem.paths.slp, colorKey: 'sem', strokeHex: '#e11d48', isFocus: pathState.focus === 'slp', prefix: 'sem', labelOffset: { x: 4, y: 16 }, pathKey: 'slp', levelTag: 'SEM Standard' });
+  svgSem.appendChild(svgEl('line', { x1: 442, y1: 122, x2: 442, y2: 165, stroke: '#94a3b8', 'stroke-width': 1.5, 'marker-end': 'url(#sem-arr-muted)' }));
+  const rTxt = svgEl('text', { x: 442, y: 114, 'text-anchor': 'middle', fill: '#64748b', 'font-size': 10.5, 'font-family': 'monospace' });
+  rTxt.textContent = 'e (75.9%)'; svgSem.appendChild(rTxt);
+
+  const isObs = pathState.method === 'obs';
+  const m = isObs ? MODELS.msem_obs : MODELS.msem_ml;
+  const bColorKey = isObs ? 'obs' : 'between', bHex = isObs ? '#4f46e5' : '#0d9488', bFill = isObs ? '#eef2ff' : '#f0fdfa';
+  document.getElementById('msem-card-title').textContent = isObs ? 'B. Decomposizione Osservata (jamovi)' : 'B. SEM Multilivello (ML Latente a 2 Livelli)';
+  document.getElementById('msem-card-title').style.color = isObs ? '#818cf8' : '#14b8a6';
+  document.getElementById('msem-card-badge').className = isObs ? 'badge badge-obs' : 'badge badge-between';
+  document.getElementById('msem-card-badge').textContent = isObs ? 'Medie osservate (N=49) + Centrate' : 'Livello 2 Latente (J=49) + Livello 1';
+  document.getElementById('msem-method-note').innerHTML = isObs
+    ? '<strong>Metodo osservato (jamovi):</strong> Usa le colonne pre-calcolate <span class="mono">*_within</span> e <span class="mono">*_between</span> (rettangoli). Coglie lo stesso fenomeno chiave, con una lieve attenuazione a Livello 2 (R&sup2;<sub>B</sub> = 38,3% vs 47,8%).'
+    : '<strong>Notazione MSEM Latente:</strong> Rettangoli = scarti Within-person (L1); <strong>Ovali = medie latenti Between-person</strong> (L2), corrette per l’errore di campionamento delle medie individuali.';
+
+  const svgM = document.getElementById('svg-msem'); svgM.innerHTML = ''; addArrowDefs(svgM, 'msem');
+  svgM.appendChild(svgEl('rect', { x: 4, y: 4, width: 532, height: 184, rx: 10, fill: '#fffdf5', stroke: '#fde68a', 'stroke-width': 1 }));
+  svgM.appendChild(svgEl('rect', { x: 4, y: 202, width: 532, height: 184, rx: 10, fill: isObs ? '#f7f8ff' : '#f4fdfb', stroke: isObs ? '#c7d2fe' : '#99f6e4', 'stroke-width': 1 }));
+  svgM.appendChild(svgEl('line', { x1: 8, x2: 532, y1: 195, y2: 195, stroke: '#64748b', 'stroke-width': 1.6, 'stroke-dasharray': '6,4' }));
+
+  const wLbl = svgEl('text', { x: 16, y: 22, fill: '#b45309', 'font-size': 11, 'font-weight': 800 });
+  wLbl.textContent = 'LIVELLO WITHIN (Livello 1 · Scarti Settimanali)'; svgM.appendChild(wLbl);
+  const bLbl = svgEl('text', { x: 16, y: 220, fill: bHex, 'font-size': 11, 'font-weight': 800 });
+  bLbl.textContent = isObs ? 'LIVELLO BETWEEN (Livello 2 · Medie Osservate, N = 49)' : 'LIVELLO BETWEEN (Livello 2 · Medie Latenti, J = 49)'; svgM.appendChild(bLbl);
+
+  drawNode(svgM, 118, 56, 128, 32, 'Att. Fisica (W)', '', 'rect', '#d97706', '#ffffff');
+  drawNode(svgM, 118, 104, 128, 32, 'Contatti (W)', '', 'rect', '#d97706', '#ffffff');
+  drawNode(svgM, 118, 152, 128, 32, 'Sonno (W)', '', 'rect', '#d97706', '#ffffff');
+  drawNode(svgM, 444, 104, 134, 46, 'Salute (W)', `R²_W = ${(m.within.r2*100).toFixed(1)}%`, 'rect', '#d97706', '#fffbeb');
+  drawPathArrow(svgM, { x1: 183, y1: 58,  x2: 375, y2: 92,  stat: m.within.paths.pa,  colorKey: 'within', strokeHex: '#d97706', isFocus: pathState.focus === 'pa',  prefix: 'msem', labelOffset: { x: 0, y: -12 }, pathKey: 'pa',  levelTag: 'MSEM Within (L1)' });
+  drawPathArrow(svgM, { x1: 183, y1: 104, x2: 375, y2: 104, stat: m.within.paths.soc, colorKey: 'within', strokeHex: '#d97706', isFocus: pathState.focus === 'soc', prefix: 'msem', labelOffset: { x: -8, y: 1 },  pathKey: 'soc', levelTag: 'MSEM Within (L1)' });
+  drawPathArrow(svgM, { x1: 183, y1: 150, x2: 375, y2: 116, stat: m.within.paths.slp, colorKey: 'within', strokeHex: '#d97706', isFocus: pathState.focus === 'slp', prefix: 'msem', labelOffset: { x: 4, y: 14 },  pathKey: 'slp', levelTag: 'MSEM Within (L1)' });
+
+  const bShape = isObs ? 'rect' : 'oval';
+  drawNode(svgM, 118, 254, 134, 34, 'Att. Fisica (B)', '', bShape, bHex, '#ffffff');
+  drawNode(svgM, 118, 302, 134, 34, 'Contatti (B)', '', bShape, bHex, '#ffffff');
+  drawNode(svgM, 118, 350, 134, 34, 'Sonno (B)', '', bShape, bHex, '#ffffff');
+  drawNode(svgM, 444, 302, 140, 50, 'Salute (B)', `R²_B = ${(m.between.r2*100).toFixed(1)}%`, bShape, bHex, bFill);
+  drawPathArrow(svgM, { x1: 186, y1: 256, x2: 372, y2: 290, stat: m.between.paths.pa,  colorKey: bColorKey, strokeHex: bHex, isFocus: pathState.focus === 'pa',  prefix: 'msem', labelOffset: { x: 0, y: -12 }, pathKey: 'pa',  levelTag: 'MSEM Between (L2)' });
+  drawPathArrow(svgM, { x1: 186, y1: 302, x2: 372, y2: 302, stat: m.between.paths.soc, colorKey: bColorKey, strokeHex: bHex, isFocus: pathState.focus === 'soc', prefix: 'msem', labelOffset: { x: -8, y: 1 },  pathKey: 'soc', levelTag: 'MSEM Between (L2)' });
+  drawPathArrow(svgM, { x1: 186, y1: 348, x2: 372, y2: 314, stat: m.between.paths.slp, colorKey: bColorKey, strokeHex: bHex, isFocus: pathState.focus === 'slp', prefix: 'msem', labelOffset: { x: 4, y: 14 },  pathKey: 'slp', levelTag: 'MSEM Between (L2)' });
+
+  const pk = pathState.focus, sSem = MODELS.sem.paths[pk], sW = m.within.paths[pk], sB = m.between.paths[pk];
+  const stories = {
+    slp: {
+      sem: 'Fa credere che il Sonno aumenti fortemente la Salute Percepita (p < .001), inducendo erroneamente a pensare che dormire di più in una data settimana migliori la salute di quella settimana.',
+      within: '<strong>Si azzera completamente!</strong> Dormire più o meno della <em>propria media abituale</em> in una certa settimana non ha alcun effetto immediato sulla salute percepita.',
+      between: '<strong>L’intero effetto risiede qui!</strong> Le persone che in generale dormono meglio durante il periodo osservato riferiscono una salute percepita mediamente molto più alta.'
+    },
+    pa: {
+      sem: 'Mostra p < .001 con un errore standard artificialmente minuscolo (SE = 0,017), perché l’80% della varianza dell’Attività Fisica è tra persone.',
+      within: '<strong>Tendenza settimanale debole / non significativa.</strong> Allenarsi più del proprio solito in una settimana produce solo un lieve incremento non significativo (p = .08).',
+      between: '<strong>Chiara differenza di tratto e SE corretto.</strong> Chi è abitualmente più attivo si sente più in salute, con un SE Between (0,039) più che doppio rispetto al SEM ingenuo.'
+    },
+    soc: {
+      sem: 'Effetto piccolo e marginale (p = .068); trascinato verso il piccolo effetto Within perché il 76% della varianza dei Contatti Sociali è intra-individuale.',
+      within: '<strong>Effetto settimanale pressoché nullo.</strong> Avere più contatti sociali del proprio solito in una settimana non modifica significativamente la salute percepita.',
+      between: '<strong>Stima più alta ma grande incertezza.</strong> Il basso ICC (0,24) rende rumorose le medie individuali, e l’MSEM latente riflette onestamente questa incertezza con un SE ampio.'
+    }
+  };
+  document.getElementById('path-interp-grid').innerHTML = `
+    <div class="interp-card" style="border-top-color:#e11d48;"><h4 style="color:#f43f5e;">SEM Standard: ${VARS[pk].short} &rarr; Salute</h4><div class="num" style="color:#f43f5e;">b=${fmtSign(sSem.b,3)} (&beta;=${fmtSign(sSem.beta,3)}) · ${fmtP(sSem.p)}</div><div>${stories[pk].sem}</div></div>
+    <div class="interp-card" style="border-top-color:#d97706;"><h4 style="color:#f59e0b;">MSEM Within (Livello 1 · Stato)</h4><div class="num" style="color:#f59e0b;">b<sub>W</sub>=${fmtSign(sW.b,3)} (&beta;<sub>W</sub>=${fmtSign(sW.beta,3)}) · ${fmtP(sW.p)}</div><div>${stories[pk].within}</div></div>
+    <div class="interp-card" style="border-top-color:#0d9488;"><h4 style="color:#14b8a6;">MSEM Between (Livello 2 · Tratto)</h4><div class="num" style="color:#14b8a6;">b<sub>B</sub>=${fmtSign(sB.b,3)} (&beta;<sub>B</sub>=${fmtSign(sB.beta,3)}) · ${fmtP(sB.p)}</div><div>${stories[pk].between}</div></div>`;
+}
+
+// MODULO 3
+let scatState = { pred: 'slp', mode: 'pooled', jitter: true, spotlight: '' };
+function initScatterControls() {
+  const sel = document.getElementById('scat-person');
+  const og1 = document.createElement('optgroup'); og1.label = 'Casi didattici in evidenza';
+  [['P356','P356 (8 sett. · Pendenza Within negativa r = −0,52!)'],['P023','P023 (11 sett. · Pendenza Within negativa r = −0,32)'],['P596','P596 (8 sett. · Media alta, Within r = −0,29)'],['P014','P014 (8 sett. · Pendenza Within positiva r = +0,48)'],['P049','P049 (9 sett. · Pendenza Within negativa r = −0,48)']].forEach(([id, txt]) => {
+    const o = document.createElement('option'); o.value = id; o.textContent = txt; og1.appendChild(o);
+  });
+  sel.appendChild(og1);
+  const og2 = document.createElement('optgroup'); og2.label = 'Tutti i 49 partecipanti';
+  [...PEOPLE].sort((a,b) => a.pid.localeCompare(b.pid)).forEach(p => { const o = document.createElement('option'); o.value = p.pid; o.textContent = `${p.pid} (${p.n} sett.)`; og2.appendChild(o); });
+  sel.appendChild(og2);
+
+  sel.addEventListener('change', () => { scatState.spotlight = sel.value; renderScatter(); });
+  document.getElementById('chk-jitter').addEventListener('change', e => { scatState.jitter = e.target.checked; renderScatter(); });
+  document.querySelectorAll('#scat-pred-group .seg-btn').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('#scat-pred-group .seg-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); scatState.pred = btn.dataset.pred; renderScatter();
+  }));
+  document.querySelectorAll('#scat-mode-group .seg-btn').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('#scat-mode-group .seg-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); scatState.mode = btn.dataset.mode; renderScatter();
+  }));
+}
+
+function olsLine(xs, ys) {
+  const n = xs.length, mx = xs.reduce((a,b)=>a+b,0)/n, my = ys.reduce((a,b)=>a+b,0)/n;
+  let num = 0, den = 0;
+  for (let i = 0; i < n; i++) { num += (xs[i]-mx)*(ys[i]-my); den += (xs[i]-mx)*(xs[i]-mx); }
+  return den < 1e-9 ? null : { b: num / den, a: my - (num / den) * mx };
+}
+
+function renderScatter() {
+  const svg = document.getElementById('svg-scatter'); svg.innerHTML = '';
+  const vx = VARS[scatState.pred], bv = BIVAR[scatState.pred];
+  const W = 680, H = 410, pad = { l: 56, r: 24, t: 22, b: 46 }, pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+  const isWithin = scatState.mode === 'within';
+
+  let xMin, xMax, yMin, yMax, xTicks, yTicks, xLbl, yLbl;
+  if (isWithin) {
+    const xr = scatState.pred === 'pa' ? 4.8 : (scatState.pred === 'slp' ? 2.4 : 1.9);
+    xMin = -xr; xMax = xr; yMin = -1.7; yMax = 1.7;
+    xTicks = scatState.pred === 'pa' ? [-4,-2,0,2,4] : (scatState.pred === 'slp' ? [-2,-1,0,1,2] : [-1.5,-1,-0.5,0,0.5,1,1.5]);
+    yTicks = [-1.5,-1,-0.5,0,0.5,1,1.5];
+    xLbl = `${vx.name} — Scarto Within (xᵢⱼ − x̄ⱼ)`; yLbl = 'Salute — Scarto Within (yᵢⱼ − ȳⱼ)';
+  } else {
+    xMin = vx.min; xMax = vx.max; yMin = 1.6; yMax = 5.4; xTicks = vx.ticks; yTicks = [2,3,4,5];
+    xLbl = scatState.mode === 'between' ? `${vx.name} — Media Individuale (Livello 2)` : `${vx.name} (${vx.unit})`;
+    yLbl = scatState.mode === 'between' ? 'Salute Percepita — Media Individuale (Livello 2)' : 'Salute Percepita (1–5)';
+  }
+
+  const xScale = v => pad.l + ((v - xMin) / (xMax - xMin)) * pw;
+  const yScale = v => pad.t + ph * (1 - (v - yMin) / (yMax - yMin));
+
+  yTicks.forEach(t => {
+    const y = yScale(t);
+    svg.appendChild(svgEl('line', { x1: pad.l, x2: W - pad.r, y1: y, y2: y, stroke: t === 0 && isWithin ? '#94a3b8' : '#e2e8f0', 'stroke-width': t === 0 && isWithin ? 1.5 : 1 }));
+    const lbl = svgEl('text', { x: pad.l - 8, y: y + 4, 'text-anchor': 'end', fill: '#64748b', 'font-size': 11, 'font-family': 'monospace' });
+    lbl.textContent = t; svg.appendChild(lbl);
+  });
+  xTicks.forEach(t => {
+    const x = xScale(t);
+    svg.appendChild(svgEl('line', { x1: x, x2: x, y1: pad.t, y2: H - pad.b, stroke: t === 0 && isWithin ? '#94a3b8' : '#f1f5f9', 'stroke-width': t === 0 && isWithin ? 1.5 : 1 }));
+    const lbl = svgEl('text', { x, y: H - pad.b + 17, 'text-anchor': 'middle', fill: '#64748b', 'font-size': 11, 'font-family': 'monospace' });
+    lbl.textContent = t; svg.appendChild(lbl);
+  });
+  const xt = svgEl('text', { x: pad.l + pw / 2, y: H - 8, 'text-anchor': 'middle', fill: '#334155', 'font-size': 12, 'font-weight': 700 }); xt.textContent = xLbl; svg.appendChild(xt);
+  const yt = svgEl('text', { transform: `translate(15, ${pad.t + ph / 2}) rotate(-90)`, 'text-anchor': 'middle', fill: '#334155', 'font-size': 12, 'font-weight': 700 }); yt.textContent = yLbl; svg.appendChild(yt);
+
+  const defs = svgEl('defs'), cp = svgEl('clipPath', { id: 'scat-clip' });
+  cp.appendChild(svgEl('rect', { x: pad.l, y: pad.t, width: pw, height: ph })); defs.appendChild(cp); svg.appendChild(defs);
+  const plotG = svgEl('g', { 'clip-path': 'url(#scat-clip)' }); svg.appendChild(plotG);
+
+  const jAmpX = scatState.jitter ? (scatState.pred === 'pa' ? 0.55 : (scatState.pred === 'slp' ? 0.28 : 0.22)) : 0;
+  const jAmpY = scatState.jitter ? 0.24 : 0;
+  const titleEl = document.getElementById('scat-title'), badgeEl = document.getElementById('scat-stat-badge');
+
+  if (scatState.mode === 'pooled') {
+    titleEl.textContent = `1. SEM Standard: ${vx.name} → Salute (Aggregato N = 319)`;
+    badgeEl.className = 'badge badge-sem'; badgeEl.textContent = `r = ${fmtSign(bv.pooled.r,3)}, b = ${fmtSign(bv.pooled.b,3)}, p ${bv.pooled.p}`;
+    ROWS.forEach(r => {
+      const isSpot = scatState.spotlight && r.pid === scatState.spotlight, dim = scatState.spotlight && !isSpot;
+      const c = svgEl('circle', { cx: xScale(r[vx.key] + (r.jx/0.28)*jAmpX), cy: yScale(r.h + (r.jy/0.24)*jAmpY), r: isSpot ? 5.8 : 4, fill: isSpot ? '#0f172a' : '#e11d48', 'fill-opacity': dim ? 0.14 : (isSpot ? 0.92 : 0.44), stroke: isSpot ? '#fff' : 'none', 'stroke-width': 1.4, style: 'cursor:pointer;' });
+      c.addEventListener('mouseenter', e => showTip(e, `<div class="tt-title">${r.pid} · Settimana ${r.week}</div><div class="tt-row"><span>${vx.short}:</span><strong>${r[vx.key]}</strong></div><div class="tt-row"><span>Salute:</span><strong>${r.h}</strong></div>`));
+      c.addEventListener('mousemove', moveTip); c.addEventListener('mouseleave', hideTip);
+      plotG.appendChild(c);
+    });
+    plotG.appendChild(svgEl('line', { x1: xScale(xMin), y1: yScale(bv.pooled.a + bv.pooled.b * xMin), x2: xScale(xMax), y2: yScale(bv.pooled.a + bv.pooled.b * xMax), stroke: '#e11d48', 'stroke-width': 3.5 }));
+  } else if (scatState.mode === 'between') {
+    titleEl.textContent = `2. MSEM Between-Person: 49 Medie Individuali (Livello 2)`;
+    badgeEl.className = 'badge badge-between'; badgeEl.textContent = `r_oss = ${fmtSign(bv.between.r,3)} · r_latente = ${fmtSign(bv.between.rLat,3)}`;
+    plotG.appendChild(svgEl('line', { x1: xScale(xMin), y1: yScale(bv.between.a + bv.between.b * xMin), x2: xScale(xMax), y2: yScale(bv.between.a + bv.between.b * xMax), stroke: '#0d9488', 'stroke-width': 3.4 }));
+    plotG.appendChild(svgEl('line', { x1: xScale(xMin), y1: yScale(VARS.h.mean + bv.between.bLat * (xMin - vx.mean)), x2: xScale(xMax), y2: yScale(VARS.h.mean + bv.between.bLat * (xMax - vx.mean)), stroke: '#0f766e', 'stroke-width': 2.2, 'stroke-dasharray': '7,4' }));
+    PEOPLE.forEach(p => {
+      const isSpot = scatState.spotlight && p.pid === scatState.spotlight, dim = scatState.spotlight && !isSpot, rad = 4.2 + Math.sqrt(p.n) * 1.4;
+      const c = svgEl('circle', { cx: xScale(p[vx.bKey]), cy: yScale(p.hb), r: isSpot ? rad + 2.5 : rad, fill: isSpot ? '#0f172a' : '#0d9488', 'fill-opacity': dim ? 0.2 : 0.78, stroke: '#fff', 'stroke-width': isSpot ? 2.4 : 1.3, style: 'cursor:pointer;' });
+      c.addEventListener('mouseenter', e => showTip(e, `<div class="tt-title">${p.pid} (${p.n} settimane)</div><div class="tt-row"><span>Media ${vx.short}:</span><strong>${p[vx.bKey].toFixed(2)}</strong></div><div class="tt-row"><span>Media Salute:</span><strong>${p.hb.toFixed(2)}</strong></div>`));
+      c.addEventListener('mousemove', moveTip); c.addEventListener('mouseleave', hideTip);
+      c.addEventListener('click', () => { scatState.spotlight = p.pid === scatState.spotlight ? '' : p.pid; document.getElementById('scat-person').value = scatState.spotlight; renderScatter(); });
+      plotG.appendChild(c);
+    });
+  } else if (scatState.mode === 'within') {
+    titleEl.textContent = `3. MSEM Within-Person: Scarti Centrati sulla Persona (Livello 1)`;
+    badgeEl.className = 'badge badge-within'; badgeEl.textContent = `r_W = ${fmtSign(bv.within.r,3)}, b_W = ${fmtSign(bv.within.b,3)}, p = ${bv.within.p}`;
+    ROWS.forEach(r => {
+      const isSpot = scatState.spotlight && r.pid === scatState.spotlight, dim = scatState.spotlight && !isSpot;
+      const c = svgEl('circle', { cx: xScale(r[vx.wKey] + (r.jx/0.28)*(jAmpX*0.45)), cy: yScale(r.hw + (r.jy/0.24)*(jAmpY*0.45)), r: isSpot ? 5.6 : 3.9, fill: isSpot ? '#0f172a' : '#d97706', 'fill-opacity': dim ? 0.14 : (isSpot ? 0.92 : 0.5), stroke: isSpot ? '#fff' : 'none', 'stroke-width': 1.4, style: 'cursor:pointer;' });
+      c.addEventListener('mouseenter', e => showTip(e, `<div class="tt-title">${r.pid} · Settimana ${r.week} (Centrato)</div><div class="tt-row"><span>Scarto ${vx.short}:</span><strong>${fmtSign(r[vx.wKey],2)}</strong></div><div class="tt-row"><span>Scarto Salute:</span><strong>${fmtSign(r.hw,2)}</strong></div>`));
+      c.addEventListener('mousemove', moveTip); c.addEventListener('mouseleave', hideTip);
+      plotG.appendChild(c);
+    });
+    if (scatState.spotlight) {
+      const sp = PEOPLE_MAP.get(scatState.spotlight), fit = olsLine(sp.rows.map(r => r[vx.wKey]), sp.rows.map(r => r.hw));
+      if (fit) {
+        const xs = sp.rows.map(r => r[vx.wKey]), mn = Math.min(...xs), mx = Math.max(...xs);
+        plotG.appendChild(svgEl('line', { x1: xScale(mn), y1: yScale(fit.a + fit.b * mn), x2: xScale(mx), y2: yScale(fit.a + fit.b * mx), stroke: '#0f172a', 'stroke-width': 3, 'stroke-dasharray': '5,3' }));
+      }
+    }
+    plotG.appendChild(svgEl('line', { x1: xScale(xMin), y1: yScale(bv.within.b * xMin), x2: xScale(xMax), y2: yScale(bv.within.b * xMax), stroke: '#d97706', 'stroke-width': 3.6 }));
+  } else {
+    titleEl.textContent = `4. Sovrapposizione Multilivello: Between (Verde-acqua) + Within individuali (Ambra)`;
+    badgeEl.className = 'badge badge-obs'; badgeEl.textContent = `Between b=${fmtSign(bv.between.b,2)} vs Within b=${fmtSign(bv.within.b,2)}`;
+    plotG.appendChild(svgEl('line', { x1: xScale(xMin), y1: yScale(bv.between.a + bv.between.b * xMin), x2: xScale(xMax), y2: yScale(bv.between.a + bv.between.b * xMax), stroke: '#0d9488', 'stroke-width': 3.6 }));
+    PEOPLE.forEach(p => {
+      const isSpot = scatState.spotlight && p.pid === scatState.spotlight, dim = scatState.spotlight && !isSpot;
+      const xs = p.rows.map(r => r[vx.key]), ys = p.rows.map(r => r.h), fit = olsLine(xs, ys);
+      if (fit && p.n >= 4) {
+        const mn = Math.min(...xs), mx = Math.max(...xs);
+        const seg = svgEl('line', { x1: xScale(mn), y1: yScale(fit.a + fit.b * mn), x2: xScale(mx), y2: yScale(fit.a + fit.b * mx), stroke: isSpot ? '#0f172a' : '#d97706', 'stroke-width': isSpot ? 3.8 : 2, 'stroke-opacity': dim ? 0.16 : (isSpot ? 1 : 0.78), 'stroke-linecap': 'round', style: 'cursor:pointer;' });
+        seg.addEventListener('mouseenter', e => showTip(e, `<div class="tt-title">${p.pid} (Pendenza Within · ${p.n} sett.)</div><div class="tt-row"><span>Media Individuale:</span><strong>(${p[vx.bKey].toFixed(2)}, ${p.hb.toFixed(2)})</strong></div><div class="tt-row"><span>Pendenza Within b:</span><strong style="color:#fcd34d;">${fmtSign(fit.b,2)}</strong></div>`));
+        seg.addEventListener('mousemove', moveTip); seg.addEventListener('mouseleave', hideTip);
+        plotG.appendChild(seg);
+      }
+      const c = svgEl('circle', { cx: xScale(p[vx.bKey]), cy: yScale(p.hb), r: isSpot ? 6.2 : 4.1, fill: isSpot ? '#0f172a' : '#0d9488', 'fill-opacity': dim ? 0.2 : 0.9, stroke: '#fff', 'stroke-width': 1.2, style: 'cursor:pointer;' });
+      c.addEventListener('click', () => { scatState.spotlight = p.pid === scatState.spotlight ? '' : p.pid; document.getElementById('scat-person').value = scatState.spotlight; renderScatter(); });
+      plotG.appendChild(c);
+    });
+  }
+
+  const copy = {
+    pooled: `<div class="panel-title"><span style="color:#f43f5e;">Vista 1: SEM Aggregato</span></div><p style="font-size:13px;margin:0;color:var(--muted-foreground);">Tutte le 319 righe sono trattate come punti indipendenti con un'unica retta rossa (<strong>r = ${fmtSign(bv.pooled.r,3)}</strong>). È impossibile separare tratti e fluttuazioni settimanali.</p>`,
+    between: `<div class="panel-title"><span style="color:#14b8a6;">Vista 2: Between-Person (L2)</span></div><p style="font-size:13px;margin:0;color:var(--muted-foreground);">Ogni persona collassa in 1 bolla verde-acqua (dimensione proporzionale alle settimane). Linea continua = medie osservate (<strong>r = ${fmtSign(bv.between.r,3)}</strong>); tratteggiata = MSEM latente (<strong>r = ${fmtSign(bv.between.rLat,3)}</strong>).</p>`,
+    within: `<div class="panel-title"><span style="color:#f59e0b;">Vista 3: Within-Person (L1)</span></div><p style="font-size:13px;margin:0;color:var(--muted-foreground);">Sottraiamo la media di ciascun partecipante, centrando tutte le 49 persone in (0, 0). Guarda la retta ambra: <strong>r<sub>W</sub> = ${fmtSign(bv.within.r,3)} (p = ${bv.within.p})</strong>!</p>`,
+    overlay: `<div class="panel-title"><span style="color:#818cf8;">Vista 4: Entrambi i Livelli Insieme</span></div><p style="font-size:13px;margin:0;color:var(--muted-foreground);">Retta verde-acqua = pendenza Between attraverso i centroidi; segmenti ambra = pendenze settimanali Within dei singoli partecipanti.</p>`
+  };
+  document.getElementById('scat-explain-panel').innerHTML = copy[scatState.mode];
+  document.getElementById('scat-mini-table').innerHTML = `
+    <div style="display:grid;gap:6px;font-size:12.5px;">
+      <div style="display:flex;justify-content:space-between;padding:6px 9px;border-radius:7px;background:rgba(225,29,72,0.12);color:#f43f5e;font-weight:700;"><span>SEM Standard (Aggregato)</span><span class="mono">r=${fmtSign(bv.pooled.r,3)} · b=${fmtSign(bv.pooled.b,3)}</span></div>
+      <div style="display:flex;justify-content:space-between;padding:6px 9px;border-radius:7px;background:rgba(13,148,136,0.14);color:#14b8a6;font-weight:700;"><span>MSEM Between (Latente)</span><span class="mono">r=${fmtSign(bv.between.rLat,3)} · b=${fmtSign(bv.between.bLat,3)}</span></div>
+      <div style="display:flex;justify-content:space-between;padding:6px 9px;border-radius:7px;background:rgba(217,119,6,0.14);color:#f59e0b;font-weight:700;"><span>MSEM Within (Livello 1)</span><span class="mono">r=${fmtSign(bv.within.r,3)} · b=${fmtSign(bv.within.b,3)}</span></div>
+    </div>`;
+}
+
+// MODULO 4
+let forestScale = 'std';
+function initForestControls() {
+  document.querySelectorAll('#forest-scale-group .seg-btn').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('#forest-scale-group .seg-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); forestScale = btn.dataset.scale; renderForest();
+  }));
+}
+
+function renderForest() {
+  const svg = document.getElementById('svg-forest'); svg.innerHTML = '';
+  const W = 680, H = 400, pad = { l: 184, r: 26, t: 30, b: 36 }, pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+  const isStd = forestScale === 'std', xMin = -0.25, xMax = isStd ? 0.90 : 1.05;
+  const ticks = isStd ? [-0.2,0,0.2,0.4,0.6,0.8] : [-0.2,0,0.2,0.4,0.6,0.8,1.0];
+  const xScale = v => pad.l + ((v - xMin) / (xMax - xMin)) * pw;
+
+  ticks.forEach(t => {
+    const x = xScale(t);
+    svg.appendChild(svgEl('line', { x1: x, x2: x, y1: pad.t - 6, y2: H - pad.b, stroke: t === 0 ? '#0f172a' : '#e2e8f0', 'stroke-width': t === 0 ? 1.8 : 1, 'stroke-dasharray': t === 0 ? '4,3' : 'none' }));
+    const lbl = svgEl('text', { x, y: H - pad.b + 16, 'text-anchor': 'middle', fill: '#64748b', 'font-size': 11, 'font-family': 'monospace' });
+    lbl.textContent = t.toFixed(1); svg.appendChild(lbl);
+  });
+  const zl = svgEl('text', { x: xScale(0), y: pad.t - 11, 'text-anchor': 'middle', fill: '#0f172a', 'font-size': 10.5, 'font-weight': 800 }); zl.textContent = 'Effetto Nullo (0)'; svg.appendChild(zl);
+
+  const groups = [{ key: 'slp', label: 'Sonno → Salute' }, { key: 'pa', label: 'Attività Fisica → Salute' }, { key: 'soc', label: 'Contatti Sociali → Salute' }];
+  const series = [
+    { name: 'SEM Standard (Ingenuo)',     color: '#e11d48', get: k => MODELS.sem.paths[k] },
+    { name: 'MSEM Within (Livello 1)',    color: '#d97706', get: k => MODELS.msem_ml.within.paths[k] },
+    { name: 'MSEM Between (Latente)',     color: '#0d9488', get: k => MODELS.msem_ml.between.paths[k] },
+    { name: 'Between Osservato (jamovi)', color: '#4f46e5', get: k => MODELS.msem_obs.between.paths[k] }
+  ];
+  const groupH = ph / groups.length;
+  groups.forEach((g, gi) => {
+    const gy = pad.t + gi * groupH;
+    if (gi > 0) svg.appendChild(svgEl('line', { x1: 8, x2: W - pad.r, y1: gy - 3, y2: gy - 3, stroke: '#e2e8f0', 'stroke-width': 1 }));
+    const gl = svgEl('text', { x: 10, y: gy + 15, fill: '#0f172a', 'font-size': 12.5, 'font-weight': 800 }); gl.textContent = g.label; svg.appendChild(gl);
+    series.forEach((s, si) => {
+      const y = gy + 34 + si * 19, st = s.get(g.key), est = isStd ? st.beta : st.b, se = isStd ? st.betaSe : st.se;
+      const lo = est - 1.96 * se, hi = est + 1.96 * se;
+      const sl = svgEl('text', { x: pad.l - 10, y: y + 3.5, 'text-anchor': 'end', fill: s.color, 'font-size': 10.5, 'font-weight': 700 }); sl.textContent = s.name; svg.appendChild(sl);
+      const xLo = Math.max(pad.l, xScale(lo)), xHi = Math.min(W - pad.r, xScale(hi));
+      svg.appendChild(svgEl('line', { x1: xLo, x2: xHi, y1: y, y2: y, stroke: s.color, 'stroke-width': 2.6, 'stroke-linecap': 'round' }));
+      svg.appendChild(svgEl('line', { x1: xLo, x2: xLo, y1: y - 4, y2: y + 4, stroke: s.color, 'stroke-width': 2 }));
+      svg.appendChild(svgEl('line', { x1: xHi, x2: xHi, y1: y - 4, y2: y + 4, stroke: s.color, 'stroke-width': 2 }));
+      const dot = svgEl('circle', { cx: xScale(est), cy: y, r: 4.5, fill: s.color, stroke: '#fff', 'stroke-width': 1.5, style: 'cursor:pointer;' });
+      dot.addEventListener('mouseenter', e => showTip(e, `<div class="tt-title">${g.label} · ${s.name}</div><div class="tt-row"><span>${isStd ? 'β' : 'b'}:</span><strong>${fmtSign(est,3)}</strong></div><div class="tt-row"><span>SE:</span><strong>${se.toFixed(3)}</strong></div><div class="tt-row"><span>IC 95%:</span><strong>[${fmtSign(lo,3)}, ${fmtSign(hi,3)}]</strong></div><div class="tt-row"><span>p:</span><strong>${fmtP(st.p)}</strong></div>`));
+      dot.addEventListener('mousemove', moveTip); dot.addEventListener('mouseleave', hideTip);
+      svg.appendChild(dot);
+    });
+  });
+  const ax = svgEl('text', { x: pad.l + pw / 2, y: H - 4, 'text-anchor': 'middle', fill: '#475569', 'font-size': 11.5, 'font-weight': 700 });
+  ax.textContent = isStd ? 'Coefficiente Standardizzato (β) con IC al 95%' : 'Coefficiente Non Standardizzato (b) con IC al 95%'; svg.appendChild(ax);
+}
+
+function renderR2() {
+  const svg = document.getElementById('svg-r2'); svg.innerHTML = '';
+  const bars = [
+    { label: 'SEM Standard (Aggregato)',   val: 24.1, color: '#e11d48', sub: 'Miscela ambigua' },
+    { label: 'MSEM Within (Livello 1)',    val: 1.6,  color: '#d97706', sub: 'Varianza settimanale' },
+    { label: 'Between Osservato (jamovi)', val: 38.3, color: '#4f46e5', sub: 'Attenuato dal rumore' },
+    { label: 'MSEM Between (ML Latente)',  val: 47.8, color: '#0d9488', sub: 'Varianza di tratto reale' }
+  ];
+  const padL = 172, barW = 420 - padL - 54, maxV = 55;
+  bars.forEach((b, i) => {
+    const y = 14 + i * 48;
+    const t1 = svgEl('text', { x: padL - 10, y: y + 13, 'text-anchor': 'end', fill: '#0f172a', 'font-size': 11.2, 'font-weight': 700 }); t1.textContent = b.label; svg.appendChild(t1);
+    const t2 = svgEl('text', { x: padL - 10, y: y + 26, 'text-anchor': 'end', fill: '#64748b', 'font-size': 10 }); t2.textContent = b.sub; svg.appendChild(t2);
+    svg.appendChild(svgEl('rect', { x: padL, y: y + 3, width: barW, height: 22, rx: 6, fill: '#f1f5f9' }));
+    const fw = Math.max(6, (b.val / maxV) * barW);
+    svg.appendChild(svgEl('rect', { x: padL, y: y + 3, width: fw, height: 22, rx: 6, fill: b.color }));
+    const tv = svgEl('text', { x: padL + fw + 7, y: y + 18, fill: b.color, 'font-size': 12.5, 'font-weight': 800, 'font-family': 'monospace' }); tv.textContent = b.val.toFixed(1) + '%'; svg.appendChild(tv);
+  });
+}
+
+// MODULO 5
+const QUIZ_ITEMS = [
+  { q: '1. Il SEM standard trova Sonno → Salute b = +0,302 (p < .001). Uno studente scrive: "Se questa settimana dormi più del solito, ti sentirai più in salute questa settimana." Qual è l’errore?',
+    opts: [
+      { txt: 'Nessun errore: p < .001 dimostra un forte effetto settimanale intra-individuale.', ok: false },
+      { txt: 'Fallacia ecologica / cross-level: l’effetto è puramente Between-person (b_B = +0,455), mentre l’effetto Within settimanale è nullo (b_W = −0,013, p = .78).', ok: true },
+      { txt: 'Il campione di 319 righe è troppo piccolo per un SEM standard.', ok: false }
+    ],
+    fb: 'Esatto! Dedurre un cambiamento intra-individuale (Within) da una relazione tra persone o aggregata (Between/Pooled) è la classica Fallacia Ecologica o Cross-Level.' },
+  { q: '2. L’Attività Fisica ha un ICC pari a 0,797. Che cosa significa?',
+    opts: [
+      { txt: 'Il 79,7% della varianza è dovuto a differenze stabili tra persone e solo il 20,3% a oscillazioni settimanali nella stessa persona.', ok: true },
+      { txt: 'L’Attività Fisica spiega il 79,7% della Salute Percepita.', ok: false },
+      { txt: 'Il 79,7% dei partecipanti ha fatto attività fisica ogni settimana.', ok: false }
+    ],
+    fb: 'Corretto! Un ICC così alto viola gravemente l’assunzione di indipendenza del SEM (DEFF = 5,39 → 319 righe equivalgono a circa 59 persone indipendenti).' },
+  { q: '3. Perché nell’MSEM Latente l’effetto Between del Sonno (β = .558, R² = 47,8%) è più forte della regressione sulle medie osservate in jamovi (β = .480, R² = 38,3%)?',
+    opts: [
+      { txt: 'Perché l’MSEM Latente elimina automaticamente gli outlier.', ok: false },
+      { txt: 'Le medie individuali calcolate su 3–12 settimane contengono rumore di campionamento che attenua le pendenze; l’MSEM Latente corregge questa inaffidabilità.', ok: true },
+      { txt: 'Perché l’MSEM Latente ignora la varianza Within-person.', ok: false }
+    ],
+    fb: 'Perfetto! È il risultato chiave di Lüdtke et al. (2008): modellare le medie di cluster come variabili latenti rimuove il bias di attenuazione.' }
+];
+function renderQuiz() {
+  const c = document.getElementById('quiz-container'); c.innerHTML = '';
+  QUIZ_ITEMS.forEach(item => {
+    const card = document.createElement('div'); card.className = 'quiz-card';
+    card.innerHTML = `<div class="quiz-q">${item.q}</div>`;
+    const opts = document.createElement('div'); opts.className = 'quiz-opts';
+    const fb = document.createElement('div'); fb.className = 'quiz-fb'; fb.textContent = item.fb;
+    item.opts.forEach(o => {
+      const btn = document.createElement('button'); btn.className = 'quiz-opt'; btn.textContent = o.txt;
+      btn.addEventListener('click', () => {
+        opts.querySelectorAll('.quiz-opt').forEach(b => b.classList.remove('correct', 'wrong'));
+        btn.classList.add(o.ok ? 'correct' : 'wrong'); fb.classList.add('show'); fb.style.borderLeftColor = o.ok ? '#10b981' : '#e11d48';
+      });
+      opts.appendChild(btn);
+    });
+    card.appendChild(opts); card.appendChild(fb); c.appendChild(card);
+  });
+}
+
+initNestingControls(); renderIccBars(); renderNesting(); renderInspector();
+initPathControls(); renderPathDiagrams();
+initScatterControls(); renderScatter();
+initForestControls(); renderForest(); renderR2();
+renderQuiz();
+</script>
+</body>
+</html>

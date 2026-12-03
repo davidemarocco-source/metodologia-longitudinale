@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+
+<html lang="it"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="#213b50" name="theme-color"/><title>Capitolo 0 · Richiami di regressione e analisi fattoriale esplorativa</title><link href="style.css" rel="stylesheet"/><style>figure svg{width:100%;height:auto;max-width:660px;display:block;margin:auto} .mini .chart{max-height:280px} .legend{display:flex;flex-wrap:wrap;gap:12px} .legend i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:2px} .chapter-section h3{scroll-margin-top:100px} .mini .control label{display:flex;justify-content:space-between;gap:8px} @media print{.mini .chart{max-height:45mm!important}.mini:not(.print-hide){break-inside:avoid!important;padding:7pt!important}.mini .metric-grid .metric{padding:4pt!important}.mini p{font-size:9.6pt!important}.figure svg{max-height:65mm}.sheet-body math[display=block]{font-size:10pt}.tablewrap{break-inside:auto}}</style><style>@media print{#verifica .question{margin:4pt 0!important;padding:5pt!important} #verifica .choice{padding:1pt 4pt!important;margin:1pt 0!important} #verifica .feedback{padding:4pt!important;margin:3pt 0!important} #verifica .feedback p{margin:2pt 0!important} #riferimenti p{font-size:10pt!important;line-height:1.35!important;margin:0 0 4pt!important}}</style></head><body data-chapter="0"><header class="masthead"><a class="brand" href="#inizio"><span aria-hidden="true" class="brandmark">M</span><span>Metodologia longitudinale<br/><small style="color:#c3d6e0">Prof. Davide Marocco - Università degli studi di Napoli Federico II</small></span></a><div class="mast-actions"><button aria-controls="sidebar" aria-expanded="false" class="ghost menu-toggle" id="menu-toggle">Indice</button><button aria-pressed="false" class="ghost" id="theme">Scuro</button></div></header><div class="layout"><aside class="sidebar" id="sidebar"><div class="side-header">MANUALE DIGITALE · 00 / 10</div><div class="side-title">Richiami di regressione e analisi fattoriale esplorativa</div><nav aria-label="Indice del capitolo" class="side-links"><a href="#overview">Overview</a><a href="#covarianze">0.1. Dalle differenze
+alle relazioni</a><a href="#regressione">0.2. La regressione lineare
+semplice</a><a href="#multipla">0.3. Regressione
+multipla, coefficienti e inferenza</a><a href="#efa">0.4.
+L’analisi fattoriale esplorativa: dagli item ai fattori</a><a href="#estrazione">0.5. Come si conduce e
+si interpreta una EFA</a><a href="#qualita-reg">0.6. Valutare una regressione: dal coefficiente al
+modello</a><a href="#qualita-efa">0.7. Valutare una EFA: una struttura plausibile non
+basta</a><a href="#articolo">0.8. Anatomia di un articolo: adattare una scala in
+italiano</a><a href="#griglia">0.9. Griglia di lettura operativa</a><a href="#verifica">0.10. Autovalutazione</a><a href="#laboratorio">0.11. Esercitazione facoltativa</a><a href="#schede">Schede di approfondimento</a><a href="#riferimenti">Riferimenti e letture consigliate</a><a href="#materiali">Materiali scaricabili</a></nav><hr/><a class="download" download="" href="materiali/Capitolo_0_Regressione_EFA.pdf">↓ Scarica la dispensa PDF</a><span class="small">Unità autonoma · capitoli 0–9 disponibili nel sito.</span></aside><main class="main" id="inizio"><div class="hero"><span class="eyebrow">Unità 00 · Fondamenti</span><h1>Richiami di regressione e analisi fattoriale esplorativa</h1><p class="subtitle">Dalla relazione fra punteggi alla rappresentazione dei costrutti psicologici</p><div class="hero-actions"><a class="button" href="#overview">Inizia la lettura</a><a class="secondary" download="" href="materiali/Capitolo_0_Regressione_EFA.pdf">↓ Dispensa PDF</a></div><div class="pathway four-path"><a href="#overview"><strong>01 · Orientarsi</strong>Domande e concetti</a><a href="#covarianze"><strong>02 · Comprendere</strong>Testo, esempi e simulatori</a><a href="#articolo"><strong>03 · Valutare</strong>Lettura critica</a><a href="#schede"><strong>04 · Approfondire</strong>8 schede formali</a></div><div class="chapter-nav hosting-nav"><a href="index.html">Indice del manuale</a><a href="capitolo1.html">Capitolo 1 →</a></div></div><section class="chapter-section" id="overview"><span class="eyebrow section-tag">Livello 1 · Orientarsi</span><h2>Overview | Livello 1</h2><p>In psicologia osserviamo risposte a item, punteggi di test,
+comportamenti e giudizi. Le nostre teorie, però, riguardano spesso
+costrutti che non possiamo osservare direttamente: stress, ruminazione,
+depressione, benessere. Per passare dai dati alle teorie abbiamo bisogno
+di modelli statistici. Due famiglie di modelli sono particolarmente
+importanti per comprendere i SEM: la regressione e l’analisi
+fattoriale.</p><p>La <strong>regressione</strong> descrive come il valore atteso di una
+variabile cambia in funzione di una o più altre variabili. Se le persone
+più stressate tendono a ruminare di più, possiamo stimare quanto
+differisce il punteggio atteso di ruminazione per una differenza di un
+punto nello stress. Non abbiamo necessariamente dimostrato che lo stress
+causi la ruminazione.</p><p>L’<strong>analisi fattoriale esplorativa (EFA)</strong> affronta una
+domanda diversa. Se più item sono correlati, possiamo cercare una
+struttura di fattori comuni che renda conto di tali associazioni. Per
+esempio, tre item potrebbero riflettere prevalentemente lo stress e
+altri tre la ruminazione. La struttura emerge dall’analisi delle
+covarianze, ma la sua interpretazione richiede una teoria
+psicologica.</p><div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th><strong>Domanda</strong></th>
+<th><strong>Strumento</strong></th>
+<th><strong>Oggetto
+dell’interpretazione</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Come varia Y al variare di X?</td>
+<td>Regressione</td>
+<td>Coefficiente di regressione</td>
+</tr>
+<tr class="even">
+<td>Che cosa hanno in comune più
+indicatori?</td>
+<td>EFA</td>
+<td>Fattori e saturazioni</td>
+</tr>
+<tr class="odd">
+<td>Come si collegano misura e relazioni?</td>
+<td>SEM (cap. 2)</td>
+<td>Modello di misura e modello
+strutturale</td>
+</tr>
+</tbody>
+</table></div><p><strong>Un’idea da conservare.</strong> In entrambi i casi studiamo
+una struttura di variabilità: quali differenze osserviamo, quali
+relazioni riesce a rappresentare il modello e quale parte resta non
+spiegata. Nei dati trasversali con una riga per persona, queste
+relazioni descrivono soprattutto differenze tra persone; non descrivono
+automaticamente le fluttuazioni della stessa persona nel tempo.</p><h3 id="come-leggere-il-capitolo">Come leggere il capitolo</h3><p>Il testo principale riprende i concetti utili per i capitoli successivi. Le sezioni sulla qualità e la lettura critica possono essere affrontate dopo gli esempi; le <a href="#schede">schede 0.A–0.H</a> sono facoltative. Gli esempi teorici sono distinti dai risultati empirici, sempre attribuiti alla fonte.</p><p class="recall">Percorso successivo: <a class="xref" href="capitolo1.html#path">capitolo 1: sistemi di path</a>; <a class="xref" href="capitolo2.html#overview">capitolo 2: CFA e SEM</a>.</p></section><section class="chapter-section" id="covarianze"><span class="eyebrow section-tag">Livello 2 · Comprendere</span><h2>0.1. Dalle differenze
+alle relazioni | Livello 2</h2><p>Immaginiamo di misurare lo stress e la ruminazione in cinque persone.
+Per ciascuna persona
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+osserviamo due punteggi,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>i</mi></msub><annotation encoding="application/x-tex">X_{i}</annotation></semantics></math>
+e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Y</mi><mi>i</mi></msub><annotation encoding="application/x-tex">Y_{i}</annotation></semantics></math>.
+La prima cosa da chiedersi non è quale tecnica utilizzare, ma quali
+differenze contengano i dati e come si associno fra loro.</p><div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th><strong>Persona</strong></th>
+<th><strong>Stress (X)</strong></th>
+<th><strong>Ruminazione (Y)</strong></th>
+<th><strong>X − media X</strong></th>
+<th><strong>Y − media Y</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>1</td>
+<td>2</td>
+<td>−2</td>
+<td>−2</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>2</td>
+<td>4</td>
+<td>−1</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>3</td>
+<td>3</td>
+<td>0</td>
+<td>−1</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>4</td>
+<td>5</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>5</td>
+<td>6</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>Media</td>
+<td>3</td>
+<td>4</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div><p><em>Tabella 0.1. Cinque coppie di punteggi; le ultime due colonne
+riportano gli scarti dalle rispettive medie campionarie.</em></p><p>La <strong>varianza</strong> descrive quanto i punteggi di una
+variabile si disperdono intorno alla propria media. Si calcola sommando
+i quadrati degli scarti dalla media e, nella consueta stima campionaria,
+dividendo per
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n - 1</annotation></semantics></math>.
+La deviazione standard è la radice quadrata della varianza e ha la
+stessa unità di misura dei punteggi.</p><p>La <strong>covarianza</strong> esprime invece la tendenza di due
+variabili a variare insieme. Se una persona ha uno stress superiore alla
+media e anche una ruminazione superiore alla media, il prodotto dei due
+scarti è positivo. Se gli scarti hanno segno opposto, il prodotto è
+negativo. Nell’esempio la somma dei prodotti è 9: la covarianza
+campionaria è quindi 9/4 = 2,25.</p><p>Poiché la covarianza dipende dalle unità di misura, spesso la
+esprimiamo in forma standardizzata: la correlazione di Pearson
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+divide la covarianza per il prodotto delle due deviazioni standard. Qui
+entrambe le varianze sono 2,50 e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>90</mn></mrow><annotation encoding="application/x-tex">r = 0,90</annotation></semantics></math>.
+La relazione lineare è positiva, ma non perfetta: B e C, per esempio,
+non rispettano lo stesso ordinamento nelle due variabili.</p><div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th><strong>Matrice di
+covarianza</strong></th>
+<th><strong>Stress</strong></th>
+<th><strong>Ruminazione</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Stress</td>
+<td>2,50</td>
+<td>2,25</td>
+</tr>
+<tr class="even">
+<td>Ruminazione</td>
+<td>2,25</td>
+<td>2,50</td>
+</tr>
+</tbody>
+</table></div><div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th><strong>Matrice di
+correlazione</strong></th>
+<th><strong>Stress</strong></th>
+<th><strong>Ruminazione</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Stress</td>
+<td>1,00</td>
+<td>0,90</td>
+</tr>
+<tr class="even">
+<td>Ruminazione</td>
+<td>0,90</td>
+<td>1,00</td>
+</tr>
+</tbody>
+</table></div><p>Le matrici sono simmetriche: sulla diagonale compaiono le varianze (o
+1 nelle correlazioni); fuori diagonale, le relazioni fra coppie di
+variabili. Questa rappresentazione è fondamentale per EFA, CFA e SEM: il
+modello cerca di spiegare una struttura di relazioni, non soltanto un
+singolo coefficiente. Per il calcolo completo si veda la <a data-open-sheet="scheda-0a" href="#scheda-0a">scheda 0.A</a>.</p></section><section class="chapter-section" id="regressione"><span class="eyebrow section-tag">Livello 2 · Comprendere</span><h2>0.2. La regressione lineare
+semplice</h2><p>Supponiamo di voler prevedere la ruminazione a partire dallo stress.
+La regressione lineare semplice rappresenta la relazione attraverso una
+retta. Il modello per la persona
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+è:</p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>i</mi></msub><mo>=</mo><mi>α</mi><mo>+</mo><mi>β</mi><msub><mi>X</mi><mi>i</mi></msub><mo>+</mo><msub><mi>ε</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">Y_{i} = \alpha + \beta X_{i} + \varepsilon_{i}</annotation></semantics></math></div><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>
+è l’intercetta, cioè il valore atteso di Y quando X vale zero;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>
+è la pendenza, cioè la differenza attesa in Y associata a un punto di
+differenza in X.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ε</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\varepsilon_{i}</annotation></semantics></math>
+è la componente non spiegata dal modello. Il termine di errore non
+indica necessariamente un errore di misurazione: può riflettere altre
+influenze, variabilità individuale o una specificazione incompleta.</p><p>Con i dati della tabella 0.1 otteniamo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>Y</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub><mo>=</mo><mn>1</mn><mo>,</mo><mn>30</mn><mo>+</mo><mn>0</mn><mo>,</mo><mn>90</mn><msub><mi>X</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">{\widehat{Y}}_{i} = 1,30 + 0,90X_{i}</annotation></semantics></math>.
+Il cappello indica un valore predetto. Per una persona con stress pari a
+2 il modello prevede una ruminazione di 3,10; il punteggio osservato di
+B è 4, quindi il residuo è +0,90. L’intercetta è necessaria per
+descrivere la retta, anche se X = 0 è fuori dall’intervallo osservato e
+non ha qui un’interpretazione empirica diretta.</p><figure class="figure" id="fig-0-1"><img alt="Grafico didattico originale del capitolo" loading="lazy" src="c0/media/rId23.png"/><figcaption><em>Figura 0.1. Retta dei minimi quadrati, punteggi osservati e
+residui verticali (segmenti tratteggiati).</em></figcaption></figure><p>Il metodo dei minimi quadrati sceglie i coefficienti che minimizzano
+la somma dei quadrati dei residui, cioè le distanze verticali tra
+osservazioni e retta. Il coefficiente di determinazione
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mn>2</mn></msup><annotation encoding="application/x-tex">R^{2}</annotation></semantics></math>
+indica la proporzione di variabilità campionaria di Y spiegata dalla
+regressione con intercetta, rispetto al modello che prevede per tutti la
+media di Y. In questo esempio
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>=</mo><mn>0</mn><mo>,</mo><mn>81</mn></mrow><annotation encoding="application/x-tex">R^{2} = 0,81</annotation></semantics></math>:
+il modello spiega l’81% della variabilità osservata della ruminazione.
+Non significa che l’81% della ruminazione sia causato dallo stress, né
+garantisce una buona predizione su nuove persone. Con cinque
+osservazioni il calcolo serve a comprendere il modello, non a sostenere
+conclusioni empiriche.</p><p><strong>Interpretazione corretta:</strong> nel campione, un punto in
+più di stress si associa a 0,90 punti in più di ruminazione predetta. La
+<a data-open-sheet="scheda-0b" href="#scheda-0b">scheda 0.B</a> ricostruisce la stima e il calcolo di
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mn>2</mn></msup><annotation encoding="application/x-tex">R^{2}</annotation></semantics></math>.</p></section><section class="chapter-section" id="multipla"><span class="eyebrow section-tag">Livello 2 · Comprendere</span><h2>0.3. Regressione
+multipla, coefficienti e inferenza</h2><p>Nella ricerca psicologica raramente pensiamo che un esito dipenda da
+una sola variabile. Possiamo includere contemporaneamente più
+predittori, ad esempio stress e qualità del sonno, per prevedere la
+ruminazione.</p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>i</mi></msub><mo>=</mo><mi>α</mi><mo>+</mo><msub><mi>β</mi><mn>1</mn></msub><msub><mi>X</mi><mrow><mn>1</mn><mi>i</mi></mrow></msub><mo>+</mo><msub><mi>β</mi><mn>2</mn></msub><msub><mi>X</mi><mrow><mn>2</mn><mi>i</mi></mrow></msub><mo>+</mo><msub><mi>ε</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">Y_{i} = \alpha + \beta_{1}X_{1i} + \beta_{2}X_{2i} + \varepsilon_{i}</annotation></semantics></math></div><p>Ogni coefficiente descrive un’associazione
+<strong>condizionata</strong> agli altri predittori inclusi nel modello.
+Se il coefficiente dello stress è 0,60, una differenza di un punto nello
+stress è associata a 0,60 punti di differenza nella ruminazione
+predetta, a parità di qualità del sonno. Non è semplicemente la
+correlazione tra stress e ruminazione: i predittori possono condividere
+parte dell’informazione. Il significato di un coefficiente dipende
+quindi dalle variabili incluse e da come il modello è specificato.</p><h3 id="coefficienti-standardizzati-e-non-standardizzati">Coefficienti
+standardizzati e non standardizzati</h3><p>Un coefficiente non standardizzato, che indichiamo con
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+quando è stimato, si esprime nelle unità originali delle variabili. Un
+coefficiente standardizzato (spesso chiamato beta standardizzato)
+esprime la differenza prevista in deviazioni standard di Y per una
+deviazione standard in più di X, mantenendo costanti gli altri
+predittori. Si ottiene come
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mrow><mi>s</mi><mi>t</mi><mi>d</mi></mrow></msub><mo>=</mo><mi>b</mi><mspace width="0.167em"></mspace><msub><mi>s</mi><mi>X</mi></msub><mi>/</mi><msub><mi>s</mi><mi>Y</mi></msub></mrow><annotation encoding="application/x-tex">b_{std} = b\, s_{X}/s_{Y}</annotation></semantics></math>.
+Nella regressione semplice con intercetta il coefficiente standardizzato
+coincide con la correlazione; in quella multipla generalmente no. La
+standardizzazione facilita alcuni confronti ma non rende automaticamente
+confrontabili effetti ottenuti da campioni o misure differenti.</p><h3 id="come-leggere-un-risultato">Come leggere un risultato</h3><div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th><strong>Predittore</strong></th>
+<th><strong>b</strong></th>
+<th><strong>Errore standard</strong></th>
+<th><strong>IC 95%</strong></th>
+<th><strong>p</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Stress</td>
+<td>0,60</td>
+<td>0,15</td>
+<td>[0,30; 0,90]</td>
+<td>&lt; 0,001</td>
+</tr>
+<tr class="even">
+<td>Qualità del sonno</td>
+<td>−0,20</td>
+<td>0,14</td>
+<td>[−0,48; 0,08]</td>
+<td>0,156</td>
+</tr>
+</tbody>
+</table></div><p><em>Tabella 0.2. Output illustrativo di una regressione multipla in
+un campione ipotetico ampio; valori arrotondati. Non deriva dai cinque
+casi precedenti.</em></p><p>Il coefficiente indica la direzione e l’entità dell’associazione;
+l’errore standard quantifica l’incertezza della stima. L’intervallo di
+confidenza mostra i valori compatibili con i dati e il metodo
+utilizzato; il p-value valuta quanto il risultato sarebbe insolito sotto
+l’ipotesi nulla e le assunzioni del test. Per il sonno l’intervallo
+comprende zero: non abbiamo evidenza sufficiente per escludere
+un’associazione nulla, ma questo non dimostra l’assenza di
+relazione.</p><h3 id="assunzioni-e-limiti">Assunzioni e limiti</h3><p>Occorre controllare che la forma lineare sia plausibile, che i
+residui non presentino pattern sistematici e che non ci siano
+osservazioni eccessivamente influenti. Nel modello lineare correttamente
+specificato l’errore ha media condizionata ai predittori pari a zero.
+Varianza costante degli errori e indipendenza delle osservazioni sono
+importanti per l’inferenza classica; la normalità degli errori è
+rilevante soprattutto per l’inferenza esatta in piccoli campioni.
+Predittori fortemente correlati possono rendere instabili i
+coefficienti. Nei dati ripetuti della stessa persona l’indipendenza
+spesso non è plausibile: torneremo sul problema nei capitoli 3 e 6.
+Infine, controllare alcune variabili non equivale a eliminare tutti i
+confondenti né a dimostrare causalità.</p></section><section class="chapter-section" id="efa"><span class="eyebrow section-tag">Livello 2 · Comprendere</span><h2>0.4.
+L’analisi fattoriale esplorativa: dagli item ai fattori</h2><p>Finora abbiamo trattato stress e ruminazione come punteggi già
+disponibili. Ma come li abbiamo ottenuti? Un punteggio totale presuppone
+che gli item possano essere combinati in modo sensato. L’analisi
+fattoriale esplorativa (Exploratory Factor Analysis, EFA) consente di
+esplorare la struttura della covariazione fra indicatori e individuare
+un numero ridotto di fattori comuni.</p><p>Consideriamo sei item ipotetici, rilevati nella stessa occasione: S1
+(tensione), S2 (sovraccarico), S3 (difficoltà a rilassarsi), R1
+(pensieri ripetitivi), R2 (difficoltà a interrompere i pensieri), R3
+(ripensare agli eventi negativi). Se gli item dei due gruppi tendono a
+correlare più tra loro che con quelli dell’altro gruppo, una soluzione a
+due fattori potrebbe essere ragionevole.</p><p>Un modello fattoriale comune rappresenta, per ciascun indicatore
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">y_{ij}</annotation></semantics></math>
+della persona
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+all’item
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>,
+una componente legata ai fattori e una componente specifica residua. In
+un caso a due fattori e con indicatori centrati:</p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><msub><mi>λ</mi><mrow><mi>j</mi><mn>1</mn></mrow></msub><msub><mi>F</mi><mrow><mn>1</mn><mi>i</mi></mrow></msub><mo>+</mo><msub><mi>λ</mi><mrow><mi>j</mi><mn>2</mn></mrow></msub><msub><mi>F</mi><mrow><mn>2</mn><mi>i</mi></mrow></msub><mo>+</mo><msub><mi>ε</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">y_{ij} = \lambda_{j1}F_{1i} + \lambda_{j2}F_{2i} + \varepsilon_{ij}</annotation></semantics></math></div><p>Le
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>
+sono le <strong>saturazioni fattoriali</strong> (loadings): indicano il
+legame dell’indicatore con ciascun fattore, nel modello di misura. I
+fattori sono latenti: la loro struttura è inferita dalle associazioni
+fra gli item. Un fattore non coincide con la somma degli item né con una
+realtà psicologica dimostrata semplicemente dall’analisi.</p><figure class="figure" id="fig-0-2"><img alt="Grafico didattico originale del capitolo" loading="lazy" src="c0/media/rId31.png"/><figcaption><em>Figura 0.2. Rappresentazione semplificata di una possibile
+soluzione fattoriale: due fattori correlati e sei indicatori osservati.
+Sono omessi i residui e le saturazioni secondarie nulle dell’esempio. In
+una EFA ordinaria queste ultime non vengono fissate a zero a
+priori.</em></figcaption></figure><p>In una soluzione con un solo fattore standardizzato e un indicatore
+standardizzato, un loading di 0,80 implica una comunalità di
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><msup><mn>80</mn><mn>2</mn></msup><mo>=</mo><mn>0</mn><mo>,</mo><mn>64</mn></mrow><annotation encoding="application/x-tex">0,80^{2} = 0,64</annotation></semantics></math>:
+il 64% della varianza dell’indicatore è riprodotto dalla parte comune;
+il restante 36% è unicità, cioè varianza specifica e/o errore. Con più
+fattori correlati la comunalità non è in generale la semplice somma dei
+quadrati dei loadings (<a data-open-sheet="scheda-0c" href="#scheda-0c">scheda 0.C</a>).</p><p>L’EFA non decide da sola il nome dei fattori. Il ricercatore legge il
+contenuto degli item, valuta le saturazioni e confronta la soluzione con
+la teoria. La CFA, che introdurremo nel capitolo sui SEM, permetterà
+invece di specificare una struttura di misura ipotizzata e valutarne la
+compatibilità con i dati.</p></section><section class="chapter-section" id="estrazione"><span class="eyebrow section-tag">Livello 2 · Comprendere</span><h2>0.5. Come si conduce e
+si interpreta una EFA</h2><p>Una EFA richiede diverse decisioni. Innanzitutto si verifica che le
+associazioni fra item siano interpretabili e che il campione e la
+qualità dei dati consentano la stima. Con item ordinali a poche
+categorie si può considerare una matrice di correlazioni policoriche, se
+appropriata. L’estrazione dei fattori comuni (per esempio mediante
+minimi residui, assi principali o massima verosimiglianza) cerca di
+riprodurre le covarianze attraverso la parte comune del modello.</p><p>Il numero di fattori non è determinato unicamente dalla teoria, né da
+una regola automatica. Si combinano l’analisi parallela, lo scree plot,
+l’adeguatezza della soluzione e l’interpretabilità teorica. La regola
+degli autovalori maggiori di 1, usata da sola, può portare a scelte poco
+affidabili. La rotazione rende più interpretabile la soluzione; una
+rotazione obliqua consente che i fattori siano correlati, spesso
+un’ipotesi sensata in psicologia. Per le basi matematiche si veda la
+<a data-open-sheet="scheda-0d" href="#scheda-0d">scheda 0.D</a>.</p><div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th><strong>Indicatore</strong></th>
+<th><strong>Fattore 1</strong></th>
+<th><strong>Fattore 2</strong></th>
+<th><strong>Comunalità</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S1 – Tensione</td>
+<td>0,80</td>
+<td>0,00</td>
+<td>0,64</td>
+</tr>
+<tr class="even">
+<td>S2 – Sovraccarico</td>
+<td>0,70</td>
+<td>0,00</td>
+<td>0,49</td>
+</tr>
+<tr class="odd">
+<td>S3 – Rilassarsi con difficoltà</td>
+<td>0,75</td>
+<td>0,00</td>
+<td>0,56</td>
+</tr>
+<tr class="even">
+<td>R1 – Pensieri ripetitivi</td>
+<td>0,00</td>
+<td>0,80</td>
+<td>0,64</td>
+</tr>
+<tr class="odd">
+<td>R2 – Interrompere i pensieri</td>
+<td>0,00</td>
+<td>0,75</td>
+<td>0,56</td>
+</tr>
+<tr class="even">
+<td>R3 – Ripensare agli eventi</td>
+<td>0,00</td>
+<td>0,70</td>
+<td>0,49</td>
+</tr>
+</tbody>
+</table></div><p><em>Tabella 0.3. Soluzione ideale costruita per illustrare il
+modello, con indicatori e fattori standardizzati e correlazione fra
+fattori pari a 0,30. Nelle analisi reali i loadings secondari sono
+raramente esattamente nulli.</em></p><p>L’EFA è diversa dall’analisi delle componenti principali (PCA): la
+PCA costruisce combinazioni lineari delle variabili per riassumerne la
+varianza totale; l’EFA ipotizza fattori comuni distinti dall’unicità
+degli indicatori. Entrambe possono ridurre la dimensionalità, ma
+rispondono a domande diverse.</p><h3 id="leggere-un-articolo-e-prepararsi-ai-sem">Leggere un articolo e
+prepararsi ai SEM</h3><p>In un articolo che utilizza la regressione, cerchiamo il significato
+dei coefficienti, le unità di misura, le covariate, l’incertezza e la
+coerenza con il disegno. In una EFA, cerchiamo le scelte di estrazione,
+il numero di fattori, la rotazione, le saturazioni secondarie e la
+giustificazione dei nomi attribuiti ai fattori. Una struttura fattoriale
+plausibile non basta, da sola, a dimostrare la validità di un test.</p></section><section class="chapter-section" id="qualita-reg"><span class="eyebrow section-tag">Livello 2 · Comprendere e valutare</span><h2>0.6. Valutare una regressione: dal coefficiente al
+modello</h2><p>Una buona regressione non è semplicemente una regressione con un
+p-value piccolo. Le domande da porre sono le stesse che ci
+accompagneranno nei modelli strutturali: qualità dei dati,
+specificazione, precisione della stima, adattamento, discrepanze locali
+e validità delle conclusioni. Qui possiamo imparare a distinguerle
+usando un modello che conosciamo già.</p><h3 id="che-cosa-rappresentano-le-osservazioni">0.6.1. Che cosa
+rappresentano le osservazioni?</h3><p>Nell’esempio stress–ruminazione della tabella 0.1 ogni riga
+corrisponde a una persona. In uno studio con più rilevazioni per
+persona, invece, le righe non costituiscono necessariamente unità
+indipendenti. Prima di calcolare un coefficiente bisogna verificare
+popolazione, selezione, unità di analisi, ampiezza delle scale, valori
+mancanti, codifiche, distribuzioni e presenza di effetti pavimento o
+soffitto. Una variabile quantitativa con poca variabilità contiene poca
+informazione sulla pendenza: un coefficiente stimato bene in una
+popolazione molto eterogenea non è necessariamente altrettanto preciso
+in un gruppo clinico omogeneo.</p><p>La distinzione tra variabili osservate e costrutti è altrettanto
+importante. Misurare lo stress con una scala di tre item non significa
+misurare il costrutto senza errore. Un’associazione debole può dipendere
+da una relazione realmente debole o da una misura poco informativa. La
+scelta del predittore e dell’esito va motivata prima della stima.</p><h3 id="quanto-è-precisa-la-pendenza">0.6.2. Quanto è precisa la
+pendenza?</h3><p>Riprendiamo esattamente i cinque casi della tabella 0.1, con retta
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>Y</mi><mo accent="true">̂</mo></mover><mo>=</mo><mn>1</mn><mo>,</mo><mn>30</mn><mo>+</mo><mn>0</mn><mo>,</mo><mn>90</mn><mi>X</mi></mrow><annotation encoding="application/x-tex">\widehat Y=1{,}30+0{,}90X</annotation></semantics></math>.
+La somma dei quadrati residui è 1,90. Non abbiamo cinque gradi di
+libertà residui, perché abbiamo stimato intercetta e pendenza: ne
+restano tre. La deviazione standard residua stimata è
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>e</mi></msub><mo>=</mo><msqrt><mrow><mn>1</mn><mo>,</mo><mn>90</mn><mi>/</mi><mn>3</mn></mrow></msqrt><mo>=</mo><mn>0</mn><mo>,</mo><mn>796</mn></mrow><annotation encoding="application/x-tex">s_e=\sqrt{1{,}90/3}=0{,}796</annotation></semantics></math>.
+Il denominatore della formula dell’errore standard della pendenza
+dipende invece dalla dispersione di X:</p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>E</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>b</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mfrac><msub><mi>s</mi><mi>e</mi></msub><msqrt><mrow><munder><mo>∑</mo><mi>i</mi></munder><msup><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo>−</mo><mover><mi>X</mi><mo accent="true">‾</mo></mover><mo form="postfix" stretchy="true">)</mo></mrow><mn>2</mn></msup></mrow></msqrt></mfrac><mo>=</mo><mn>0</mn><mo>,</mo><mn>252</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">SE(b)=\frac{s_e}{\sqrt{\sum_i(X_i-\bar X)^2}}=0{,}252.</annotation></semantics></math></div><p>Il rapporto
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mi>b</mi><mi>/</mi><mi>S</mi><mi>E</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>b</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>≈</mo><mn>3</mn><mo>,</mo><mn>58</mn></mrow><annotation encoding="application/x-tex">t=b/SE(b)\approx3{,}58</annotation></semantics></math>
+viene confrontato con una distribuzione t con 3 gradi di libertà, sotto
+le assunzioni classiche. Il valore critico bilaterale al 95% è circa
+3,182, non 1,96. L’intervallo è circa [0,10; 1,70]. È ampio malgrado
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>=</mo><mn>0</mn><mo>,</mo><mn>81</mn></mrow><annotation encoding="application/x-tex">R^2=0{,}81</annotation></semantics></math>.
+Questi risultati sono solo una ricostruzione dell’esempio didattico, non
+inferenze riferite a una popolazione reale.</p><h3 id="prevedere-la-media-non-equivale-a-prevedere-una-persona">0.6.3.
+Prevedere la media non equivale a prevedere una persona</h3><p>Per X = 2 la previsione è 3,10. Una cosa è stimare la media di Y per
+persone con X = 2, un’altra è prevedere Y di una nuova persona con lo
+stesso X. Nel secondo caso occorre includere anche la variabilità
+residua di quella persona. Nelle ipotesi lineari, gaussiane,
+omoschedastiche e di indipendenza:</p><div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th>Quantità</th>
+<th>Stima</th>
+<th>IC/IP 95% approssimato</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pendenza</td>
+<td>0,90</td>
+<td>[0,10; 1,70]</td>
+</tr>
+<tr class="even">
+<td>Media attesa a X = 2</td>
+<td>3,10</td>
+<td>[1,71; 4,49]</td>
+</tr>
+<tr class="odd">
+<td>Nuova osservazione a X = 2</td>
+<td>3,10</td>
+<td>[0,21; 5,99]</td>
+</tr>
+</tbody>
+</table></div><p><em>Tabella 0.5. Calcoli sui cinque casi, con t a 3 df; gli
+intervalli non sono vincolati alla scala dei punteggi.</em></p><p>Il modello può avere una buona capacità di descrivere le differenze
+medie e una precisione predittiva individuale modesta. In clinica,
+confondere questi due intervalli può portare a una sicurezza
+ingiustificata. La <a data-open-sheet="scheda-0e" href="#scheda-0e">scheda 0.E</a> mostra la derivazione. Non si può valutare
+la capacità predittiva futura soltanto sul campione usato per stimare il
+modello: si può usare una validazione su dati nuovi, con separazione per
+persona nel caso di misure ripetute.</p><h3 id="residui-punti-influenti-e-forma-del-modello">0.6.4. Residui,
+punti influenti e forma del modello</h3><p>Un grafico residui–valori predetti può rivelare curvatura,
+eteroschedasticità o gruppi non rappresentati. Residui grandi non sono
+automaticamente dati sbagliati. Un punto con valore X molto distante
+dalla media ha alta leva (<em>leverage</em>); può modificare fortemente
+la pendenza anche se il suo residuo dopo la stima non è enorme. La
+distanza di Cook combina leva e residuo per quantificare quanto cambia
+la stima togliendo il caso. Usare questi indici per controllare i dati e
+confrontare modelli, non per cancellare automaticamente le osservazioni
+scomode.</p><div class="mini" id="ols"><div class="eyebrow">Prova tu · esperimento teorico</div><h3>Un caso ad alta leva</h3><p class="lead">Sposta il punteggio Y del sesto caso, mantenendo X = 9.</p><div class="control"><label for="ols-y">Y del nuovo caso <output id="ols-y-val"></output></label><input id="ols-y" max="12" min="0" step="0.1" type="range" value="9.4"/></div><div class="legend"><span><i style="background:#496b8a"></i>Retta originale</span><span><i style="background:#247c7b"></i>Nuova retta</span><span><i style="background:#d48745"></i>Sesto caso</span></div><svg aria-label="Un caso ad alta leva" class="chart" id="ols-chart" role="img" viewbox="0 0 420 224"></svg><div class="metric-grid"><div class="metric"><strong id="ols-b">—</strong><span>Pendenza</span></div><div class="metric"><strong id="ols-r2">—</strong><span>R² campionario</span></div><div class="metric"><strong id="ols-h">—</strong><span>Leva del sesto caso</span></div><div class="metric"><strong id="ols-cook">—</strong><span>Distanza di Cook</span></div></div><p class="caption">Cinque casi originali + un caso ipotetico. Distanza di Cook calcolata sui sei casi, con intercetta e un predittore.</p><button class="secondary" id="ols-reset">Ripristina esempio</button></div><p>Il simulatore mantiene i cinque casi originali e introduce un sesto
+caso a X = 9, fuori dall’intervallo iniziale. È un esperimento di
+sensibilità, non una giustificazione per estrapolare una relazione
+psicologica oltre la scala. La retta originale resta visibile come
+riferimento. In un articolo, la domanda è se le conclusioni siano
+robuste a scelte plausibili: ad esempio trasformazioni, specificazioni
+non lineari, errori standard robusti o analisi con e senza un caso
+problematico motivato. Errori standard robusti correggono una parte
+dell’inferenza, non trasformano una relazione non lineare in una lineare
+né eliminano confondenti.</p><h3 id="predittori-correlati-e-contributi-parziali">0.6.5. Predittori
+correlati e contributi parziali</h3><p>La correlazione bivariata tra X e Y non coincide con la pendenza di X
+quando introduciamo Z. Consideriamo variabili standardizzate con
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mrow><mi>X</mi><mi>Y</mi></mrow></msub><mo>=</mo><mn>0</mn><mo>,</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">r_{XY}=0{,}50</annotation></semantics></math>
+e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mrow><mi>Z</mi><mi>Y</mi></mrow></msub><mo>=</mo><mn>0</mn><mo>,</mo><mn>40</mn></mrow><annotation encoding="application/x-tex">r_{ZY}=0{,}40</annotation></semantics></math>.
+Se
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mrow><mi>X</mi><mi>Z</mi></mrow></msub><mo>=</mo><mn>0</mn><mo>,</mo><mn>80</mn></mrow><annotation encoding="application/x-tex">r_{XZ}=0{,}80</annotation></semantics></math>,
+allora il coefficiente parziale di X è 0,50, mentre quello di Z è zero.
+La correlazione di Z con Y non sparisce nei dati: è la sua associazione
+condizionata a X che qui si annulla. Se la correlazione X–Z è 0,90, i
+due coefficienti diventano circa 0,737 e −0,263. La varianza spiegata
+del modello è circa 0,263, non la somma dei quadrati delle pendenze.</p><div class="mini" id="partial"><div class="eyebrow">Prova tu · esperimento teorico</div><h3>Quando i predittori condividono informazione</h3><p class="lead">Correlazioni con Y fissate a 0,50 per X e 0,40 per Z; modifica la correlazione X–Z.</p><div class="control"><label for="partial-r">Correlazione X–Z <output id="partial-r-val"></output></label><input id="partial-r" max="0.95" min="0" step="0.01" type="range" value="0.8"/></div><div class="legend"><span><i style="background:#496b8a"></i>X</span><span><i style="background:#247c7b"></i>Z</span></div><svg aria-label="Quando i predittori condividono informazione" class="chart" id="partial-chart" role="img" viewbox="0 0 420 224"></svg><div class="metric-grid"><div class="metric"><strong id="partial-bx">—</strong><span>Beta X</span></div><div class="metric"><strong id="partial-bz">—</strong><span>Beta Z</span></div><div class="metric"><strong id="partial-r2">—</strong><span>R²</span></div><div class="metric"><strong id="partial-vif">—</strong><span>VIF di ciascun predittore</span></div></div><p class="caption">Matrice di correlazione teorica positiva definita nel range scelto. Coefficienti ricavati dalle equazioni normali.</p><button class="secondary" id="partial-reset">Ripristina esempio</button></div><p>Il VIF (<em>variance inflation factor</em>) mostra quanta inflazione
+della varianza di una stima è dovuta alla collinearità, a parità di
+dispersione del predittore e varianza residua. Con due predittori vale
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mrow><mo form="prefix" stretchy="true">(</mo><mn>1</mn><mo>−</mo><msubsup><mi>r</mi><mrow><mi>X</mi><mi>Z</mi></mrow><mn>2</mn></msubsup><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">1/(1-r_{XZ}^2)</annotation></semantics></math>.
+Non esiste un valore soglia universale che autorizzi l’eliminazione di
+una variabile: esaminare la precisione degli effetti di interesse, il
+disegno e la teoria. Si può essere interessati alla previsione congiunta
+anche quando i contributi unici sono difficili da distinguere. La <a data-open-sheet="scheda-0f" href="#scheda-0f">scheda
+0.F</a> mostra i calcoli e il legame con la matrice di correlazione.</p></section><section class="chapter-section" id="qualita-efa"><span class="eyebrow section-tag">Livello 2 · Comprendere e valutare</span><h2>0.7. Valutare una EFA: una struttura plausibile non
+basta</h2><p>Nella regressione controllavamo la capacità di descrivere Y. Nell’EFA
+dobbiamo valutare la capacità di riprodurre le relazioni fra molti
+indicatori attraverso pochi fattori. È il passaggio decisivo verso il
+SEM: dalla retta a una matrice implicata dal modello.</p><h3 id="preparare-i-dati-e-scegliere-la-matrice">0.7.1. Preparare i dati
+e scegliere la matrice</h3><p>Controllare la distribuzione degli item, la codifica degli item
+invertiti, categorie quasi vuote, missing e associazioni anomale. Per
+item ordinali con poche categorie, la correlazione policorica stima
+l’associazione tra variabili continue latenti che si suppongono
+sottostanti alle categorie. Richiede assunzioni sulle distribuzioni e
+dati sufficienti nelle celle delle tabelle di contingenza; non è una
+correzione automatica. Confrontare, se sensato, le soluzioni Pearson e
+policorica. Una matrice non positiva definita o quasi singolare richiede
+indagini prima dell’estrazione.</p><p>Il test di sfericità di Bartlett valuta l’ipotesi di una matrice di
+correlazione identità: con campioni grandi può risultare significativo
+per relazioni modeste. Il KMO confronta correlazioni semplici e
+parziali: valori elevati suggeriscono che le associazioni parziali
+residue sono relativamente piccole, condizione favorevole a fattori
+comuni. Nessuno dei due stabilisce il numero di fattori, la loro
+interpretabilità o l’adeguatezza della numerosità. Il rapporto
+persone/item non costituisce da solo una valutazione di potenza; contano
+soprattutto comunalità, numero di indicatori informativi per fattore,
+separazione e qualità dei dati.</p><h3 id="estrarre-e-decidere-quanti-fattori-mantenere">0.7.2. Estrarre e
+decidere quanti fattori mantenere</h3><div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th>Decisione</th>
+<th>Che cosa documentare</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Matrice</td>
+<td>Pearson, policorica o altra; trattamento dei missing</td>
+</tr>
+<tr class="even">
+<td>Estrazione</td>
+<td>PAF, minres, ML; motivo della scelta</td>
+</tr>
+<tr class="odd">
+<td>Numero di fattori</td>
+<td>Analisi parallela coerente con l’estrazione, scree, teoria</td>
+</tr>
+<tr class="even">
+<td>Rotazione</td>
+<td>Obliqua o ortogonale; parametro/criterio di rotazione</td>
+</tr>
+<tr class="odd">
+<td>Soluzioni concorrenti</td>
+<td>Struttura, residui, stabilità e interpretabilità</td>
+</tr>
+</tbody>
+</table></div><p>L’analisi parallela compara gli autovalori osservati con un
+riferimento simulato sotto assenza di struttura comune, coerente con la
+procedura adottata. Il punto non è cercare un numero magico, ma
+distinguere una direzione informativa dalla variabilità campionaria. La
+scelta va controllata considerando anche soluzioni con un fattore in più
+o in meno. Un fattore definito da due item quasi identici potrebbe
+riflettere ridondanza di formulazione anziché un costrutto distinto.</p><h3 id="pattern-structure-comunalità">0.7.3. Pattern, structure,
+comunalità</h3><p>Con rotazione obliqua i coefficienti <em>pattern</em> esprimono il
+legame dell’indicatore con un fattore condizionatamente agli altri; la
+matrice <em>structure</em> contiene le correlazioni item–fattore. Non
+sono intercambiabili. Riprendiamo due fattori standardizzati e un item
+con saturazioni 0,60 e 0,20. Se la correlazione fattoriale è 0,50, le
+correlazioni item–fattore sono 0,70 e 0,50, mentre la comunalità è 0,52.
+La semplice somma dei quadrati (0,40) sottostima qui la varianza comune.
+Invertendo il segno di un fattore cambiano i segni dei loadings
+corrispondenti e delle correlazioni fattoriali, ma non cambia il modello
+implicato.</p><div class="mini" id="efapat"><div class="eyebrow">Prova tu · esperimento teorico</div><h3>Pattern e structure non coincidono</h3><p class="lead">Item standardizzato con loadings 0,60 e 0,20; i fattori hanno varianza unitaria.</p><div class="control"><label for="efapat-r">Correlazione tra fattori <output id="efapat-r-val"></output></label><input id="efapat-r" max="0.8" min="-0.8" step="0.05" type="range" value="0.5"/></div><div class="legend"><span><i style="background:#496b8a"></i>Pattern</span><span><i style="background:#247c7b"></i>Structure</span></div><svg aria-label="Pattern e structure non coincidono" class="chart" id="efapat-chart" role="img" viewbox="0 0 420 224"></svg><div class="metric-grid"><div class="metric"><strong id="efapat-s1">—</strong><span>Correlazione item–F1</span></div><div class="metric"><strong id="efapat-s2">—</strong><span>Correlazione item–F2</span></div><div class="metric"><strong id="efapat-h">—</strong><span>Comunalità</span></div><div class="metric"><strong id="efapat-u">—</strong><span>Unicità</span></div></div><p class="caption">Residuo incorrelato con i fattori; l’unicità è scelta in modo che la varianza dell’item rimanga unitaria.</p><button class="secondary" id="efapat-reset">Ripristina esempio</button></div><p>Non interpretare meccanicamente il loading più grande. Un item con
+loadings 0,46 e 0,31 può essere ambiguo per il contenuto o riflettere
+una vera sovrapposizione fra dimensioni. Un item con loading 0,40 può
+essere teoricamente essenziale. La decisione di rimuoverlo richiede una
+ragione sostantiva e una verifica indipendente. Una soluzione con
+unicità negative (caso di Heywood), comunalità superiori a uno per
+variabili standardizzate o una matrice fattoriale non ammissibile è un
+segnale di specificazione o stima problematica, non una misura
+eccezionalmente buona.</p><h3 id="fit-residui-e-replicabilità">0.7.4. Fit, residui e
+replicabilità</h3><p>Con sei indicatori e due fattori comuni, il modello EFA a residui
+diagonali impone quattro gradi di libertà sulla struttura di covarianza,
+dopo aver tenuto conto dell’indeterminazione rotazionale (<a data-open-sheet="scheda-0g" href="#scheda-0g">scheda 0.G</a>).
+Se stimato con ML sotto ipotesi appropriate, si può valutare il fit
+globale; con altri metodi si interpretano gli indici coerenti con il
+criterio di estrazione. Esaminare in ogni caso le discrepanze
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>−</mo><mover><mi>R</mi><mo accent="true">̂</mo></mover></mrow><annotation encoding="application/x-tex">R-\widehat R</annotation></semantics></math>:
+grandi residui fra due item possono indicare contenuto condiviso o una
+dimensione omessa. Un buon fit non dimostra l’identità psicologica dei
+fattori. La rotazione non migliora da sola il fit, se è una
+trasformazione equivalente della stessa soluzione.</p><p>La scelta esplorativa usa informazione del campione; verificare la
+soluzione in un campione indipendente (o una suddivisione motivata),
+valutare l’affidabilità dei punteggi e le relazioni con criteri esterni.
+L’alpha elevato può riflettere molti item correlati, non necessariamente
+un solo fattore. Omega deriva da un modello di misura e dipende da quale
+punteggio e quale componente comune si vogliano interpretare (<a data-open-sheet="scheda-0h" href="#scheda-0h">scheda
+0.H</a>). La validità riguarda l’interpretazione e l’uso dei punteggi, non
+una qualità assoluta del questionario.</p></section><section class="chapter-section" id="articolo"><span class="eyebrow section-tag">Livello 4 · Valutare criticamente</span><h2>0.8. Anatomia di un articolo: adattare una scala in
+italiano</h2><p><strong>Lo Piccolo, Mariani e Petruzziello (2025)</strong>,
+<em>Italian Validation of the Feedback Orientation Scale: Psychometric
+Properties and Cultural Adaptation</em>, Behavioral Sciences, 15, 1740.
+<a href="https://doi.org/10.3390/bs15121740">Articolo ad accesso
+aperto</a>. La scala riguarda l’orientamento al feedback lavorativo:
+utilità, consapevolezza sociale, responsabilità e autoefficacia nell’uso
+del feedback. Il caso è prezioso perché mostra una struttura fattoriale
+complessivamente interpretabile ma non ugualmente convincente per ogni
+indicatore.</p><h3 id="tappa-1.-disegno-e-contenuto">Tappa 1. Disegno e contenuto</h3><p>Nei Methods, il campione comprende 1.092 lavoratori; dopo traduzione,
+retrotraduzione e valutazione qualitativa si mantengono 16 item. La
+divisione casuale dei dati per EFA e CFA riduce la circolarità di
+esplorare e confermare la struttura sugli stessi casi. Non garantisce
+generalizzabilità a nuove popolazioni. I quattro fattori sono motivati
+dalla teoria, non assegnati automaticamente dal software. La decisione
+di rimuovere quattro item precede le analisi quantitative: va distinta
+dalla selezione fatta osservando i loadings.</p><h3 id="tappa-2.-scelte-di-analisi">Tappa 2. Scelte di analisi</h3><p>Nelle sezioni 2.1.1 e 3.1 si usa PAF, rotazione direct oblimin e
+analisi parallela. La scelta obliqua è coerente con la correlazione fra
+le dimensioni, riportata nell’intervallo 0,23–0,56. I quattro fattori
+spiegano complessivamente il 56,4% della varianza secondo il resoconto
+degli autori. Non interpretare queste quote come contributi indipendenti
+dei fattori correlati. Un utile controllo di lettura: il test di
+Bartlett riportato è
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>χ</mi><mn>2</mn></msup><mrow><mo form="prefix" stretchy="true">(</mo><mn>496</mn><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mn>12555</mn><mo>,</mo><mn>65</mn></mrow><annotation encoding="application/x-tex">\chi^2(496)=12555{,}65</annotation></semantics></math>,
+KMO 0,93. Con 16 variabili, il df usuale sarebbe 120; 496 corrisponde
+invece a 32 variabili. Occorre chiarire a quale matrice si riferisca
+quel test: non sostituiamo il valore pubblicato con un dato
+ipotetico.</p><h3 id="tappa-3.-dalla-matrice-ai-singoli-item">Tappa 3. Dalla matrice
+ai singoli item</h3><div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Utility</th>
+<th>Social awareness</th>
+<th>Accountability</th>
+<th>Self-efficacy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2</td>
+<td>0,940</td>
+<td>−0,011</td>
+<td>−0,062</td>
+<td>−0,010</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>0,443</td>
+<td>0,104</td>
+<td>0,290</td>
+<td>0,091</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>0,308</td>
+<td>0,031</td>
+<td>0,462</td>
+<td>0,033</td>
+</tr>
+<tr class="even">
+<td>7</td>
+<td>0,308</td>
+<td>−0,011</td>
+<td>0,449</td>
+<td>0,118</td>
+</tr>
+<tr class="odd">
+<td>8</td>
+<td>−0,024</td>
+<td>0,162</td>
+<td>0,393</td>
+<td>0,053</td>
+</tr>
+</tbody>
+</table></div><p><em>Tabella 0.6. Estratto numerico rielaborato dalla tabella 2
+dell’articolo. I nomi sono le quattro dimensioni del modello.</em></p><p>L’item 2 presenta un pattern netto, mentre gli item 5 e 7 hanno
+distanze fra i due loadings principali rispettivamente di 0,154 e 0,141.
+Gli autori conservano questi item; la scelta è discutibile ma non è
+automaticamente errata. L’item 8 ha loading principale 0,393. Senza la
+matrice completa delle correlazioni fattoriali non possiamo ricostruirne
+esattamente la comunalità usando soltanto questi coefficienti. Il
+confronto visivo aiuta a vedere che un’etichetta fattoriale non cancella
+le saturazioni secondarie.</p><figure class="figure" id="fig-0-3"><svg aria-label="Loadings degli item 2, 4, 5, 7 e 8 sui due fattori principali" role="img" viewbox="0 0 600 260"> <text fill="currentColor" font-size="13" font-weight="bold" x="160" y="23">Utility</text><text fill="currentColor" font-size="13" font-weight="bold" x="340" y="23">Accountability</text><text fill="currentColor" font-size="14" x="38" y="53">Item 2</text><rect fill="#496b8a" height="18" rx="2" width="136.29999999999998" x="160" y="40"></rect><text fill="currentColor" font-size="12" x="301.29999999999995" y="53">0.940</text><rect fill="#247c7b" height="18" rx="2" width="0" x="340" y="40"></rect><text fill="currentColor" font-size="12" x="345" y="53">-0.062</text><text fill="currentColor" font-size="14" x="38" y="93">Item 4</text><rect fill="#496b8a" height="18" rx="2" width="64.235" x="160" y="80"></rect><text fill="currentColor" font-size="12" x="229.235" y="93">0.443</text><rect fill="#247c7b" height="18" rx="2" width="42.05" x="340" y="80"></rect><text fill="currentColor" font-size="12" x="387.05" y="93">0.290</text><text fill="currentColor" font-size="14" x="38" y="133">Item 5</text><rect fill="#496b8a" height="18" rx="2" width="44.66" x="160" y="120"></rect><text fill="currentColor" font-size="12" x="209.66" y="133">0.308</text><rect fill="#247c7b" height="18" rx="2" width="66.99000000000001" x="340" y="120"></rect><text fill="currentColor" font-size="12" x="411.99" y="133">0.462</text><text fill="currentColor" font-size="14" x="38" y="173">Item 7</text><rect fill="#496b8a" height="18" rx="2" width="44.66" x="160" y="160"></rect><text fill="currentColor" font-size="12" x="209.66" y="173">0.308</text><rect fill="#247c7b" height="18" rx="2" width="65.105" x="340" y="160"></rect><text fill="currentColor" font-size="12" x="410.105" y="173">0.449</text><text fill="currentColor" font-size="14" x="38" y="213">Item 8</text><rect fill="#496b8a" height="18" rx="2" width="0" x="160" y="200"></rect><text fill="currentColor" font-size="12" x="165" y="213">-0.024</text><rect fill="#247c7b" height="18" rx="2" width="56.985" x="340" y="200"></rect><text fill="currentColor" font-size="12" x="401.985" y="213">0.393</text></svg><figcaption>Figura 0.3. Confronto di due colonne della tabella 2 di Lo Piccolo et al. (2025). Le barre rappresentano loadings positivi; quelli negativi sono indicati numericamente senza barra. Le altre due dimensioni sono omesse qui, ma presenti nella tabella precedente.</figcaption></figure><h3 id="tappa-4.-dallesplorazione-alla-verifica">Tappa 4.
+Dall’esplorazione alla verifica</h3><div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th>Modello CFA (tab. 3)</th>
+<th>CFI</th>
+<th>TLI</th>
+<th>RMSEA</th>
+<th>SRMR</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Un fattore</td>
+<td>0,697</td>
+<td>0,651</td>
+<td>0,147</td>
+<td>0,101</td>
+</tr>
+<tr class="even">
+<td>Quattro fattori</td>
+<td>0,892</td>
+<td>0,868</td>
+<td>0,091</td>
+<td>0,066</td>
+</tr>
+<tr class="odd">
+<td>Quattro fattori con residui correlati</td>
+<td>0,921</td>
+<td>0,901</td>
+<td>0,078</td>
+<td>0,058</td>
+</tr>
+</tbody>
+</table></div><p>Questi numeri anticipano il problema del capitolo 2: nessun indice da
+solo decide il modello. Consentire alcuni residui correlati migliora il
+fit ma riduce le restrizioni. Occorre giustificare la modifica e
+verificare se si riproduce. Il secondo ordine con residui correlati è la
+soluzione preferita dagli autori; il confronto non dimostra che la scala
+sia unidimensionale. Nel lavoro successivo controllerei soprattutto
+Accountability e la replicabilità delle modifiche, oltre alla qualità
+del punteggio complessivo. I criteri CFA saranno sviluppati nel capitolo
+2, senza richiederne la conoscenza qui.</p><h3 id="tappa-5.-che-cosa-riportare-e-che-cosa-non-concludere">Tappa 5.
+Che cosa riportare e che cosa non concludere</h3><p>L’articolo è un esempio di adattamento culturale e validazione
+preliminare di una struttura. Per applicare la scala a un nuovo gruppo
+occorrono evidenze adeguate allo specifico uso, non solo il fit. In
+particolare, la comparabilità temporale non è dimostrata semplicemente
+dalla soluzione trasversale. Non è stata eseguita qui una nuova EFA sui
+dati originali: i calcoli delle differenze dei loadings sono
+ricostruzioni aritmetiche delle stime pubblicate. La discrepanza dei df
+rimane una domanda aperta, non una diagnosi di errore.</p></section><section class="chapter-section" id="griglia"><span class="eyebrow section-tag">Livello 4 · Valutare criticamente</span><h2>0.9. Griglia di lettura operativa</h2><div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th>Domanda</th>
+<th>Regressione</th>
+<th>EFA</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Qual è l’unità di analisi?</td>
+<td>Persone, righe indipendenti?</td>
+<td>Persone, indicatori, matrice</td>
+</tr>
+<tr class="even">
+<td>Che cosa viene stimato?</td>
+<td>Pendenze parziali, intercetta</td>
+<td>Loadings, correlazioni, unicità</td>
+</tr>
+<tr class="odd">
+<td>Come è scelto il modello?</td>
+<td>Predittori, forma, covariate</td>
+<td>Estrazione, numero, rotazione</td>
+</tr>
+<tr class="even">
+<td>Qual è la precisione?</td>
+<td>SE, IC, collinearità</td>
+<td>Stabilità, incertezza, campione</td>
+</tr>
+<tr class="odd">
+<td>Che cosa resta non spiegato?</td>
+<td>Residui, RMSE, influenza</td>
+<td>Residui di correlazione, unicità</td>
+</tr>
+<tr class="even">
+<td>Che cosa giustifica le conclusioni?</td>
+<td>Disegno, generalizzazione</td>
+<td>Contenuto, affidabilità, validità</td>
+</tr>
+</tbody>
+</table></div><p>Una buona relazione scientifica deve fornire le informazioni che
+consentono di ricostruire queste decisioni. Per un esercizio,
+selezionare un articolo di regressione e uno di EFA; compilare la
+griglia, individuare due informazioni mancanti e proporre un controllo
+aggiuntivo. La lettura dello studio di Li et al. nel capitolo 1 fornirà
+un esempio di regressioni collegate; la CFA del capitolo 2 renderà
+esplicite le restrizioni del modello di misura.</p></section><section class="chapter-section" id="verifica"><span class="eyebrow section-tag">Livello 2 · Comprendere</span><h2>0.10. Autovalutazione</h2><p>Dodici quesiti con feedback immediato. Le prime quattro domande riprendono il riepilogo originale.</p><div class="actions"><span class="score" id="score"></span><button class="secondary" id="quiz-reset">Azzera risposte</button></div><fieldset class="question" data-correct="0" id="q0-1"><legend>1. Perché covarianza e correlazione differiscono?</legend><label class="choice"><input name="q0-1" type="radio" value="0"/> La correlazione divide la covarianza per le DS.</label><label class="choice"><input name="q0-1" type="radio" value="1"/> La covarianza è sempre tra −1 e 1.</label><label class="choice"><input name="q0-1" type="radio" value="2"/> La correlazione dipende dall’unità di misura.</label><div class="feedback" hidden=""><strong></strong><p>La covarianza conserva le unità del prodotto; la correlazione le elimina.</p></div></fieldset><fieldset class="question" data-correct="1" id="q0-2"><legend>2. Un coefficiente parziale dello stress di 0,60 significa…</legend><label class="choice"><input name="q0-2" type="radio" value="0"/> Un effetto causale dimostrato.</label><label class="choice"><input name="q0-2" type="radio" value="1"/> 0,60 punti attesi di Y per punto di stress a parità degli altri predittori.</label><label class="choice"><input name="q0-2" type="radio" value="2"/> Una correlazione semplice pari a 0,60.</label><div class="feedback" hidden=""><strong></strong><p>Il coefficiente riguarda una relazione condizionata alla specificazione.</p></div></fieldset><fieldset class="question" data-correct="2" id="q0-3"><legend>3. Loading 0,80, un fattore standardizzato: comunalità?</legend><label class="choice"><input name="q0-3" type="radio" value="0"/> 0,80</label><label class="choice"><input name="q0-3" type="radio" value="1"/> 0,36</label><label class="choice"><input name="q0-3" type="radio" value="2"/> 0,64</label><div class="feedback" hidden=""><strong></strong><p>Il quadrato del loading è 0,64; l’unicità è 0,36.</p></div></fieldset><fieldset class="question" data-correct="0" id="q0-4"><legend>4. Perché scegliere rotazione obliqua?</legend><label class="choice"><input name="q0-4" type="radio" value="0"/> Consente fattori correlati.</label><label class="choice"><input name="q0-4" type="radio" value="1"/> Dimostra la causalità dei fattori.</label><label class="choice"><input name="q0-4" type="radio" value="2"/> Impone che le correlazioni siano nulle.</label><div class="feedback" hidden=""><strong></strong><p>Le dimensioni psicologiche possono essere distinte e associate.</p></div></fieldset><fieldset class="question" data-correct="1" id="q0-5"><legend>5. Cinque persone, regressione con intercetta e un predittore: df residui?</legend><label class="choice"><input name="q0-5" type="radio" value="0"/> 5</label><label class="choice"><input name="q0-5" type="radio" value="1"/> 3</label><label class="choice"><input name="q0-5" type="radio" value="2"/> 4</label><div class="feedback" hidden=""><strong></strong><p>Due parametri stimati: 5 − 2 = 3.</p></div></fieldset><fieldset class="question" data-correct="2" id="q0-6"><legend>6. Quale intervallo è più ampio nelle ipotesi classiche?</legend><label class="choice"><input name="q0-6" type="radio" value="0"/> IC della media attesa</label><label class="choice"><input name="q0-6" type="radio" value="1"/> Sono sempre uguali</label><label class="choice"><input name="q0-6" type="radio" value="2"/> Intervallo predittivo di una nuova osservazione</label><div class="feedback" hidden=""><strong></strong><p>La previsione individuale include anche la varianza residua.</p></div></fieldset><fieldset class="question" data-correct="0" id="q0-7"><legend>7. Con due predittori r = 0,90, VIF?</legend><label class="choice"><input name="q0-7" type="radio" value="0"/> 5,26</label><label class="choice"><input name="q0-7" type="radio" value="1"/> 0,19</label><label class="choice"><input name="q0-7" type="radio" value="2"/> 0,90</label><div class="feedback" hidden=""><strong></strong><p>1/(1−0,81) = 5,263.</p></div></fieldset><fieldset class="question" data-correct="2" id="q0-8"><legend>8. KMO alto e Bartlett significativo dimostrano…</legend><label class="choice"><input name="q0-8" type="radio" value="0"/> Unidimensionalità</label><label class="choice"><input name="q0-8" type="radio" value="1"/> Causalità</label><label class="choice"><input name="q0-8" type="radio" value="2"/> Né numero di fattori né validità della scala</label><div class="feedback" hidden=""><strong></strong><p>Riguardano la struttura delle associazioni, non il numero di fattori.</p></div></fieldset><fieldset class="question" data-correct="1" id="q0-9"><legend>9. Pattern 0,60 e 0,20, fattori correlati 0,50: h²?</legend><label class="choice"><input name="q0-9" type="radio" value="0"/> 0,40</label><label class="choice"><input name="q0-9" type="radio" value="1"/> 0,52</label><label class="choice"><input name="q0-9" type="radio" value="2"/> 0,80</label><div class="feedback" hidden=""><strong></strong><p>0,36+0,04+2×0,60×0,20×0,50 = 0,52.</p></div></fieldset><fieldset class="question" data-correct="0" id="q0-10"><legend>10. Sei item, due fattori EFA ordinaria: df covarianza?</legend><label class="choice"><input name="q0-10" type="radio" value="0"/> 4</label><label class="choice"><input name="q0-10" type="radio" value="1"/> 3</label><label class="choice"><input name="q0-10" type="radio" value="2"/> 0</label><div class="feedback" hidden=""><strong></strong><p>21−12−6+1 = 4, dopo l’indeterminazione rotazionale.</p></div></fieldset><fieldset class="question" data-correct="1" id="q0-11"><legend>11. Item 5 FOS: 0,462 e 0,308. Che fare?</legend><label class="choice"><input name="q0-11" type="radio" value="0"/> Eliminare automaticamente.</label><label class="choice"><input name="q0-11" type="radio" value="1"/> Considerare contenuto, differenza e replicabilità.</label><label class="choice"><input name="q0-11" type="radio" value="2"/> Dimostra che i fattori sono indipendenti.</label><div class="feedback" hidden=""><strong></strong><p>La differenza 0,154 è modesta; serve valutazione teorica ed empirica.</p></div></fieldset><fieldset class="question" data-correct="2" id="q0-12"><legend>12. Una scala affidabile è sempre valida?</legend><label class="choice"><input name="q0-12" type="radio" value="0"/> Sì</label><label class="choice"><input name="q0-12" type="radio" value="1"/> Solo con α &gt; 0,90</label><label class="choice"><input name="q0-12" type="radio" value="2"/> No</label><div class="feedback" hidden=""><strong></strong><p>Affidabilità e validità riguardano domande diverse.</p></div></fieldset><details class="sheet" id="riepilogo-0"><summary>Riepilogo originale e risposte essenziali</summary><div class="sheet-body"><h3 id="autovalutazione">Autovalutazione</h3><ol type="1">
+<li>Perché la covarianza dipende dalle unità di misura mentre la
+correlazione no?</li>
+<li>Che cosa significa un coefficiente dello stress di 0,60 quando il
+sonno è incluso nel modello? Perché non è necessariamente causale?</li>
+<li>Se un indicatore standardizzato ha un solo loading di 0,80 su un
+fattore standardizzato, quanta varianza è comune? Quanta resta specifica
+o residua?</li>
+<li>Perché una soluzione a due fattori correlati può essere più
+plausibile di due fattori indipendenti?</li>
+</ol><h3 id="autovalutazione-risposte-essenziali">Autovalutazione | Risposte
+essenziali</h3><blockquote>
+<p><strong>1.</strong> La covarianza ha le unità del prodotto di X e Y.
+La correlazione divide la covarianza per le due deviazioni standard: non
+ha unità di misura.</p>
+<p><strong>2.</strong> Un punto in più di stress è associato a 0,60
+punti in più di ruminazione predetta, a parità di qualità del sonno. Il
+controllo statistico non esclude tutti i confondenti né dimostra
+causalità.</p>
+<p><strong>3.</strong> Il 64% (0,80²) della varianza è comune al fattore
+e il 36% è residuo, assumendo il residuo incorrelato con il fattore.</p>
+<p><strong>4.</strong> Due dimensioni psicologiche possono essere
+distinte ma associate. La rotazione obliqua consente di rappresentare
+tale associazione senza imporre che sia nulla.</p>
+</blockquote><p>Nel prossimo capitolo useremo la regressione per rappresentare più
+relazioni contemporaneamente, attraverso la path analysis. Nel capitolo
+2 integreremo il modello di misura e il modello strutturale.</p></div></details></section><section class="chapter-section" id="laboratorio"><span class="eyebrow section-tag">Livello 2 · Sperimentare</span><h2>0.11. Esercitazione facoltativa</h2><p>Riproduci i cinque casi con R e verifica stima, residui e intervalli. Poi ricostruisci la matrice teorica dei sei item; confronta gli autovalori con quelli della scheda 0.D.</p><pre><code>x &lt;- c(1,2,3,4,5)
+y &lt;- c(2,4,3,5,6)
+m &lt;- lm(y ~ x)
+summary(m); confint(m)
+predict(m, data.frame(x=2), interval="prediction")
+L &lt;- rbind(c(.8,0),c(.7,0),c(.75,0),
+           c(0,.8),c(0,.75),c(0,.7))
+Phi &lt;- matrix(c(1,.3,.3,1),2)
+C &lt;- L %*% Phi %*% t(L)
+R &lt;- C + diag(1-diag(C))
+eigen(R)$values</code></pre><p>Il secondo blocco costruisce una matrice teorica, non stima una EFA. Prova a cambiare Phi e le saturazioni, mantenendo unicità positive. I simulatori permettono lo stesso ragionamento senza software. Codice illustrativo.</p></section><section class="chapter-section" id="schede"><span class="eyebrow section-tag">Livello 3 · Approfondire</span><h2>Schede di approfondimento | Livello 3</h2><p>Le schede formalizzano i risultati del testo. Si possono leggere separatamente: non sono un prerequisito per la comprensione degli esempi.</p><details class="sheet" id="scheda-0a"><summary>0.A. Come si
+costruisce una matrice di covarianza</summary><div class="sheet-body"><p>Per
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+persone, indichiamo con
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>X</mi><mo accent="true">¯</mo></mover><annotation encoding="application/x-tex">\overline{X}</annotation></semantics></math>
+la media campionaria. Le formule per varianza e covarianza sono:</p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>s</mi><mi>X</mi><mn>2</mn></msubsup><mo>=</mo><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msup><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo>−</mo><mover><mi>X</mi><mo accent="true">¯</mo></mover><mo form="postfix" stretchy="true">)</mo></mrow><mn>2</mn></msup></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>,</mo><mspace width="1.0em"></mspace><mspace width="1.0em"></mspace><msub><mi>s</mi><mrow><mi>X</mi><mi>Y</mi></mrow></msub><mo>=</mo><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo>−</mo><mover><mi>X</mi><mo accent="true">¯</mo></mover><mo form="postfix" stretchy="true">)</mo></mrow><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>Y</mi><mi>i</mi></msub><mo>−</mo><mover><mi>Y</mi><mo accent="true">¯</mo></mover><mo form="postfix" stretchy="true">)</mo></mrow></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">s_{X}^{2} = \frac{\sum_{i = 1}^{n}\left( X_{i} - \overline{X} \right)^{2}}{n - 1},\quad\quad s_{XY} = \frac{\sum_{i = 1}^{n}\left( X_{i} - \overline{X} \right)\left( Y_{i} - \overline{Y} \right)}{n - 1}</annotation></semantics></math></div><p>Per i dati della tabella 0.1:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msup><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo>−</mo><mover><mi>X</mi><mo accent="true">¯</mo></mover><mo form="postfix" stretchy="true">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">\sum\left( X_{i} - \overline{X} \right)^{2} = 10</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msup><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>Y</mi><mi>i</mi></msub><mo>−</mo><mover><mi>Y</mi><mo accent="true">¯</mo></mover><mo form="postfix" stretchy="true">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">\sum\left( Y_{i} - \overline{Y} \right)^{2} = 10</annotation></semantics></math>
+e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo>−</mo><mover><mi>X</mi><mo accent="true">¯</mo></mover><mo form="postfix" stretchy="true">)</mo></mrow><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>Y</mi><mi>i</mi></msub><mo>−</mo><mover><mi>Y</mi><mo accent="true">¯</mo></mover><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">\sum\left( X_{i} - \overline{X} \right)\left( Y_{i} - \overline{Y} \right) = 9</annotation></semantics></math>.
+Quindi
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>s</mi><mi>X</mi><mn>2</mn></msubsup><mo>=</mo><msubsup><mi>s</mi><mi>Y</mi><mn>2</mn></msubsup><mo>=</mo><mn>2</mn><mo>,</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">s_{X}^{2} = s_{Y}^{2} = 2,50</annotation></semantics></math>
+e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mrow><mi>X</mi><mi>Y</mi></mrow></msub><mo>=</mo><mn>2</mn><mo>,</mo><mn>25</mn></mrow><annotation encoding="application/x-tex">s_{XY} = 2,25</annotation></semantics></math>.
+La correlazione è
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mrow><mi>X</mi><mi>Y</mi></mrow></msub><mo>=</mo><msub><mi>s</mi><mrow><mi>X</mi><mi>Y</mi></mrow></msub><mi>/</mi><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>s</mi><mi>X</mi></msub><msub><mi>s</mi><mi>Y</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mn>2</mn><mo>,</mo><mn>25</mn><mi>/</mi><mn>2</mn><mo>,</mo><mn>50</mn><mo>=</mo><mn>0</mn><mo>,</mo><mn>90</mn></mrow><annotation encoding="application/x-tex">r_{XY} = s_{XY}/\left( s_{X}s_{Y} \right) = 2,25/2,50 = 0,90</annotation></semantics></math>.</p><p>In forma matriciale, se
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝐙</mi><annotation encoding="application/x-tex">\mathbf{Z}</annotation></semantics></math>
+è la matrice di dimensioni
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>×</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">n \times p</annotation></semantics></math>
+degli scarti dalla media (una riga per persona, una colonna per
+variabile), la matrice di covarianza campionaria è:</p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐒</mi><mo>=</mo><mfrac><mrow><msup><mi>𝐙</mi><mi>𝖳</mi></msup><mi>𝐙</mi></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mrow><mo form="prefix" stretchy="true">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn><mo>,</mo><mn>50</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn><mo>,</mo><mn>25</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn><mo>,</mo><mn>25</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn><mo>,</mo><mn>50</mn></mtd></mtr></mtable><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{S} = \frac{\mathbf{Z}^{\mathsf{T}}\mathbf{Z}}{n - 1} = \begin{pmatrix}
+2,50 &amp; 2,25 \\
+2,25 &amp; 2,50
+\end{pmatrix}</annotation></semantics></math></div><p>Il simbolo T indica la trasposizione: righe e colonne si scambiano.
+Se
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">p = 2</annotation></semantics></math>,
+il prodotto genera una matrice
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2 \times 2</annotation></semantics></math>;
+se
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">p = 6</annotation></semantics></math>,
+una matrice
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>×</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">6 \times 6</annotation></semantics></math>.
+L’idea di spiegare simultaneamente le entrate di questa matrice è alla
+base dei modelli fattoriali e dei SEM di covarianza.</p></div></details><details class="sheet" id="scheda-0b"><summary>0.B. Da
+dove vengono i coefficienti della regressione?</summary><div class="sheet-body"><p>I minimi quadrati ordinari (OLS) stimano intercetta e pendenza
+minimizzando
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∑</mo><mi>i</mi><mrow></mrow></msubsup><msup><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>Y</mi><mi>i</mi></msub><mo>−</mo><mi>a</mi><mo>−</mo><mi>b</mi><msub><mi>X</mi><mi>i</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sum_{i}^{}\left( Y_{i} - a - bX_{i} \right)^{2}</annotation></semantics></math>.
+Ponendo a zero le derivate rispetto ad
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>,
+si ottengono:</p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mfrac><msub><mi>s</mi><mrow><mi>X</mi><mi>Y</mi></mrow></msub><msubsup><mi>s</mi><mi>X</mi><mn>2</mn></msubsup></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><mo>,</mo><mn>25</mn></mrow><mrow><mn>2</mn><mo>,</mo><mn>50</mn></mrow></mfrac><mo>=</mo><mn>0</mn><mo>,</mo><mn>90</mn><mo>,</mo><mspace width="1.0em"></mspace><mspace width="1.0em"></mspace><mi>a</mi><mo>=</mo><mover><mi>Y</mi><mo accent="true">¯</mo></mover><mo>−</mo><mi>b</mi><mover><mi>X</mi><mo accent="true">¯</mo></mover><mo>=</mo><mn>4</mn><mo>−</mo><mn>0</mn><mo>,</mo><mn>90</mn><mo>⋅</mo><mn>3</mn><mo>=</mo><mn>1</mn><mo>,</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">b = \frac{s_{XY}}{s_{X}^{2}} = \frac{2,25}{2,50} = 0,90,\quad\quad a = \overline{Y} - b\overline{X} = 4 - 0,90 \cdot 3 = 1,30</annotation></semantics></math></div><p>Per verificare il risultato possiamo calcolare tutti i residui,
+osservato meno predetto.</p><div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th><strong>Persona</strong></th>
+<th><strong>Y osservato</strong></th>
+<th><strong>Ŷ predetto</strong></th>
+<th><strong>Residuo</strong></th>
+<th><strong>Residuo²</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>2</td>
+<td>2,20</td>
+<td>−0,20</td>
+<td>0,04</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>4</td>
+<td>3,10</td>
+<td>0,90</td>
+<td>0,81</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>3</td>
+<td>4,00</td>
+<td>−1,00</td>
+<td>1,00</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>5</td>
+<td>4,90</td>
+<td>0,10</td>
+<td>0,01</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>6</td>
+<td>5,80</td>
+<td>0,20</td>
+<td>0,04</td>
+</tr>
+<tr class="even">
+<td>Somma</td>
+<td></td>
+<td></td>
+<td>0,00</td>
+<td>1,90</td>
+</tr>
+</tbody>
+</table></div><p>La somma dei quadrati totale, calcolata rispetto alla media di Y, è
+10. Il coefficiente di determinazione del modello con intercetta è
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn><mo>−</mo><mn>1</mn><mo>,</mo><mn>90</mn><mi>/</mi><mn>10</mn><mo>=</mo><mn>0</mn><mo>,</mo><mn>81</mn></mrow><annotation encoding="application/x-tex">R^{2} = 1 - 1,90/10 = 0,81</annotation></semantics></math>.
+In regressione multipla, con matrice dei predittori
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝐗</mi><annotation encoding="application/x-tex">\mathbf{X}</annotation></semantics></math>
+che include una colonna di 1 per l’intercetta, la soluzione OLS è
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>𝛃</mi><mo accent="true">̂</mo></mover><mo>=</mo><msup><mrow><mo form="prefix" stretchy="true">(</mo><msup><mi>𝐗</mi><mi>𝖳</mi></msup><mi>𝐗</mi><mo form="postfix" stretchy="true">)</mo></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msup><msup><mi>𝐗</mi><mi>𝖳</mi></msup><mi>𝐲</mi></mrow><annotation encoding="application/x-tex">\widehat{\mathbf{\beta}} = \left( \mathbf{X}^{\mathsf{T}}\mathbf{X} \right)^{- 1}\mathbf{X}^{\mathsf{T}}\mathbf{y}</annotation></semantics></math>,
+se le colonne sono linearmente indipendenti. La logica rimane la stessa:
+minimizzare la somma dei quadrati dei residui.</p></div></details><details class="sheet" id="scheda-0c"><summary>0.C. Il
+modello fattoriale comune in forma matriciale</summary><div class="sheet-body"><p>La notazione matriciale consente di esprimere tutte le equazioni
+degli indicatori in un’unica formula. Per una persona
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+(con indicatori centrati):</p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐲</mi><mi>i</mi></msub><mo>=</mo><mi>𝚲</mi><msub><mi>𝐟</mi><mi>i</mi></msub><mo>+</mo><msub><mi>𝛆</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\mathbf{y}_{i} = \mathbf{\Lambda}\mathbf{f}_{i} + \mathbf{\varepsilon}_{i}</annotation></semantics></math></div><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝐲</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\mathbf{y}_{i}</annotation></semantics></math>
+è il vettore dei
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+indicatori osservati,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝐟</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\mathbf{f}_{i}</annotation></semantics></math>
+il vettore dei
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+fattori latenti,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝚲</mi><annotation encoding="application/x-tex">\mathbf{\Lambda}</annotation></semantics></math>
+la matrice
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>×</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">p \times q</annotation></semantics></math>
+dei loadings e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝛆</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\mathbf{\varepsilon}_{i}</annotation></semantics></math>
+il vettore dei residui. Se fattori e residui sono incorrelati, la
+matrice di covarianza implicata dal modello è:</p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝚺</mi><mo>=</mo><mi>𝚲</mi><mi>𝚽</mi><msup><mi>𝚲</mi><mi>𝖳</mi></msup><mo>+</mo><mi>𝚯</mi></mrow><annotation encoding="application/x-tex">\mathbf{\Sigma} = \mathbf{\Lambda}\mathbf{\Phi}\mathbf{\Lambda}^{\mathsf{T}} + \mathbf{\Theta}</annotation></semantics></math></div><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝚽</mi><annotation encoding="application/x-tex">\mathbf{\Phi}</annotation></semantics></math>
+contiene le varianze e covarianze dei fattori;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝚯</mi><annotation encoding="application/x-tex">\mathbf{\Theta}</annotation></semantics></math>
+quelle dei residui, normalmente diagonale nell’EFA classica. Il primo
+termine rappresenta la parte comune della covarianza, il secondo la
+parte unica o residua. Il modello fattoriale non stima ciascuna
+covarianza indipendentemente: la ricostruisce a partire da un insieme di
+parametri.</p><p><strong>Esempio.</strong> Usiamo la struttura ideale della tabella
+0.3. I fattori sono standardizzati, con correlazione 0,30. S1 e S2 hanno
+loadings 0,80 e 0,70 sul primo fattore, R1 ha loading 0,80 sul secondo.
+Se i residui sono incorrelati, il modello implica:</p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>o</mi><mi>v</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>S</mi><mn>1</mn><mo>,</mo><mi>S</mi><mn>2</mn><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mn>0</mn><mo>,</mo><mn>80</mn><mo>⋅</mo><mn>0</mn><mo>,</mo><mn>70</mn><mo>=</mo><mn>0</mn><mo>,</mo><mn>56</mn></mrow><annotation encoding="application/x-tex">Cov(S1,S2) = 0,80 \cdot 0,70 = 0,56</annotation></semantics></math></div><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>o</mi><mi>v</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>S</mi><mn>1</mn><mo>,</mo><mi>R</mi><mn>1</mn><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mn>0</mn><mo>,</mo><mn>80</mn><mo>⋅</mo><mn>0</mn><mo>,</mo><mn>30</mn><mo>⋅</mo><mn>0</mn><mo>,</mo><mn>80</mn><mo>=</mo><mn>0</mn><mo>,</mo><mn>192</mn></mrow><annotation encoding="application/x-tex">Cov(S1,R1) = 0,80 \cdot 0,30 \cdot 0,80 = 0,192</annotation></semantics></math></div><div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th><strong>Σ implicata
+(arrotondata)</strong></th>
+<th><strong>S1</strong></th>
+<th><strong>S2</strong></th>
+<th><strong>S3</strong></th>
+<th><strong>R1</strong></th>
+<th><strong>R2</strong></th>
+<th><strong>R3</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S1</td>
+<td>1,00</td>
+<td>0,56</td>
+<td>0,60</td>
+<td>0,19</td>
+<td>0,18</td>
+<td>0,17</td>
+</tr>
+<tr class="even">
+<td>S2</td>
+<td>0,56</td>
+<td>1,00</td>
+<td>0,53</td>
+<td>0,17</td>
+<td>0,16</td>
+<td>0,15</td>
+</tr>
+<tr class="odd">
+<td>S3</td>
+<td>0,60</td>
+<td>0,53</td>
+<td>1,00</td>
+<td>0,18</td>
+<td>0,17</td>
+<td>0,16</td>
+</tr>
+<tr class="even">
+<td>R1</td>
+<td>0,19</td>
+<td>0,17</td>
+<td>0,18</td>
+<td>1,00</td>
+<td>0,60</td>
+<td>0,56</td>
+</tr>
+<tr class="odd">
+<td>R2</td>
+<td>0,18</td>
+<td>0,16</td>
+<td>0,17</td>
+<td>0,60</td>
+<td>1,00</td>
+<td>0,53</td>
+</tr>
+<tr class="even">
+<td>R3</td>
+<td>0,17</td>
+<td>0,15</td>
+<td>0,16</td>
+<td>0,56</td>
+<td>0,53</td>
+<td>1,00</td>
+</tr>
+</tbody>
+</table></div><p><em>Tabella 0.4. Matrice teorica di correlazione implicata dai
+loadings della tabella 0.3; non una matrice campionaria
+osservata.</em></p><p>La comunalità dell’item
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>
+è l’elemento diagonale corrispondente della matrice comune:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>h</mi><mi>j</mi><mn>2</mn></msubsup><mo>=</mo><msubsup><mi>𝛌</mi><mi>j</mi><mi>𝖳</mi></msubsup><mi>𝚽</mi><msub><mi>𝛌</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">h_{j}^{2} = \mathbf{\lambda}_{j}^{\mathsf{T}}\mathbf{\Phi}\mathbf{\lambda}_{j}</annotation></semantics></math>,
+dove
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝛌</mi><mi>j</mi></msub><annotation encoding="application/x-tex">\mathbf{\lambda}_{j}</annotation></semantics></math>
+è il vettore colonna dei suoi loadings. Con fattori ortogonali
+standardizzati, coincide con la somma dei quadrati delle saturazioni;
+con fattori correlati include anche i loro prodotti incrociati. Per un
+indicatore standardizzato, l’unicità è
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msubsup><mi>h</mi><mi>j</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">1 - h_{j}^{2}</annotation></semantics></math>.</p><p>Questa formula ricomparirà nel capitolo 2: la CFA e i SEM di
+covarianza utilizzano la stessa logica per confrontare la matrice
+implicata dal modello con quella osservata.</p></div></details><details class="sheet" id="scheda-0d"><summary>0.D. Autovalori,
+dimensionalità e rotazioni</summary><div class="sheet-body"><p>Gli autovalori di una matrice di correlazione descrivono quanta
+variabilità totale è associata alle direzioni principali nello spazio
+delle variabili. Se
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝐑</mi><annotation encoding="application/x-tex">\mathbf{R}</annotation></semantics></math>
+è la matrice e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝐯</mi><annotation encoding="application/x-tex">\mathbf{v}</annotation></semantics></math>
+un autovettore, vale
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐑</mi><mi>𝐯</mi><mo>=</mo><mi>d</mi><mi>𝐯</mi></mrow><annotation encoding="application/x-tex">\mathbf{R}\mathbf{v} = d\mathbf{v}</annotation></semantics></math>,
+dove
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+è l’autovalore. Per sei variabili standardizzate la somma degli
+autovalori di
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝐑</mi><annotation encoding="application/x-tex">\mathbf{R}</annotation></semantics></math>
+è 6. Per la matrice teorica non arrotondata della tabella 0.4, gli
+autovalori sono circa 2,63; 1,62; 0,48; 0,48; 0,40; 0,39. Due direzioni
+concentrano molta variabilità, ma ciò non equivale a dimostrare che
+esistano esattamente due fattori comuni. Gli autovalori della matrice
+completa descrivono la varianza totale, non soltanto quella comune.</p><p>L’<strong>analisi parallela</strong> confronta gli autovalori dei
+dati con quelli attesi in dati casuali di dimensioni comparabili; le
+versioni per componenti e fattori comuni usano procedure coerenti con il
+rispettivo obiettivo. È un criterio informativo, da integrare con
+interpretabilità, qualità dei dati e teoria (Fabrigar et al., 1999;
+Horn, 1965).</p><p>La rotazione sfrutta il fatto che più soluzioni fattoriali possono
+riprodurre la stessa matrice di covarianza. Per una trasformazione
+invertibile
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝐓</mi><annotation encoding="application/x-tex">\mathbf{T}</annotation></semantics></math>
+possiamo ridefinire i loadings e i fattori mantenendo invariato il
+prodotto che genera gli indicatori:</p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>𝚲</mi><mrow><mi>r</mi><mi>o</mi><mi>t</mi></mrow></msup><mo>=</mo><mi>𝚲</mi><mi>𝐓</mi><mo>,</mo><mspace width="1.0em"></mspace><mspace width="1.0em"></mspace><msubsup><mi>𝐟</mi><mi>i</mi><mrow><mi>r</mi><mi>o</mi><mi>t</mi></mrow></msubsup><mo>=</mo><msup><mi>𝐓</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><msub><mi>𝐟</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\mathbf{\Lambda}^{rot} = \mathbf{\Lambda}\mathbf{T},\quad\quad\mathbf{f}_{i}^{rot} = \mathbf{T}^{- 1}\mathbf{f}_{i}</annotation></semantics></math></div><p>La covarianza dei nuovi fattori diventa
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>𝚽</mi><mrow><mi>r</mi><mi>o</mi><mi>t</mi></mrow></msup><mo>=</mo><msup><mi>𝐓</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>𝚽</mi><msup><mrow><mo form="prefix" stretchy="true">(</mo><msup><mi>𝐓</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo form="postfix" stretchy="true">)</mo></mrow><mi>𝖳</mi></msup></mrow><annotation encoding="application/x-tex">\mathbf{\Phi}^{rot} = \mathbf{T}^{- 1}\mathbf{\Phi}\left( \mathbf{T}^{- 1} \right)^{\mathsf{T}}</annotation></semantics></math>;
+la matrice di covarianza implicata rimane invariata. Una rotazione
+ortogonale mantiene i fattori ortogonali quando la soluzione iniziale è
+ortogonale; una obliqua permette correlazioni fra fattori. In una
+soluzione obliqua standardizzata distinguiamo la matrice
+<strong>pattern</strong>, cioè i coefficienti fattoriali, e la matrice
+<strong>structure</strong>, cioè le correlazioni item-fattore, data da
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝚲</mi><mi>𝚽</mi></mrow><annotation encoding="application/x-tex">\mathbf{\Lambda}\mathbf{\Phi}</annotation></semantics></math>.
+Un item può correlare con un fattore anche perché questo è correlato con
+un altro fattore sul quale l’item satura.</p><p>La rotazione non costituisce una prova dell’esistenza di una
+particolare teoria psicologica: serve a rendere leggibile una struttura
+compatibile con le associazioni osservate.</p></div></details><details class="sheet" id="scheda-0e"><summary>0.E. Inferenza OLS e intervalli predittivi</summary><div class="sheet-body"><p>Con intercetta e un predittore,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><msup><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo>−</mo><mover><mi>X</mi><mo accent="true">‾</mo></mover><mo form="postfix" stretchy="true">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">S_{xx}=\sum_i(X_i-\bar X)^2</annotation></semantics></math>.
+Dalle condizioni dei minimi quadrati si ricava
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo>−</mo><mover><mi>X</mi><mo accent="true">‾</mo></mover><mo form="postfix" stretchy="true">)</mo></mrow><msub><mi>Y</mi><mi>i</mi></msub><mi>/</mi><msub><mi>S</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub></mrow><annotation encoding="application/x-tex">b=\sum_i(X_i-\bar X)Y_i/S_{xx}</annotation></semantics></math>.
+Se gli errori sono indipendenti, omoschedastici con varianza
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>σ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\sigma^2</annotation></semantics></math>
+e media condizionale zero, la varianza condizionale della pendenza è
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup><mi>/</mi><msub><mi>S</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\sigma^2/S_{xx}</annotation></semantics></math>,
+perché la pendenza è una combinazione lineare dei valori osservati. La
+stima di
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>σ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\sigma^2</annotation></semantics></math>
+è
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>S</mi><mi>E</mi><mi>/</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>n</mi><mo>−</mo><mn>2</mn><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">SSE/(n-2)</annotation></semantics></math>.
+Con normalità degli errori la statistica t è esatta condizionatamente ai
+predittori.</p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Var</mo><mrow><mo form="prefix" stretchy="true">(</mo><mover><mi>Y</mi><mo accent="true">̂</mo></mover><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo form="postfix" stretchy="true">)</mo></mrow><mo>∣</mo><mi>X</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><msup><mi>σ</mi><mn>2</mn></msup><mrow><mo form="prefix" stretchy="true">[</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><mo>+</mo><mfrac><msup><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>−</mo><mover><mi>X</mi><mo accent="true">‾</mo></mover><mo form="postfix" stretchy="true">)</mo></mrow><mn>2</mn></msup><msub><mi>S</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub></mfrac><mo form="postfix" stretchy="true">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\operatorname{Var}(\widehat Y(x_0)\mid X)=\sigma^2\left[\frac1n+\frac{(x_0-\bar X)^2}{S_{xx}}\right].</annotation></semantics></math></div><p>Per una nuova osservazione indipendente si aggiunge
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>σ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\sigma^2</annotation></semantics></math>.
+Sostituendo la stima di varianza e moltiplicando la radice per
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mrow><mi>n</mi><mo>−</mo><mn>2</mn><mo>,</mo><mn>0.975</mn></mrow></msub><annotation encoding="application/x-tex">t_{n-2,0.975}</annotation></semantics></math>
+si ottengono le semiampiezze degli intervalli. Per il caso originale a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">x_0=2</annotation></semantics></math>,
+il termine fra parentesi vale 0,30: l’errore standard della media è
+0,436, quello della nuova osservazione è
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>796</mn><msqrt><mrow><mn>1</mn><mo>,</mo><mn>30</mn></mrow></msqrt><mo>=</mo><mn>0</mn><mo>,</mo><mn>907</mn></mrow><annotation encoding="application/x-tex">0{,}796\sqrt{1{,}30}=0{,}907</annotation></semantics></math>.
+Si vede anche perché le previsioni lontane da
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>X</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar X</annotation></semantics></math>
+diventano più incerte; l’estrapolazione può inoltre violare la forma
+lineare.</p></div></details><details class="sheet" id="scheda-0f"><summary>0.F. Regressione multipla, proiezioni e
+collinearità</summary><div class="sheet-body"><p>Con matrice del disegno
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝐗</mi><annotation encoding="application/x-tex">\mathbf X</annotation></semantics></math>
+di rango pieno (inclusa una colonna di 1), la stima OLS soddisfa
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>𝐗</mi><mi>𝖳</mi></msup><mrow><mo form="prefix" stretchy="true">(</mo><mi>𝐲</mi><mo>−</mo><mi>𝐗</mi><mover><mi>𝛃</mi><mo accent="true">̂</mo></mover><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\mathbf X^\mathsf T(\mathbf y-\mathbf X\widehat{\boldsymbol\beta})=0</annotation></semantics></math>.
+Da qui:</p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>𝛃</mi><mo accent="true">̂</mo></mover><mo>=</mo><msup><mrow><mo form="prefix" stretchy="true">(</mo><msup><mi>𝐗</mi><mi>𝖳</mi></msup><mi>𝐗</mi><mo form="postfix" stretchy="true">)</mo></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msup><msup><mi>𝐗</mi><mi>𝖳</mi></msup><mi>𝐲</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\widehat{\boldsymbol\beta}=(\mathbf X^\mathsf T\mathbf X)^{-1}\mathbf X^\mathsf T\mathbf y.</annotation></semantics></math></div><p>La matrice di covarianza classica è
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>s</mi><mi>e</mi><mn>2</mn></msubsup><msup><mrow><mo form="prefix" stretchy="true">(</mo><msup><mi>𝐗</mi><mi>𝖳</mi></msup><mi>𝐗</mi><mo form="postfix" stretchy="true">)</mo></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">s_e^2(\mathbf X^\mathsf T\mathbf X)^{-1}</annotation></semantics></math>.
+In scala standardizzata, con due predittori X e Z, la soluzione delle
+due equazioni normali è</p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>X</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>r</mi><mrow><mi>X</mi><mi>Y</mi></mrow></msub><mo>−</mo><msub><mi>r</mi><mrow><mi>X</mi><mi>Z</mi></mrow></msub><msub><mi>r</mi><mrow><mi>Z</mi><mi>Y</mi></mrow></msub></mrow><mrow><mn>1</mn><mo>−</mo><msubsup><mi>r</mi><mrow><mi>X</mi><mi>Z</mi></mrow><mn>2</mn></msubsup></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>b</mi><mi>Z</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>r</mi><mrow><mi>Z</mi><mi>Y</mi></mrow></msub><mo>−</mo><msub><mi>r</mi><mrow><mi>X</mi><mi>Z</mi></mrow></msub><msub><mi>r</mi><mrow><mi>X</mi><mi>Y</mi></mrow></msub></mrow><mrow><mn>1</mn><mo>−</mo><msubsup><mi>r</mi><mrow><mi>X</mi><mi>Z</mi></mrow><mn>2</mn></msubsup></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">b_X=\frac{r_{XY}-r_{XZ}r_{ZY}}{1-r_{XZ}^2},\qquad b_Z=\frac{r_{ZY}-r_{XZ}r_{XY}}{1-r_{XZ}^2}.</annotation></semantics></math></div><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>=</mo><msub><mi>b</mi><mi>X</mi></msub><msub><mi>r</mi><mrow><mi>X</mi><mi>Y</mi></mrow></msub><mo>+</mo><msub><mi>b</mi><mi>Z</mi></msub><msub><mi>r</mi><mrow><mi>Z</mi><mi>Y</mi></mrow></msub><mo>=</mo><msubsup><mi>b</mi><mi>X</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>b</mi><mi>Z</mi><mn>2</mn></msubsup><mo>+</mo><mn>2</mn><msub><mi>b</mi><mi>X</mi></msub><msub><mi>b</mi><mi>Z</mi></msub><msub><mi>r</mi><mrow><mi>X</mi><mi>Z</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">R^2=b_Xr_{XY}+b_Zr_{ZY}=b_X^2+b_Z^2+2b_Xb_Zr_{XZ}.</annotation></semantics></math></div><p>Si vede che
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>X</mi></msub><annotation encoding="application/x-tex">b_X</annotation></semantics></math>
+dipende dall’informazione in X non già contenuta in Z. Il teorema di
+Frisch–Waugh–Lovell consente di ricavare lo stesso coefficiente
+regredendo i residui di Y (dopo aver rimosso Z) sui residui di X (dopo
+aver rimosso Z). La varianza dei residui di X è
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msubsup><mi>r</mi><mrow><mi>X</mi><mi>Z</mi></mrow><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">1-r_{XZ}^2</annotation></semantics></math>.
+Quando tende a zero, si perde la possibilità di isolare il contributo di
+X. Con più predittori,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mi>I</mi><msub><mi>F</mi><mi>j</mi></msub><mo>=</mo><mn>1</mn><mi>/</mi><mrow><mo form="prefix" stretchy="true">(</mo><mn>1</mn><mo>−</mo><msubsup><mi>R</mi><mi>j</mi><mn>2</mn></msubsup><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">VIF_j=1/(1-R_j^2)</annotation></semantics></math>,
+dove
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>R</mi><mi>j</mi><mn>2</mn></msubsup><annotation encoding="application/x-tex">R_j^2</annotation></semantics></math>
+è quello della regressione del predittore j sugli altri.</p><p>La matrice di proiezione
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐇</mi><mo>=</mo><mi>𝐗</mi><msup><mrow><mo form="prefix" stretchy="true">(</mo><msup><mi>𝐗</mi><mi>𝖳</mi></msup><mi>𝐗</mi><mo form="postfix" stretchy="true">)</mo></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msup><msup><mi>𝐗</mi><mi>𝖳</mi></msup></mrow><annotation encoding="application/x-tex">\mathbf H=\mathbf X(\mathbf X^\mathsf T\mathbf X)^{-1}\mathbf X^\mathsf T</annotation></semantics></math>
+restituisce i predetti
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>𝐲</mi><mo accent="true">̂</mo></mover><mo>=</mo><mi>𝐇</mi><mi>𝐲</mi></mrow><annotation encoding="application/x-tex">\widehat{\mathbf y}=\mathbf H\mathbf y</annotation></semantics></math>.
+I valori
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><annotation encoding="application/x-tex">h_{ii}</annotation></semantics></math>
+sono leve; in regressione semplice valgono
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>n</mi><mo>+</mo><msup><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo>−</mo><mover><mi>X</mi><mo accent="true">‾</mo></mover><mo form="postfix" stretchy="true">)</mo></mrow><mn>2</mn></msup><mi>/</mi><msub><mi>S</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub></mrow><annotation encoding="application/x-tex">1/n+(X_i-\bar X)^2/S_{xx}</annotation></semantics></math>.
+La distanza di Cook, con k parametri inclusa intercetta, è</p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>i</mi></msub><mo>=</mo><mfrac><msubsup><mi>e</mi><mi>i</mi><mn>2</mn></msubsup><mrow><mi>k</mi><msubsup><mi>s</mi><mi>e</mi><mn>2</mn></msubsup></mrow></mfrac><mfrac><msub><mi>h</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><msup><mrow><mo form="prefix" stretchy="true">(</mo><mn>1</mn><mo>−</mo><msub><mi>h</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><mo form="postfix" stretchy="true">)</mo></mrow><mn>2</mn></msup></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">D_i=\frac{e_i^2}{k s_e^2}\frac{h_{ii}}{(1-h_{ii})^2}.</annotation></semantics></math></div><p>Con eteroschedasticità si può stimare una covarianza robusta, ad
+esempio HC3, sostituendo la matrice centrale della forma sandwich con
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>diag</mo><mrow><mo form="prefix" stretchy="true">(</mo><msubsup><mi>e</mi><mi>i</mi><mn>2</mn></msubsup><mi>/</mi><msup><mrow><mo form="prefix" stretchy="true">(</mo><mn>1</mn><mo>−</mo><msub><mi>h</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><mo form="postfix" stretchy="true">)</mo></mrow><mn>2</mn></msup><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\operatorname{diag}(e_i^2/(1-h_{ii})^2)</annotation></semantics></math>.
+Ciò non risolve endogeneità o dipendenza fra persone. Per confrontare
+modelli annidati con ipotesi classiche:</p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mfrac><mrow><mrow><mo form="prefix" stretchy="true">(</mo><mi>S</mi><mi>S</mi><msub><mi>E</mi><mi>R</mi></msub><mo>−</mo><mi>S</mi><mi>S</mi><msub><mi>E</mi><mi>F</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow><mi>/</mi><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>k</mi><mi>F</mi></msub><mo>−</mo><msub><mi>k</mi><mi>R</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow></mrow><mrow><mi>S</mi><mi>S</mi><msub><mi>E</mi><mi>F</mi></msub><mi>/</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>n</mi><mo>−</mo><msub><mi>k</mi><mi>F</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">F=\frac{(SSE_R-SSE_F)/(k_F-k_R)}{SSE_F/(n-k_F)}.</annotation></semantics></math></div><p>R è il modello ristretto, F quello completo. Il confronto richiede
+gli stessi dati e lo stesso esito.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mn>2</mn></msup><annotation encoding="application/x-tex">R^2</annotation></semantics></math>
+cresce aggiungendo predittori;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mn>2</mn></msup><annotation encoding="application/x-tex">R^2</annotation></semantics></math>
+corretto penalizza i parametri, ma non sostituisce la validazione fuori
+campione.</p></div></details><details class="sheet" id="scheda-0g"><summary>0.G. Dimensionalità, identificazione e qualità della
+matrice</summary><div class="sheet-body"><p>Per p indicatori, la matrice simmetrica contiene
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo form="postfix" stretchy="true">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">p(p+1)/2</annotation></semantics></math>
+elementi distinti. Consideriamo una EFA a m fattori ortogonali di
+varianza unitaria e residui diagonali. Contiamo pm loadings e p unicità,
+sottraendo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo form="postfix" stretchy="true">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">m(m-1)/2</annotation></semantics></math>
+gradi di libertà di rotazione ortogonale che non modificano la
+covarianza. Il conteggio generico è</p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>f</mi><mo>=</mo><mfrac><mrow><mi>p</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo form="postfix" stretchy="true">)</mo></mrow></mrow><mn>2</mn></mfrac><mo>−</mo><mi>p</mi><mi>m</mi><mo>−</mo><mi>p</mi><mo>+</mo><mfrac><mrow><mi>m</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo form="postfix" stretchy="true">)</mo></mrow></mrow><mn>2</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">df=\frac{p(p+1)}2-pm-p+\frac{m(m-1)}2.</annotation></semantics></math></div><p>Per p=6, m=2: 21 − 12 − 6 + 1 = 4. È un conteggio necessario, non una
+prova di identificazione locale; servono rango adeguato e soluzione
+regolare. La soluzione obliqua equivalente non aggiunge informazioni
+osservabili. In ML gaussiana una funzione di discrepanza rispetto alla
+matrice campionaria S (definita positiva) è</p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mrow><mi>M</mi><mi>L</mi></mrow></msub><mo>=</mo><mo>log</mo><mrow><mo form="prefix" stretchy="true">|</mo><mi>Σ</mi><mo form="postfix" stretchy="true">|</mo></mrow><mo>+</mo><mo>tr</mo><mrow><mo form="prefix" stretchy="true">(</mo><mi>S</mi><msup><mi>Σ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo form="postfix" stretchy="true">)</mo></mrow><mo>−</mo><mo>log</mo><mrow><mo form="prefix" stretchy="true">|</mo><mi>S</mi><mo form="postfix" stretchy="true">|</mo></mrow><mo>−</mo><mi>p</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">F_{ML}=\log|\Sigma|+\operatorname{tr}(S\Sigma^{-1})-\log|S|-p.</annotation></semantics></math></div><p>Sotto condizioni regolari e una convenzione campionaria coerente, la
+statistica scalata con n (o n−1) ha distribuzione asintotica chi-quadro.
+Minres minimizza invece discrepanze quadratiche tra correlazioni
+riprodotte e osservate, secondo la propria definizione. Non trasportare
+test ML a procedure che non li giustificano. Il KMO globale è</p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mi>M</mi><mi>O</mi><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mrow><mi>j</mi><mo>&lt;</mo><mi>k</mi></mrow></munder><msubsup><mi>r</mi><mrow><mi>j</mi><mi>k</mi></mrow><mn>2</mn></msubsup></mrow><mrow><munder><mo>∑</mo><mrow><mi>j</mi><mo>&lt;</mo><mi>k</mi></mrow></munder><msubsup><mi>r</mi><mrow><mi>j</mi><mi>k</mi></mrow><mn>2</mn></msubsup><mo>+</mo><munder><mo>∑</mo><mrow><mi>j</mi><mo>&lt;</mo><mi>k</mi></mrow></munder><msubsup><mi>p</mi><mrow><mi>j</mi><mi>k</mi></mrow><mn>2</mn></msubsup></mrow></mfrac><mo>,</mo></mrow><annotation encoding="application/x-tex">KMO=\frac{\sum_{j&lt;k}r_{jk}^2}{\sum_{j&lt;k}r_{jk}^2+\sum_{j&lt;k}p_{jk}^2},</annotation></semantics></math></div><p>dove
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub><annotation encoding="application/x-tex">p_{jk}</annotation></semantics></math>
+è la correlazione parziale al netto degli altri item, ricavata
+dall’inversa della matrice di correlazione. Con dati indipendenti
+gaussiani, il test approssimato di Bartlett per l’identità è
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mrow><mo form="prefix" stretchy="true">[</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>−</mo><mrow><mo form="prefix" stretchy="true">(</mo><mn>2</mn><mi>p</mi><mo>+</mo><mn>5</mn><mo form="postfix" stretchy="true">)</mo></mrow><mi>/</mi><mn>6</mn><mo form="postfix" stretchy="true">]</mo></mrow><mo>log</mo><mrow><mo form="prefix" stretchy="true">|</mo><mi>R</mi><mo form="postfix" stretchy="true">|</mo></mrow></mrow><annotation encoding="application/x-tex">-[n-1-(2p+5)/6]\log|R|</annotation></semantics></math>
+con
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>p</mi><mo>−</mo><mn>1</mn><mo form="postfix" stretchy="true">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">p(p-1)/2</annotation></semantics></math>
+df. Non è un test del modello a m fattori. Per 16 item, 120 df; per 32,
+496. Questo spiega il controllo aritmetico nell’articolo.</p></div></details><details class="sheet" id="scheda-0h"><summary>0.H. Dal modello fattoriale all’affidabilità del
+punteggio</summary><div class="sheet-body"><p>Con
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐲</mi><mo>=</mo><mi>Λ</mi><mi>𝐟</mi><mo>+</mo><mi>𝛆</mi></mrow><annotation encoding="application/x-tex">\mathbf y=\Lambda\mathbf f+\boldsymbol\varepsilon</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Cov</mo><mrow><mo form="prefix" stretchy="true">(</mo><mi>𝐟</mi><mo>,</mo><mi>𝛆</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\operatorname{Cov}(\mathbf f,\boldsymbol\varepsilon)=0</annotation></semantics></math>,
+la covarianza comune è
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mi>Λ</mi><mi>Φ</mi><msup><mi>Λ</mi><mi>𝖳</mi></msup></mrow><annotation encoding="application/x-tex">C=\Lambda\Phi\Lambda^\mathsf T</annotation></semantics></math>,
+quella totale
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Σ</mi><mo>=</mo><mi>C</mi><mo>+</mo><mi>Θ</mi></mrow><annotation encoding="application/x-tex">\Sigma=C+\Theta</annotation></semantics></math>.
+Per un punteggio
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><msup><mi>𝐰</mi><mi>𝖳</mi></msup><mi>𝐲</mi></mrow><annotation encoding="application/x-tex">s=\mathbf w^\mathsf T\mathbf y</annotation></semantics></math>,
+la quota della varianza riprodotta da tutti i fattori comuni è</p><div class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>=</mo><mfrac><mrow><msup><mi>𝐰</mi><mi>𝖳</mi></msup><mi>C</mi><mi>𝐰</mi></mrow><mrow><msup><mi>𝐰</mi><mi>𝖳</mi></msup><mi>Σ</mi><mi>𝐰</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\omega_{\mathrm{comune}}=\frac{\mathbf w^\mathsf T C\mathbf w}{\mathbf w^\mathsf T\Sigma\mathbf w}.</annotation></semantics></math></div><p>Se l’obiettivo è un solo fattore, occorre precisare quale quota è
+segnale; con fattori correlati non si possono attribuire senza
+assunzioni i termini incrociati. Per tre item S della tabella 0.3,
+modello unidimensionale con loadings 0,80, 0,70, 0,75 e residui
+indipendenti, la somma ha varianza comune
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>,</mo><msup><mn>25</mn><mn>2</mn></msup><mo>=</mo><mn>5</mn><mo>,</mo><mn>0625</mn></mrow><annotation encoding="application/x-tex">2{,}25^2=5{,}0625</annotation></semantics></math>
+e varianza residua
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>36</mn><mo>+</mo><mn>0</mn><mo>,</mo><mn>51</mn><mo>+</mo><mn>0</mn><mo>,</mo><mn>4375</mn><mo>=</mo><mn>1</mn><mo>,</mo><mn>3075</mn></mrow><annotation encoding="application/x-tex">0{,}36+0{,}51+0{,}4375=1{,}3075</annotation></semantics></math>.
+Omega è circa 0,795. Alpha è
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>/</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>p</mi><mo>−</mo><mn>1</mn><mo form="postfix" stretchy="true">)</mo></mrow><mrow><mo form="prefix" stretchy="true">[</mo><mn>1</mn><mo>−</mo><mo>tr</mo><mrow><mo form="prefix" stretchy="true">(</mo><mi>Σ</mi><mo form="postfix" stretchy="true">)</mo></mrow><mi>/</mi><mrow><mo form="prefix" stretchy="true">(</mo><msup><mn>𝟏</mn><mi>𝖳</mi></msup><mi>Σ</mi><mn>𝟏</mn><mo form="postfix" stretchy="true">)</mo></mrow><mo form="postfix" stretchy="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">p/(p-1)[1-\operatorname{tr}(\Sigma)/(\mathbf1^\mathsf T\Sigma\mathbf1)]</annotation></semantics></math>,
+qui circa 0,794. La vicinanza numerica non prova tau-equivalenza, né
+generalizza a strutture diverse. Un punteggio affidabile non è
+necessariamente valido, e l’affidabilità tra persone non implica
+affidabilità del cambiamento nella persona: questo tornerà nei capitoli
+3 e 5.</p></div></details></section><section class="chapter-section" id="riferimenti"><span class="eyebrow section-tag">Fonti</span><h2>Riferimenti e letture consigliate</h2><p>Fabrigar, L. R., Wegener, D. T., MacCallum, R. C., &amp; Strahan, E.
+J. (1999). Evaluating the use of exploratory factor analysis in
+psychological research. <em>Psychological Methods, 4</em>(3), 272–299.
+https://doi.org/10.1037/1082-989X.4.3.272</p><p>Horn, J. L. (1965). A rationale and test for the number of factors in
+factor analysis. <em>Psychometrika, 30</em>, 179–185.
+https://doi.org/10.1007/BF02289447</p><p>Cohen, J., Cohen, P., West, S. G., &amp; Aiken, L. S. (2003).
+<em>Applied multiple regression/correlation analysis for the behavioral
+sciences</em> (3rd ed.). Lawrence Erlbaum Associates.</p><p>Le presentazioni indicate nei materiali sono facoltative. Il testo contiene tutte le informazioni necessarie per comprendere gli esempi. </p><p>Lo Piccolo, E., Mariani, M. G., &amp; Petruzziello, G. (2025). Italian Validation of the Feedback Orientation Scale: Psychometric Properties and Cultural Adaptation. <em>Behavioral Sciences, 15</em>, 1740. <a href="https://doi.org/10.3390/bs15121740">doi:10.3390/bs15121740</a>.</p><p>Per un esempio empirico di regressioni multiple e interazioni: Li et al. (2019), discusso nel <a class="xref" href="capitolo1.html#articolo">capitolo 1, sezione 1.9</a>.</p></section><section class="chapter-section" id="materiali"><span class="eyebrow section-tag">Risorse complementari</span><h2>Materiali scaricabili</h2><p>Le presentazioni non sono prerequisiti per la lettura del capitolo.</p><div class="material-grid"><a download="" href="materiali/Capitolo_0_Regressione_EFA.pdf"><strong>Dispensa PDF</strong><span>Versione generata dall’HTML</span></a><a download="" href="materiali/lezione1_misura_between_within.pdf"><strong>Presentazione complementare</strong><span>Misura, persone e processi (PDF)</span></a></div></section><footer>Metodologia longitudinale in psicologia · Capitolo 0. HTML come fonte editoriale; PDF generato dalla stessa fonte. Autovalutazione locale, senza registro centralizzato.</footer></main></div><script src="app.js"></script><script src="c0/interazioni.js"></script></body></html>
