@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 
-<html lang="it"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="#213b50" name="theme-color"/><title>Capitolo 8 · DSEM: dinamica, stima e lettura critica</title><link href="style.css" rel="stylesheet"/></head><body data-chapter="8"><header class="masthead"><a class="brand" href="#inizio"><span aria-hidden="true" class="brandmark">M</span><span>Metodologia longitudinale<br/><small style="color:#c3d6e0">Prof. Davide Marocco - Università degli studi di Napoli Federico II</small></span></a><div class="mast-actions"><button aria-controls="sidebar" aria-expanded="false" class="ghost menu-toggle" id="menu-toggle">Indice</button><button aria-pressed="false" class="ghost" id="theme">Scuro</button></div></header><div class="layout"><aside class="sidebar" id="sidebar"><div class="side-header">MANUALE DIGITALE · 08 / 10</div><div class="side-title">Dynamic Structural Equation Modeling (DSEM)</div><nav aria-label="Indice del capitolo" class="side-links"><a href="#overview">Overview</a><a href="#dinamica">8.1 Dal MSEM alla dinamica</a><a href="#ar">8.2 Autoregressione</a><a href="#var">8.3 VAR(1) e cross-lag</a><a href="#eterogeneita">8.4 Eterogeneità</a><a href="#bailon">8.5 Dati Bailón</a><a href="#gap">8.6 Gap e centratura</a><a href="#stima">8.7 Stima DSEM</a><a href="#qualita-dsem">8.8 Valutare la soluzione</a><a href="#articolo">8.9 Anatomia di un articolo</a><a href="#griglia">8.10 Griglia di lettura</a><a href="#laboratorio">8.11 Esercitazione</a><a href="#verifica">8.12 Autovalutazione</a><a href="#schede">Schede formali 8.A–8.K</a><a href="#riferimenti">Riferimenti</a><a href="#materiali">Materiali scaricabili</a><a class="xref" href="capitolo2.html#qualita">Riferimento · Valutare un modello</a></nav><hr/><a class="download" download="" href="materiali/Capitolo_8_DSEM.pdf">↓ Scarica la dispensa PDF</a><span class="small">Unità autonoma · capitoli 0–9 disponibili nel sito.</span></aside><main class="main" id="inizio"><div class="hero"><span class="eyebrow">Unità 08 · Modelli dinamici in tempo discreto</span><h1>Dynamic Structural Equation Modeling (DSEM)</h1><p class="subtitle">Dinamica individuale, eterogeneità, qualità delle stime e inferenza bayesiana.</p><div class="hero-actions"><a class="button" href="#overview">Inizia la lettura</a><a class="secondary" download="Capitolo_8_DSEM.pdf" href="materiali/Capitolo_8_DSEM.pdf">↓ Dispensa PDF</a><a class="secondary" href="#laboratorio">Esercitazione facoltativa ↗</a></div><div class="pathway four-path"><a href="#overview"><strong>01 · Orientarsi</strong>Dinamica e livelli</a><a href="#dinamica"><strong>02 · Comprendere</strong>Testo e simulatori</a><a href="#articolo"><strong>03 · Valutare</strong>Lettura critica e diagnostica</a><a href="#schede"><strong>04 · Approfondire</strong>11 schede formali facoltative</a></div><div class="chapter-nav hosting-nav"><a href="index.html">Indice del manuale</a><a href="capitolo7.html">← Capitolo 7</a><a href="capitolo9.html">Capitolo 9 →</a></div></div><section class="chapter-section" id="overview"><span class="eyebrow section-tag">Livello 1 · Orientarsi</span><h2>Overview | Livello 1</h2><div class="recall"><strong>Orientamento.</strong> Between indica differenze abituali tra persone; within indica scostamenti dal livello abituale (<a class="xref" href="capitolo3.html#overview">cap. 3</a>). Il <a class="xref" href="capitolo6.html#overview">MSEM</a> separa le relazioni ai due livelli, il <a class="xref" href="capitolo7.html#overview">SEM longitudinale</a> introduce i lag, e l’<a class="xref" href="capitolo4.html#overview">EMA</a> è un disegno di raccolta, non un modello statistico. Qui combiniamo livelli e dinamica.</div><p>Nel capitolo 6 abbiamo separato le associazioni tra persone da quelle
-entro persona. Nel capitolo 7 abbiamo introdotto le relazioni tra
-occasioni successive. Il DSEM mette insieme questi due passaggi: combina
+<html lang="it"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="#213b50" name="theme-color"/><title>Capitolo 8 · DSEM: dinamica, stima e lettura critica</title><link href="style.css" rel="stylesheet"/></head><body data-chapter="8"><header class="masthead"><a class="brand" href="#inizio"><span aria-hidden="true" class="brandmark">M</span><span>Metodologia longitudinale<br/><small style="color:#c3d6e0">Prof. Davide Marocco - Università degli Studi di Napoli Federico II</small></span></a><div class="mast-actions"><button aria-controls="sidebar" aria-expanded="false" class="ghost menu-toggle" id="menu-toggle">Indice</button><button aria-pressed="false" class="ghost" id="theme">Scuro</button></div></header><div class="layout"><aside class="sidebar" id="sidebar"><div class="side-header">MANUALE DIGITALE · 08 / 10</div><div class="side-title">Dynamic Structural Equation Modeling (DSEM)</div><nav aria-label="Indice del capitolo" class="side-links"><a href="#overview">Panoramica</a><a href="#dinamica">8.1 Dal MSEM alla dinamica</a><a href="#ar">8.2 Autoregressione</a><a href="#var">8.3 VAR(1) e cross-lag</a><a href="#eterogeneita">8.4 Eterogeneità</a><a href="#bailon">8.5 Dati Bailón</a><a href="#gap">8.6 Gap e centratura</a><a href="#stima">8.7 Stima DSEM</a><a href="#qualita-dsem">8.8 Valutare la soluzione</a><a href="#articolo">8.9 Anatomia di un articolo</a><a href="#griglia">8.10 Griglia di lettura</a><a href="#laboratorio">8.11 Esercitazione</a><a href="#verifica">8.12 Autovalutazione</a><a href="#schede">Schede formali 8.A–8.K</a><a href="#riferimenti">Riferimenti</a><a href="#materiali">Materiali scaricabili</a><a class="xref" href="capitolo2.html#qualita">Riferimento · Valutare un modello</a></nav><hr/><a class="download" download="" href="materiali/Capitolo_8_DSEM.pdf">↓ Scarica la dispensa PDF</a><span class="small">Unità autonoma · capitoli 0–9 disponibili nel sito.</span></aside><main class="main" id="inizio"><div class="hero"><span class="eyebrow">Unità 08 · Modelli dinamici in tempo discreto</span><h1>Dynamic Structural Equation Modeling (DSEM)</h1><p class="subtitle">Dinamica individuale, eterogeneità, qualità delle stime e inferenza bayesiana.</p><div class="hero-actions"><a class="button" href="#overview">Inizia la lettura</a><a class="secondary" download="Capitolo_8_DSEM.pdf" href="materiali/Capitolo_8_DSEM.pdf">↓ Dispensa PDF</a><a class="secondary" href="#laboratorio">Esercitazione facoltativa ↗</a></div><div class="pathway four-path"><a href="#overview"><strong>01 · Orientarsi</strong>Dinamica e livelli</a><a href="#dinamica"><strong>02 · Comprendere</strong>Testo e simulatori</a><a href="#articolo"><strong>03 · Valutare</strong>Lettura critica e diagnostica</a><a href="#schede"><strong>04 · Approfondire</strong>11 schede formali facoltative</a></div><div class="chapter-nav hosting-nav"><a href="index.html">Indice del manuale</a><a href="capitolo7.html">← Capitolo 7</a><a href="capitolo9.html">Capitolo 9 →</a></div></div><section class="chapter-section" id="overview"><span class="eyebrow section-tag">Livello 1 · Orientarsi</span><h2>Panoramica | Livello 1</h2><div class="recall"><strong>Orientamento.</strong> Between indica differenze abituali tra persone; within indica scostamenti dal livello abituale (<a class="xref" href="capitolo3.html#overview">cap. 3</a>). Il <a class="xref" href="capitolo6.html#overview">MSEM</a> separa le relazioni ai due livelli, il <a class="xref" href="capitolo7.html#overview">SEM longitudinale</a> introduce i lag, e l’<a class="xref" href="capitolo4.html#overview">EMA</a> è un disegno di raccolta, non un modello statistico. Qui combiniamo livelli e dinamica.</div><p>Nel capitolo 6 abbiamo separato le associazioni tra persone da quelle
+all’interno della stessa persona. Nel capitolo 7 abbiamo introdotto le relazioni tra
+occasioni successive. Il DSEM integra questi due approcci: combina
 la logica multilivello, l’analisi delle serie temporali e i modelli di
 equazioni strutturali. È particolarmente utile quando molte osservazioni
 ripetute permettono di studiare processi psicologici dinamici.</p><p>La domanda che guida il capitolo è: <strong>se oggi una persona si
@@ -36,9 +36,8 @@ possono variare tra persone?</td>
 temporale?</td>
 </tr>
 </tbody>
-</table></div><p><strong>Idea chiave.</strong> Un parametro dinamico deve riferirsi a
-un livello di analisi e a una scala temporale definiti. Una freccia
-lagged non basta a dimostrare causalità.</p><h3 id="come-leggere-il-capitolo">Come leggere il capitolo</h3><p>Il testo principale sviluppa AR(1), VAR(1), eterogeneità e stima, quindi i criteri quantitativi di valutazione e la lettura critica di una ricerca sui sintomi depressivi. Un’esercitazione facoltativa usa il panel Bailón. Le schede 8.A–8.K formalizzano la dinamica, la stima bayesiana, le verifiche di adeguatezza e la previsione.</p><div class="recall"><strong>Riferimento metodologico comune.</strong> Identificazione, qualità della stima, incertezza e limiti inferenziali restano domande generali. Con stima bayesiana non si trasferiscono automaticamente gli indici ML del SEM. <a class="xref" href="capitolo2.html#qualita">Riprendi la guida del capitolo 2 ↗</a></div></section><section class="chapter-section" id="dinamica"><span class="eyebrow section-tag">Livello 2 · Comprendere</span><h2>8.1. Dal MSEM alla dinamica |
+</table></div><p><strong>Concetto chiave.</strong> Un parametro dinamico deve riferirsi a
+un livello di analisi e a una scala temporale definiti. Una freccia tra occasioni successive non basta a dimostrare causalità.</p><h3 id="come-leggere-il-capitolo">Come leggere il capitolo</h3><p>Il testo principale sviluppa AR(1), VAR(1), eterogeneità e stima, quindi i criteri quantitativi di valutazione e la lettura critica di una ricerca sui sintomi depressivi. Un’esercitazione facoltativa usa il panel Bailón. Le schede 8.A–8.K formalizzano la dinamica, la stima bayesiana, le verifiche di adeguatezza e la previsione.</p><div class="recall"><strong>Riferimento metodologico comune.</strong> Identificazione, qualità della stima, incertezza e limiti inferenziali restano domande generali. Con stima bayesiana non si trasferiscono automaticamente gli indici ML del SEM. <a class="xref" href="capitolo2.html#qualita">Riprendi la guida del capitolo 2 ↗</a></div></section><section class="chapter-section" id="dinamica"><span class="eyebrow section-tag">Livello 2 · Comprendere</span><h2>8.1. Dal MSEM alla dinamica |
 Livello 2</h2><p>Immaginiamo di osservare ogni giorno il sonno e la salute percepita
 di una persona. Sappiamo già che chi dorme abitualmente meglio può
 riportare salute mediamente più alta di altri. Sappiamo anche che, nella
@@ -58,7 +57,7 @@ indica il passo precedente della griglia, anche se il valore non è stato
 osservato. Nel capitolo 4 abbiamo usato t anche per l’ordine delle
 risposte: qui precisiamo che il passo è temporale, non semplicemente la
 riga precedente del file. Il tempo effettivo è
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>τ</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><annotation encoding="application/x-tex">\tau_{it}</annotation></semantics></math>.</p><p>Il DSEM specifica la dinamica di
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>τ</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><annotation encoding="application/x-tex">\tau_{it}</annotation></semantics></math>.</p><p>Il DSEM specifica l’evoluzione temporale di
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>W</mi><mrow><mi>i</mi><mi>t</mi></mrow><mi>Y</mi></msubsup><annotation encoding="application/x-tex">W_{it}^{Y}</annotation></semantics></math>,
 non soltanto la sua varianza. In un modello semplice, la media personale
 è costante durante il periodo osservato. Trend, cambiamenti sistematici
@@ -81,7 +80,7 @@ oscillazioni sono fluttuazioni attorno a un equilibrio stabile.</p><h3 id="il-ca
 </tr>
 <tr class="even">
 <td>Within contemporaneo</td>
-<td>Nelle settimane in cui riferisco più sonno del solito, mi sento
+<td>Nelle occasioni in cui riferisco più sonno del solito, mi sento
 meglio del solito?</td>
 </tr>
 <tr class="odd">
@@ -90,7 +89,7 @@ meglio del solito?</td>
 salute attuale, dato il livello precedente di salute?</td>
 </tr>
 </tbody>
-</table></div><p>Nel dataset Bailón, una regressione multilivello contemporanea a intercetta casuale riporta b between = +0,401 e b within = −0,011, aggiustando per attività fisica e contatti sociali. Si tratta di una specificazione diversa dall’MSEM ML del capitolo 6 (+0,455 e −0,013). Non bisogna mescolare i coefficienti delle due analisi. Entrambe mostrano un contrasto descrittivo tra livelli, ma non stimano un lag.</p></section><section class="chapter-section" id="ar"><span class="eyebrow section-tag">Livello 2 · Comprendere</span><h2>8.2.
+</table></div><p>Nei dati di Bailón, una regressione multilivello contemporanea a intercetta casuale riporta b between = +0,401 e b within = −0,011, aggiustando per attività fisica e contatti sociali. Si tratta di una specificazione diversa dall’MSEM ML del capitolo 6 (+0,455 e −0,013). Non bisogna mescolare i coefficienti delle due analisi. Entrambe mostrano un contrasto descrittivo tra livelli, ma non stimano un lag.</p></section><section class="chapter-section" id="ar"><span class="eyebrow section-tag">Livello 2 · Comprendere</span><h2>8.2.
 Autoregressione: quanto dura uno scostamento?</h2><p>Un primo DSEM può contenere una sola variabile. Supponiamo che la
 salute abbia un livello abituale pari a 5 su una scala illustrativa.
 Oggi la persona ha un punteggio di 7, quindi uno scostamento di +2. Se
@@ -154,8 +153,7 @@ equazioni.</p><p aria-label="Formula matematica" class="math-scroll" role="regio
 apice YX è il path da X precedente a Y attuale. I due coefficienti
 incrociati possono essere differenti; non imponiamo reciprocità. Le
 innovazioni possono covariare nello stesso momento: un evento non
-misurato può influenzare entrambi i processi. Questa covarianza non è un
-path lagged.</p><h3 id="un-calcolo-illustrativo">Un calcolo illustrativo</h3><p>Siano
+misurato può influenzare entrambi i processi. Questa covarianza non è un percorso ritardato.</p><h3 id="un-calcolo-illustrativo">Un calcolo illustrativo</h3><p>Siano
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>ϕ</mi><mi>Y</mi></msup><mo>=</mo><mn>0</mn><mo>,</mo><mn>60</mn></mrow><annotation encoding="application/x-tex">\phi^{Y} = 0,60</annotation></semantics></math>
 e
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>β</mi><mrow><mi>Y</mi><mi>X</mi></mrow></msup><mo>=</mo><mn>0</mn><mo>,</mo><mn>25</mn></mrow><annotation encoding="application/x-tex">\beta^{YX} = 0,25</annotation></semantics></math>,
@@ -164,7 +162,17 @@ con unità di tempo pari a un giorno, come i parametri generativi di salute dell
 è:</p><p aria-label="Formula matematica" class="math-scroll" role="region" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>60</mn><mo>×</mo><mn>2</mn><mo>+</mo><mn>0</mn><mo>,</mo><mn>25</mn><mo>×</mo><mn>1</mn><mo>=</mo><mn>1</mn><mo>,</mo><mn>45</mn></mrow><annotation encoding="application/x-tex">0,60 \times 2 + 0,25 \times 1 = 1,45</annotation></semantics></math></p><p>A livello between si possono modellare covarianze tra livelli
 abituali, tra parametri dinamici, o associazioni di queste quantità con
 caratteristiche individuali. Queste relazioni non sono equivalenti alle
-regressioni within.</p><section aria-labelledby="var-sim-title" class="mini" id="var-sim"><div class="eyebrow">Prova tu · 02</div><h3 id="var-sim-title">Due contributi alla salute successiva</h3><p class="lead">Usiamo il calcolo della sezione 8.3: ieri la salute era +2 e il sonno +1 rispetto ai livelli abituali. Modifica φ con apice Y (salute precedente → salute attuale) e β con apice YX (sonno precedente → salute attuale). Il grafico mostra i due contributi e la somma, senza nuove innovazioni in media.</p><div class="control"><label for="var-phi">Autoregressione della salute φʸ</label><output for="var-phi" id="var-phi-val"></output><input id="var-phi" max="0.9" min="-0.8" step="0.05" type="range" value="0.6"/></div><div class="control"><label for="var-beta">Cross-lag sonno → salute βʸˣ</label><output for="var-beta" id="var-beta-val"></output><input id="var-beta" max="0.5" min="-0.5" step="0.05" type="range" value="0.25"/></div><svg aria-label="Contributi alla previsione dello scostamento della salute" class="chart" id="var-chart" role="img" viewbox="0 0 420 210"></svg><div class="metric-grid"><div class="metric"><span>Contributo autoregressivo</span><strong aria-live="polite" id="var-auto">—</strong></div><div class="metric"><span>Contributo cross-lag</span><strong aria-live="polite" id="var-cross">—</strong></div><div class="metric"><span>Scostamento atteso della salute</span><strong aria-live="polite" id="var-total">—</strong></div></div><p class="caption">Si esplora una sola equazione del VAR(1) a un passo. La stabilità del sistema completo dipende anche dall’altra equazione; un’associazione lagged non prova causalità.</p><p aria-live="polite" class="explain" id="var-sim-msg"></p><button class="secondary" id="var-sim-reset">Ripristina esempio</button></section><h3 id="un-ponte-con-la-mcfa">Un ponte con la MCFA</h3><p>Finora abbiamo usato una variabile osservata per processo. Il DSEM
+regressioni within.</p><section aria-labelledby="var-sim-title" class="mini" id="var-sim"><div class="eyebrow">Prova tu · 02</div><h3 id="var-sim-title">Due contributi alla salute successiva</h3><p class="lead">Usiamo il calcolo della sezione 8.3: ieri la salute era +2 e il sonno +1 rispetto ai livelli abituali. Modifica φ con apice Y (salute precedente → salute attuale) e β con apice YX (sonno precedente → salute attuale). Il grafico mostra i due contributi e la somma, senza nuove innovazioni in media.</p><div class="control"><label for="var-phi">Autoregressione della salute φʸ</label><output for="var-phi" id="var-phi-val"></output><input id="var-phi" max="0.9" min="-0.8" step="0.05" type="range" value="0.6"/></div><div class="control"><label for="var-beta">Cross-lag sonno → salute βʸˣ</label><output for="var-beta" id="var-beta-val"></output><input id="var-beta" max="0.5" min="-0.5" step="0.05" type="range" value="0.25"/></div><svg aria-label="Contributi alla previsione dello scostamento della salute" class="chart" id="var-chart" role="img" viewbox="0 0 420 210"></svg><div class="metric-grid"><div class="metric"><span>Contributo autoregressivo</span><strong aria-live="polite" id="var-auto">—</strong></div><div class="metric"><span>Contributo cross-lag</span><strong aria-live="polite" id="var-cross">—</strong></div><div class="metric"><span>Scostamento atteso della salute</span><strong aria-live="polite" id="var-total">—</strong></div></div><p class="caption">Si esplora una sola equazione del VAR(1) a un passo. La stabilità del sistema completo dipende anche dall’altra equazione; un’associazione tra occasioni successive non prova causalità.</p><p aria-live="polite" class="explain" id="var-sim-msg"></p><button class="secondary" id="var-sim-reset">Ripristina esempio</button></section><h3 id="ponte-ri-clpm-dsem">Dal RI-CLPM al DSEM: lo stesso esempio clinico</h3>
+<p>Riprendiamo i 120 pazienti simulati, le 20 settimane e i sei indicatori depressivi dei capitoli 5–7. Manteniamo il fattore generale between e i due fattori within, affettivo e somatico-cognitivo. Nel capitolo 7 abbiamo introdotto una matrice dinamica comune, con righe che indicano la destinazione e colonne che indicano l’origine. Ora chiediamo se la persistenza e le associazioni ritardate siano uguali per tutti.</p>
+<p class="math-scroll"><math display="block"><mrow><msub><mi mathvariant="bold">w</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>=</mo><msub><mi>A</mi><mi>i</mi></msub><msub><mi mathvariant="bold">w</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi mathvariant="bold">ζ</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>,</mo><mspace width="1em"/><msub><mi>A</mi><mi>i</mi></msub><mo>=</mo><mi>A</mi><mo>+</mo><msub><mi>U</mi><mi>i</mi></msub></mrow></math></p>
+<p>La matrice A del capitolo 7 (indicata con Φ nella scheda 8.B) diventa la matrice media, se gli scostamenti Uᵢ hanno media zero. Non è necessario consentire a tutti i coefficienti di variare tra persone: la scelta di quali pendenze rendere casuali dipende dalla domanda di ricerca e dall’informazione disponibile. Per introdurre una sola difficoltà alla volta, facciamo variare soltanto l’autoregressione affettiva, mantenendo fissi gli altri coefficienti.</p>
+<table><thead><tr><th>Parametro (lag di una settimana)</th><th>Modello comune</th><th>Paziente A</th><th>Paziente B</th></tr></thead><tbody><tr><td>Affettivo → affettivo</td><td>0,60</td><td>0,40</td><td>0,80</td></tr><tr><td>Somatico-cognitivo → affettivo</td><td>0,10</td><td>0,10</td><td>0,10</td></tr><tr><td>Affettivo → somatico-cognitivo</td><td>0,20</td><td>0,20</td><td>0,20</td></tr><tr><td>Somatico-cognitivo → somatico-cognitivo</td><td>0,50</td><td>0,50</td><td>0,50</td></tr></tbody></table>
+<p>Partendo da uno scostamento affettivo di +1 e somatico-cognitivo di 0, dopo una settimana gli scostamenti attesi sono (0,40; 0,20) per A e (0,80; 0,20) per B. Dopo due settimane diventano (0,18; 0,18) e (0,66; 0,26). Le innovazioni future hanno media condizionale nulla. Entrambe le matrici sono stabili (raggi spettrali 0,60 e circa 0,856). La diversa persistenza affettiva modifica anche la previsione somatico-cognitiva: dopo il primo passo i due pazienti hanno già scostamenti affettivi diversi, che entrano nella previsione somatico-cognitiva del passo successivo.</p>
+<p><strong>Attenzione:</strong> sono parametri ipotetici, non stime ottenute dai 120 pazienti. Le 20 settimane non garantiscono precisione sufficiente per stimare molte pendenze casuali. Un RI-CLPM standard e un DSEM non sono automaticamente equivalenti: differiscono per specificazione delle medie temporali, condizioni iniziali, misura, vincoli e distribuzione dei parametri. Il modello fattoriale richiede inoltre comparabilità longitudinale degli indicatori. La correlazione contemporanea di 0,12 del capitolo 5 non determina né i coefficienti dinamici né la covarianza delle innovazioni.</p>
+<details><summary>Esercizio: perché il modello medio non descrive necessariamente la traiettoria media?</summary><p>Se A e B sono equiprobabili, dopo due settimane la media delle previsioni affettive è (0,18 + 0,66)/2 = 0,42. La matrice media prevede invece 0,38. In generale E(Aᵢ²) non coincide con E(Aᵢ)². Questo esempio assume lo stesso stato iniziale per tutti; nella popolazione reale anche gli stati iniziali possono essere associati ai parametri individuali.</p></details>
+<details><summary>Esercizio: una maggiore inerzia indica necessariamente una maggiore gravità clinica?</summary><p>No. L’inerzia riguarda la persistenza condizionale degli scostamenti, non il livello abituale né l’efficacia di un trattamento. Occorre considerare la scala temporale, le innovazioni, la misura e l’incertezza delle stime.</p></details>
+<p>Per trasferire questi concetti al caso sonno–salute, usa il simulatore della sezione 8.2 per confrontare due inerzie e quello della sezione 8.3 per distinguere i contributi autoregressivi e incrociati. Il laboratorio Bailón (§ 8.11) usa dati e parametri diversi e non riproduce questo esempio clinico.</p>
+<h3 id="un-ponte-con-la-mcfa">Un ponte con la MCFA</h3><p>Finora abbiamo usato una variabile osservata per processo. Il DSEM
 può includere anche un modello di misura: più item contribuiscono alla
 stima di uno stato latente, e la dinamica è modellata sullo stato, non
 direttamente sul singolo item. Come nel capitolo 5, la struttura di
@@ -198,7 +206,7 @@ possono variare anche i parametri dinamici.</p><div aria-label="Tabella scorrevo
 </tr>
 <tr class="odd">
 <td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>β</mi><mi>i</mi><mrow><mi>Y</mi><mi>X</mi></mrow></msubsup><annotation encoding="application/x-tex">\beta_{i}^{YX}</annotation></semantics></math></td>
-<td>Predizione lagged da X a Y</td>
+<td>Predizione a distanza temporale da X a Y</td>
 </tr>
 <tr class="even">
 <td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>σ</mi><mrow><mi>ζ</mi><mo>,</mo><mi>i</mi></mrow><mn>2</mn></msubsup><annotation encoding="application/x-tex">\sigma_{\zeta,i}^{2}</annotation></semantics></math></td>
@@ -232,7 +240,7 @@ osservazioni e non va aggiunta automaticamente. Nel VAR(1) la stabilità
 riguarda l’intera matrice dinamica, non soltanto i singoli φ.</p><p class="small"><a class="xref" href="#scheda-8d">Distribuzione dei parametri e pooling parziale (scheda 8.D) ↗</a></p></section><section class="chapter-section" id="bailon"><span class="eyebrow section-tag">Livello 2 · Comprendere</span><h2>8.5. Bailón: che
 cosa consentono di stimare i dati?</h2><p>Il sottoinsieme elaborato dei dati Bailón utilizzato in questi esempi comprende 49 partecipanti con
 319 rilevazioni settimanali (mediana 6 per persona). Le 270 coppie
-successive entro persona comprendono 221 coppie a sette giorni e 49 con
+successive all’interno della stessa persona comprendono 221 coppie a sette giorni e 49 con
 intervalli più lunghi. Si tratta di un panel settimanale, non di EMA
 intensiva. I dati sono utili per confrontare modelli semplici, ma non
 giustificano automaticamente molte pendenze casuali.</p><figure class="figure" id="fig-8-3"><img alt="Figura 8.3. Modello bivariato a coefficienti fissi del laboratorio DSEM: sonno e salute, griglia settimanale, stime non standardizzate. Innovazioni con correlazione −0,006 indicata sulla freccia bidirezionale. I nodi sono componenti within; la parte between è riassunta in basso." loading="lazy" src="c8/media/rId36.png"/><figcaption>Figura 8.3. Modello bivariato a coefficienti fissi del laboratorio DSEM: sonno e salute, griglia settimanale, stime non standardizzate. Innovazioni con correlazione −0,006 indicata sulla freccia bidirezionale. I nodi sono componenti within; la parte between è riassunta in basso.</figcaption><a class="zoom" href="c8/media/rId36.png" rel="noopener" target="_blank">Ingrandisci figura ↗</a></figure><div aria-label="Tabella scorrevole" class="tablewrap" role="region" tabindex="0"><table>
@@ -286,9 +294,8 @@ intervalli compatibili con zero. Non possiamo concludere che il sonno
 non abbia effetti sulla salute a qualsiasi distanza temporale. Il lag
 settimanale e la misura (sonno codificato in categorie relative, non ore
 di sonno) limitano la domanda. Un effetto a poche ore potrebbe non
-essere colto, ma questi dati non ne dimostrano l’esistenza.</p><p class="small"><a class="xref" href="capitolo3.html#overview">Distinzione between/within (capitolo 3) ↗</a></p></section><section class="chapter-section" id="gap"><span class="eyebrow section-tag">Livello 2 · Comprendere</span><h2>8.6. I buchi
-temporali e il problema della centratura</h2><p>Due difficoltà possono alterare la stima dell’autoregressione. La
-prima riguarda il tempo: se una settimana è mancante, il lag ingenuo
+essere colto, ma questi dati non ne dimostrano l’esistenza.</p><p class="small"><a class="xref" href="capitolo3.html#overview">Distinzione between/within (capitolo 3) ↗</a></p></section><section class="chapter-section" id="gap"><span class="eyebrow section-tag">Livello 2 · Comprendere</span><h2>8.6. Le lacune nella sequenza temporale e il problema della centratura</h2><p>Due difficoltà possono alterare la stima dell’autoregressione. La
+prima riguarda il tempo: se una settimana è mancante, il ritardo basato sulla semplice successione delle righe
 sulla riga precedente mescola passi diversi. Una strategia discreta è
 definire una griglia settimanale e rappresentare come mancanti le
 occasioni non osservate. La stima deve poi integrare l’incertezza sugli
@@ -300,12 +307,11 @@ associazioni within, ma in una regressione autoregressiva con pochi
 tempi crea dipendenza tra il regressore ritardato e l’errore
 trasformato. Il cosiddetto bias di Nickell tende, in un semplice modello
 AR(1) con effetti fissi, a spingere la stima dell’inerzia verso il
-basso. La sua entità dipende dalle assunzioni, da T e dal modello.</p><figure class="figure" id="fig-8-4"><img alt="Figura 8.4. Confronto delle stime univariate incorporate nel laboratorio (non nuove analisi). Le tre strategie differiscono per trattamento dei gap e/o della media individuale." loading="lazy" src="c8/media/rId40.png"/><figcaption>Figura 8.4. Confronto delle stime univariate incorporate nel laboratorio (non nuove analisi). Le tre strategie differiscono per trattamento dei gap e/o della media individuale.</figcaption><a class="zoom" href="c8/media/rId40.png" rel="noopener" target="_blank">Ingrandisci figura ↗</a></figure><p>La guida riporta, per il sonno, 0,026 (lag ingenuo), 0,036
+basso. La sua entità dipende dalle assunzioni, da T e dal modello.</p><figure class="figure" id="fig-8-4"><img alt="Figura 8.4. Confronto delle stime univariate incorporate nel laboratorio (non nuove analisi). Le tre strategie differiscono per trattamento dei gap e/o della media individuale." loading="lazy" src="c8/media/rId40.png"/><figcaption>Figura 8.4. Confronto delle stime univariate incorporate nel laboratorio (non nuove analisi). Le tre strategie differiscono per trattamento degli intervalli e/o della media individuale.</figcaption><a class="zoom" href="c8/media/rId40.png" rel="noopener" target="_blank">Ingrandisci figura ↗</a></figure><p>La guida riporta, per il sonno, 0,026 (ritardo basato sulla semplice successione delle righe), 0,036
 (centratura osservata) e 0,295 (modello latente su griglia). Questi
 valori sono un confronto didattico di specificazioni, non una
 dimostrazione che l’ultima stima sia quella vera. La stima latente può
-attenuare il problema della centratura, ma non garantisce assenza di
-bias in ogni campione. Le stime univariate non coincidono con quelle
+attenuare il problema della centratura, ma non garantisce l’assenza di distorsioni in ogni campione. Le stime univariate non coincidono con quelle
 bivariate del § 8.5.</p><h3 id="un-disegno-più-intensivo">Un disegno più intensivo</h3><p>Consideriamo una simulazione con 64 persone per 50
 giorni: 3.200 osservazioni e, se tutte presenti, 3.136 coppie
 giornaliere. I parametri generativi di salute sono φ = 0,60 e β sonno →
@@ -322,7 +328,7 @@ senza calcoli pesanti</h3><p>Si parte da una distribuzione a priori dei parametr
 specifica come i parametri generano i dati (verosimiglianza) e si
 ottiene una distribuzione a posteriori che combina le due informazioni.
 Per esempio, un φ individuale basato su poche osservazioni può essere
-molto incerto: l’informazione del gruppo e la prior aiutano a
+molto incerto: l’informazione del gruppo e la distribuzione a priori aiutano a
 regolarizzare la stima. Se i dati sono poco informativi, le scelte a
 priori possono incidere molto sul risultato.</p><p>Un intervallo credibile al 95% racchiude il 95% della probabilità a
 posteriori del parametro, condizionatamente al modello, ai dati e alle
@@ -331,7 +337,7 @@ interpretazione frequentista di un intervallo di confidenza. I campioni
 MCMC sono approssimazioni numeriche della distribuzione a posteriori,
 non nuove persone osservate.</p><h3 id="che-cosa-controllare-prima-di-interpretare-i-coefficienti">Che
 cosa controllare prima di interpretare i coefficienti</h3><ul>
-<li>Convergenza e mixing delle catene, diagnostiche come R-hat ed
+<li>Convergenza e mixing delle catene, indicatori diagnostici come R-hat ed
 effective sample size, grafici delle catene.</li>
 <li>Sensibilità alle prior e alle specificazioni (trend, lag,
 distribuzione degli errori, random slopes).</li>
@@ -343,17 +349,16 @@ basta che il software produca una stima.</li>
 </ul><p>Il modello richiede attenzione all’ordine temporale, alla scala dei
 processi, al meccanismo dei dati mancanti e alla misura (capitoli 5 e
 4). Anche quando un cross-lag è diverso da zero, variabili omesse,
-eventi comuni, feedback più rapidi del campionamento e errori di misura
-possono spiegare parte della relazione. Una previsione condizionata al
-passato non è automaticamente l’effetto di un intervento.</p><h3 id="come-leggere-un-articolo-dsem">Come leggere un articolo
+eventi comuni, circuiti di retroazione più rapidi del campionamento ed errori di misura
+possono spiegare parte della relazione. Prevedere un valore futuro a partire dai valori passati non equivale a prevedere che cosa accadrebbe se intervenissimo per modificarli.</p><h3 id="come-leggere-un-articolo-dsem">Come leggere un articolo
 DSEM</h3><p>Identificare prima unità temporale, J, distribuzione di T, missing e
 misura. Verificare poi quali componenti sono latenti e quali pendenze
 variano. Leggere congiuntamente effetti medi, varianze between,
-intervalli e diagnostiche. Infine valutare se le conclusioni
+intervalli e controlli diagnostici. Infine valutare se le conclusioni
 psicologiche riguardano il livello e l’intervallo effettivamente
 stimati.</p><p class="small"><a class="xref" href="#qualita-dsem">Approfondisci come valutare una soluzione DSEM ↗</a></p></section><section class="chapter-section" id="qualita-dsem"><span class="eyebrow section-tag">Livello 2 · Comprendere</span><h2>8.8. Che cosa significa una buona soluzione
 DSEM?</h2><p>Un DSEM può descrivere molto bene le differenze individuali ma male
-la dinamica entro persona; può anche convergere numericamente e fornire
+la dinamica all’interno della stessa persona; può anche convergere numericamente e fornire
 una descrizione poco plausibile. I sei giudizi del <a class="xref" href="capitolo2.html#qualita">capitolo 2</a> (dati, specificazione,
 stima, fit globale, fit locale, inferenza) rimangono il punto di
 partenza. Non rimangono invece invariati gli strumenti con cui li
@@ -389,7 +394,7 @@ casuali, modello di misura</td>
 </tr>
 <tr class="odd">
 <td>Stima</td>
-<td>Prior, catene, warm-up, draw conservati, PSR/R-hat, ESS, MCSE</td>
+<td>Prior, catene, warm-up, estrazioni conservate, PSR/R-hat, ESS, MCSE</td>
 <td>Catene discordanti, varianze dominate dalla prior</td>
 </tr>
 <tr class="even">
@@ -421,10 +426,8 @@ transizioni. Con dati mancanti una coppia di risposte successive può
 rappresentare più di un passo. La copertura delle transizioni
 esattamente a lag 1 può essere molto inferiore alla percentuale di
 risposte complete. Registrare quante coppie sono direttamente osservate,
-la distribuzione dei gap, gli orari, la copertura per persona e la quota
-di persone con varianza quasi nulla. Il likelihood integra stati
-mancanti se il modello lo permette; non li trasforma in informazione
-osservata.</p><p>Esempio didattico: 60 persone × 50 giorni = 3.000 occasioni
+la distribuzione degli intervalli, gli orari, la copertura per persona e la quota
+di persone con varianza quasi nulla. La verosimiglianza marginalizza gli stati mancanti quando il modello lo consente; nella stima bayesiana si può anche campionarli congiuntamente ai parametri. Non diventano per questo osservazioni effettive.</p><p>Esempio didattico: 60 persone × 50 giorni = 3.000 occasioni
 programmate. Se 2.400 sono osservate, l’80% di adesione non determina il
 numero di coppie a un giorno. Con mancanze indipendenti di probabilità
 0,20, le coppie complete attese sono
@@ -472,35 +475,31 @@ mancanti nel modello. Una griglia oraria non rende realmente
 equidistanti le risposte; se l’approssimazione è importante, confrontare
 griglie motivate, oppure formulare un modello per intervalli effettivi
 (il <a class="xref" href="capitolo9.html#overview">capitolo 9</a> introduce questo
-problema). MAR è un’ipotesi sul meccanismo della mancata osservazione
-condizionatamente all’informazione disponibile; un algoritmo bayesiano
-non rende ignorabile un missing dipendente da stati non osservati.</p><h3 id="prior-posterior-e-stima-numerica">8.8.3. Prior, posterior e
-stima numerica</h3><p>La prior va definita sulla scala di ogni parametro, prima di
-interpretare i dati. Un coefficiente AR è adimensionale ma riferito a un
+problema). MAR (missing at random) richiede che, condizionatamente ai dati osservati, la probabilità del pattern di mancanza non dipenda dai valori mancanti. Per ignorare il meccanismo nella stima bayesiana servono inoltre condizioni di separazione dei parametri e delle distribuzioni a priori. Un algoritmo bayesiano non rende automaticamente ignorabile un meccanismo MNAR.</p><h3 id="prior-posterior-e-stima-numerica">8.8.3. Prior, posterior e
+stima numerica</h3><p>La distribuzione a priori va definita sulla scala di ogni parametro e motivata prima dell’analisi; eventuali revisioni dopo aver esaminato i dati vanno dichiarate. Un coefficiente AR è adimensionale ma riferito a un
 passo; una varianza ha unità al quadrato; una log-varianza è su una
 scala trasformata. Una prior normale molto dispersa su φ può assegnare
 massa a processi esplosivi. Una prior su una deviazione standard non può
 essere trattata come una normale non vincolata senza considerare il
 supporto. Con molti effetti casuali, la matrice di covarianza deve
 essere ammissibile; verificare il tipo di parametrizzazione e la
-sensibilità.</p><p>Una simulazione dalla prior predittiva (prima dei dati) rende
+sensibilità.</p><p>Una simulazione dalla distribuzione predittiva a priori (prima di condizionare il modello ai dati) rende
 concrete le assunzioni: i punteggi simulati restano plausibili per la
 scala? Compaiono spesso valori impossibili? La persistenza implica
-durate incompatibili con la teoria? Una prior non è neutra solo perché è
-il default del software. Con pochi soggetti, varianze e correlazioni
-between sono particolarmente fragili; confrontare prior ragionevoli e
+durate incompatibili con la teoria? Una distribuzione a priori non è neutra solo perché è
+l’impostazione predefinita del software. Con pochi soggetti, varianze e correlazioni
+between sono particolarmente fragili; confrontare distribuzioni a priori ragionevoli e
 riportare se le conclusioni cambiano. Un vincolo di stabilità cambia lo
 spazio parametrico: non è una correzione cosmetica.</p><p>Esempio analitico semplificato, non un DSEM stimato: una stima di β
-vale 0,40 con SE 0,20. Con prior normale di media 0 e SD 0,20, la
-posterior normale ha media 0,20 e SD circa 0,141; con prior di SD 1 ha
+vale 0,40 con SE 0,20. Con prior normale di media 0 e SD 0,20, la distribuzione a posteriori normale ha media 0,20 e SD circa 0,141; con prior di SD 1 ha
 media 0,385 e SD circa 0,196. Il primo intervallo al 95% comprende zero,
 il secondo ha un estremo inferiore vicinissimo a zero (circa 0,0002
-positivo usando il moltiplicatore 1,96). La scelta della prior cambia
+positivo usando il moltiplicatore 1,96). La scelta della distribuzione a priori cambia
 quindi il peso dell’informazione. Non scegliere quella che produce
 l’intervallo desiderato. Il calcolo esatto e la distinzione tra prior
 individuale e prior sul parametro di popolazione sono in <a href="#scheda-8h">8.H</a>.</p><h3 id="convergenza-mixing-e-precisione-monte-carlo">8.8.4. Convergenza,
-mixing e precisione Monte Carlo</h3><p>Le catene MCMC approssimano la posterior. Burn-in o warm-up:
-iterazioni iniziali non utilizzate per le sintesi; draw conservati:
+mixing e precisione Monte Carlo</h3><p>Le catene MCMC approssimano la distribuzione a posteriori. Burn-in o warm-up:
+iterazioni iniziali non utilizzate per le sintesi; estrazioni conservate:
 valori usati nelle sintesi; thinning: conservare uno ogni k, non una
 garanzia di indipendenza. Una traccia è il grafico dei valori di un
 parametro rispetto all’indice di iterazione. Catene con livelli diversi,
@@ -548,7 +547,7 @@ sufficienti (orientativamente 400 complessivi come controllo iniziale).
 Non confondere tale diagnostica con il PSR tradizionale riportato da
 molti output Mplus. Non basta confrontare numericamente soglie di
 definizioni diverse. Riportare algoritmo, versione, catene, iterazioni e
-diagnostiche specifiche effettivamente ottenute. Se la posterior è
+controlli diagnostici specifici effettivamente ottenuti. Se la distribuzione a posteriori è
 ampia, aumentare le iterazioni riduce l’errore numerico, non
 l’incertezza dovuta ai dati.</p><p>Esempio: posterior SD di una pendenza = 0,10. Se ESS = 100, MCSE
 della media ≈ 0,010; se ESS = 2.500, MCSE ≈ 0,002. L’incertezza sulla
@@ -558,15 +557,15 @@ prior, identificazione, parametrizzazione, condizioni iniziali,
 struttura dei missing e stabilità; poi rieseguire con più catene e
 iterazioni. Se il problema persiste, semplificare in modo motivato e
 dichiarare il cambiamento. La formula classica e i suoi limiti sono
-nella scheda <a href="#scheda-8i">8.I</a>.</p><section aria-labelledby="chain-sim-title" class="mini" id="chain-sim"><div class="eyebrow">Prova tu · 04</div><h3 id="chain-sim-title">Accordo tra catene e informazione Monte Carlo</h3><p class="lead">Due catene teoriche con 1.000 draw ciascuna, media della prima 0,30, SD interna 0,10. Varia la distanza fra medie e l’autocorrelazione dei draw. Il R-hat classico è calcolato dai momenti assegnati. ESS e MCSE sono approssimazioni teoriche solo nel caso di catene in equilibrio, concordanti, con correlazioni geometriche (non diagnostiche ricavate da un fit).</p><div class="control"><label for="chain-d">Differenza tra le medie</label><output for="chain-d" id="chain-d-val"></output><input id="chain-d" max="0.30" min="0" step="0.01" type="range" value="0.10"/></div><div class="control"><label for="chain-r">Autocorrelazione dei draw</label><output for="chain-r" id="chain-r-val"></output><input id="chain-r" max="0.95" min="0" step="0.05" type="range" value="0.90"/></div><div class="metric-grid four"><div class="metric"><span>R-hat classico</span><strong id="chain-rhat">—</strong></div><div class="metric"><span>Draw conservati</span><strong>2.000</strong></div><div class="metric"><span>ESS ideale (se concordanti)</span><strong id="chain-ess">—</strong></div><div class="metric"><span>MCSE ideale della media</span><strong id="chain-mcse">—</strong></div></div><div class="legend"><span style="color:#496b8a">● Catena 1</span> <span style="color:#247c7b">● Catena 2</span></div><svg aria-label="Distribuzioni marginali teoriche delle due catene e delle loro medie" class="chart" id="chain-chart" role="img" viewbox="0 0 420 215"></svg><p class="caption">Curve normali teoriche, non trace plot di un algoritmo reale. Aumentare l’autocorrelazione riduce l’ESS ideale senza modificare le marginali assegnate. L’ESS non è una stima attendibile se le catene non concordano.</p><p aria-live="polite" class="explain" id="chain-msg"></p><button class="secondary" id="chain-reset">Ripristina esempio</button></section><h3 id="adeguatezza-del-modello-non-basta-che-le-catene-convergano">8.8.5.
-Adeguatezza del modello: non basta che le catene convergano</h3><p>Una volta ottenuta una posterior utilizzabile, generiamo repliche dei
-dati dallo stesso modello, usando draw dei parametri, lo stesso disegno
-temporale e un trattamento del missing coerente con la domanda. Questo è
+nella scheda <a href="#scheda-8i">8.I</a>.</p><section aria-labelledby="chain-sim-title" class="mini" id="chain-sim"><div class="eyebrow">Prova tu · 04</div><h3 id="chain-sim-title">Accordo tra catene e informazione Monte Carlo</h3><p class="lead">Due catene teoriche con 1.000 draw ciascuna, media della prima 0,30, SD interna 0,10. Varia la distanza fra medie e l’autocorrelazione delle estrazioni. Il R-hat classico è calcolato dai momenti assegnati. ESS e MCSE sono approssimazioni teoriche solo nel caso di catene in equilibrio, concordanti, con correlazioni geometriche (non verifiche diagnostiche ricavate da una stima del modello).</p><div class="control"><label for="chain-d">Differenza tra le medie</label><output for="chain-d" id="chain-d-val"></output><input id="chain-d" max="0.30" min="0" step="0.01" type="range" value="0.10"/></div><div class="control"><label for="chain-r">Autocorrelazione delle estrazioni</label><output for="chain-r" id="chain-r-val"></output><input id="chain-r" max="0.95" min="0" step="0.05" type="range" value="0.90"/></div><div class="metric-grid four"><div class="metric"><span>R-hat classico</span><strong id="chain-rhat">—</strong></div><div class="metric"><span>Estrazioni conservate</span><strong>2.000</strong></div><div class="metric"><span>ESS ideale (se concordanti)</span><strong id="chain-ess">—</strong></div><div class="metric"><span>MCSE ideale della media</span><strong id="chain-mcse">—</strong></div></div><div class="legend"><span style="color:#496b8a">● Catena 1</span> <span style="color:#247c7b">● Catena 2</span></div><svg aria-label="Distribuzioni marginali teoriche delle due catene e delle loro medie" class="chart" id="chain-chart" role="img" viewbox="0 0 420 215"></svg><p class="caption">Curve normali teoriche, non trace plot di un algoritmo reale. Aumentare l’autocorrelazione riduce l’ESS ideale senza modificare le marginali assegnate. L’ESS non è una stima attendibile se le catene non concordano.</p><p aria-live="polite" class="explain" id="chain-msg"></p><button class="secondary" id="chain-reset">Ripristina esempio</button></section><h3 id="adeguatezza-del-modello-non-basta-che-le-catene-convergano">8.8.5.
+Adeguatezza del modello: non basta che le catene convergano</h3><p>Una volta ottenuta una distribuzione a posteriori sufficientemente esplorata, generiamo repliche dei
+dati dallo stesso modello, utilizzando estrazioni dalla distribuzione a posteriori dei parametri, lo stesso disegno
+temporale e un trattamento dei dati mancanti coerente con la domanda. Questo è
 un <strong>posterior predictive check</strong> (PPC). La domanda è: ciò
 che osserviamo è ragionevolmente compatibile con ciò che il modello sa
 generare? Se la statistica di interesse riguarda una persona,
 confrontiamo la distribuzione delle repliche per persona, non soltanto
-una media pooled. Se interessa una persona nuova, generiamo anche nuovi
+una media aggregata. Se interessa una persona nuova, generiamo anche nuovi
 effetti casuali dalla distribuzione between.</p><div aria-label="Tabella scorrevole" class="tablewrap" role="region" tabindex="0"><table>
 <colgroup>
 <col style="width:29%"/>
@@ -609,7 +608,7 @@ effetti casuali dalla distribuzione between.</p><div aria-label="Tabella scorrev
 </tbody>
 </table></div><p>Un PPP (posterior predictive p-value) è la frazione di repliche con
 discrepanza almeno pari a quella osservata, per una statistica scelta.
-Valori estremi possono suggerire misfit; un valore centrale non
+Valori estremi possono segnalare uno scarso adattamento; un valore centrale non
 garantisce bontà di ogni aspetto. Non è un p-value frequentista uniforme
 sotto il modello. Verificare che il software produca davvero la
 statistica per quella classe di DSEM, e quale discrepanza utilizzi. Un
@@ -647,14 +646,13 @@ Se Z è centrato, γ₀ è l’inerzia media attesa al valore di riferimento;
 modificare Z nella stessa persona cambi causalmente la sua inerzia. Se φ
 è trasformato (ad esempio tanh), la pendenza opera sulla scala
 trasformata. Presentare contrasti interpretabili sulla scala naturale,
-usando i draw congiunti. Per esempio, confrontare due gruppi con
+usando le estrazioni congiunte. Per esempio, confrontare due gruppi con
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mo>=</mo><msub><mi>ϕ</mi><mi>A</mi></msub><mo>−</mo><msub><mi>ϕ</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">\Delta=\phi_A-\phi_B</annotation></semantics></math>
 calcolando Δ per ogni draw e ricavando CrI e probabilità a posteriori;
-non confrontare due etichette di significatività.</p><p><strong>Stabilità.</strong> La media della distribuzione degli AR può
-essere inferiore a 1 mentre singole stime o draw non lo sono. In un VAR
+non confrontare due etichette di significatività.</p><p><strong>Stabilità.</strong> Il valore assoluto del coefficiente autoregressivo medio può essere minore di 1 anche se alcuni coefficienti individuali o alcune estrazioni a posteriori hanno valore assoluto maggiore o uguale a 1. In un VAR
 vale il criterio del raggio spettrale della matrice individuale
 (richiamo al <a class="xref" href="capitolo7.html#overview">capitolo 7</a>), non
-l’esame separato delle diagonali. Contare draw instabili, indicare
+l’esame separato delle diagonali. Contare estrazioni con parametri instabili, indicare
 eventuali vincoli, controllare le distribuzioni delle quantità derivate
 vicino al bordo. Una trasformazione che garantisce stabilità univariata
 non garantisce stabilità multivariata. Stabilità matematica non implica
@@ -684,11 +682,8 @@ le ricostruzioni e gli esercizi sono elaborazioni didattiche, non nuove
 analisi dei dati.</p><h3 id="domanda-e-livello-di-inferenza">1. Domanda e livello di
 inferenza</h3><p>L’apparente paradosso clinico riguarda la possibilità di avere
 affetti negativi persistenti e insieme oscillazioni marcate. L’articolo
-collega indicatori dinamici individuali ai sintomi depressivi rilevati
-alla baseline. Il DSEM stima la dinamica within; il legame con la
-depressione è un’associazione between. Non è un test di come le
-variazioni di inerzia anticipino un episodio depressivo nella stessa
-persona.</p><h3 id="disegno-misure-e-denominatori">2. Disegno, misure e
+collega indicatori dinamici individuali ai sintomi depressivi rilevati alla valutazione iniziale. Il DSEM stima la dinamica within; il legame con la
+depressione è un’associazione between. Non verifica se un aumento dell’inerzia nella stessa persona anticipi un episodio depressivo: i parametri dinamici individuali vengono messi in relazione con differenze tra persone nei sintomi.</p><h3 id="disegno-misure-e-denominatori">2. Disegno, misure e
 denominatori</h3><div aria-label="Tabella scorrevole" class="tablewrap" role="region" tabindex="0"><table>
 <colgroup>
 <col style="width:29%"/>
@@ -754,10 +749,9 @@ e
 Il sistema è</p><p class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><msub><mi>A</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>=</mo><msub><mi>μ</mi><mi>i</mi></msub><mo>+</mo><msub><mi>W</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>W</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>=</mo><msub><mi>ϕ</mi><mi>i</mi></msub><msub><mi>W</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>ζ</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">NA_{it}=\mu_i+W_{it},\qquad W_{it}=\phi_i W_{i,t-1}+\zeta_{it}.</annotation></semantics></math></p><p class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝛉</mi><mi>i</mi></msub><mo>=</mo><msup><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>μ</mi><mi>i</mi></msub><mo>,</mo><msub><mi>ϕ</mi><mi>i</mi></msub><mo>,</mo><mo>log</mo><msub><mi>π</mi><mi>i</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow><mi>𝖳</mi></msup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>𝛉</mi><mi>i</mi></msub><mo>∼</mo><mi>N</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>𝛄</mi><mo>,</mo><mi>𝛀</mi><mo form="postfix" stretchy="true">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\boldsymbol{\theta}_i=(\mu_i,\phi_i,\log\pi_i)^\mathsf{T},\qquad \boldsymbol{\theta}_i\sim N(\boldsymbol{\gamma},\boldsymbol{\Omega}).</annotation></semantics></math></p><p>I tre parametri individuali sono variabili latenti between con una
 matrice di covarianza 3 × 3. Ricostruire lo schema: μ descrive il
 livello, φ la persistenza e π l’ampiezza delle innovazioni. Una
-covarianza tra μ e φ è una relazione tra persone, non una freccia
-lagged. Il modello è un AR(1) multilivello, non un VAR di affetto e
+covarianza tra μ e φ è una relazione tra persone, non una freccia relativa a un’associazione ritardata. Il modello è un AR(1) multilivello, non un VAR di affetto e
 depressione. La depressione non viene misurata a ogni giorno nel
-modello.</p><figure class="figure" id="fig-8-5"><svg aria-label="Ricostruzione del modello di Ong: autoregressione within e correlazioni between" role="img" viewbox="0 0 640 290" xmlns="http://www.w3.org/2000/svg"><rect fill="white" height="290" rx="8" width="640"></rect><defs><marker id="path8-arr" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="6" refy="3.5"><path d="M0 0 L6 3.5 L0 7Z" fill="#496b8a"></path></marker></defs><g fill="#f0f5f5" stroke="#496b8a" stroke-width="1.6"><rect height="49" rx="5" width="145" x="80" y="38"></rect><rect height="49" rx="5" width="145" x="394" y="38"></rect><ellipse cx="145" cy="187" rx="54" ry="28"></ellipse><ellipse cx="310" cy="187" rx="54" ry="28"></ellipse><ellipse cx="475" cy="187" rx="58" ry="28"></ellipse><rect height="36" rx="5" width="134" x="243" y="240"></rect></g><g fill="none" stroke="#496b8a" stroke-width="1.7"><path d="M225 63 H394" marker-end="url(#path8-arr)"></path><path d="M467 8 V38" marker-end="url(#path8-arr)"></path><path d="M199 187 H256 M364 187 H417" marker-end="url(#path8-arr)" marker-start="url(#path8-arr)"></path><path d="M145 159 Q310 105 475 159" marker-end="url(#path8-arr)" marker-start="url(#path8-arr)"></path><path d="M145 215 Q167 254 243 258 M310 215 V240 M475 215 Q452 254 377 258" marker-end="url(#path8-arr)" marker-start="url(#path8-arr)"></path></g><line stroke="#d5e0e5" stroke-dasharray="5 4" x1="20" x2="620" y1="112" y2="112"></line><g fill="#213b50" font-family="Arial,sans-serif" text-anchor="middle"><text font-size="13" font-weight="bold" x="45" y="22">WITHIN</text><text font-size="15" x="152" y="67">W(t−1)</text><text font-size="15" x="466" y="67">W(t)</text><text font-size="13" x="310" y="51">φᵢ</text><text font-size="12" x="493" y="22">ζᵢₜ</text><text font-size="13" font-weight="bold" x="52" y="137">BETWEEN</text><text font-size="16" x="145" y="191">μᵢ</text><text font-size="16" x="310" y="191">φᵢ</text><text font-size="16" x="475" y="191">log πᵢ</text><text font-size="13" x="310" y="261">CES-D baseline</text></g></svg><figcaption>Figura 8.5. Ricostruzione didattica delle equazioni 1–4 di Ong et al. (2025). In alto l’AR(1) within sullo scostamento; in basso i parametri individuali e le associazioni con i sintomi alla baseline. Covarianze schematizzate; scale e distribuzioni definite nel testo.</figcaption></figure><h3 id="inerzia-variabilità-e-instabilità-leggere-le-equazioni">4.
+modello.</p><figure class="figure" id="fig-8-5"><svg aria-label="Ricostruzione del modello di Ong: autoregressione within e correlazioni between" role="img" viewbox="0 0 640 290" xmlns="http://www.w3.org/2000/svg"><rect fill="white" height="290" rx="8" width="640"></rect><defs><marker id="path8-arr" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="6" refy="3.5"><path d="M0 0 L6 3.5 L0 7Z" fill="#496b8a"></path></marker></defs><g fill="#f0f5f5" stroke="#496b8a" stroke-width="1.6"><rect height="49" rx="5" width="145" x="80" y="38"></rect><rect height="49" rx="5" width="145" x="394" y="38"></rect><ellipse cx="145" cy="187" rx="54" ry="28"></ellipse><ellipse cx="310" cy="187" rx="54" ry="28"></ellipse><ellipse cx="475" cy="187" rx="58" ry="28"></ellipse><rect height="36" rx="5" width="134" x="243" y="240"></rect></g><g fill="none" stroke="#496b8a" stroke-width="1.7"><path d="M225 63 H394" marker-end="url(#path8-arr)"></path><path d="M467 8 V38" marker-end="url(#path8-arr)"></path><path d="M199 187 H256 M364 187 H417" marker-end="url(#path8-arr)" marker-start="url(#path8-arr)"></path><path d="M145 159 Q310 105 475 159" marker-end="url(#path8-arr)" marker-start="url(#path8-arr)"></path><path d="M145 215 Q167 254 243 258 M310 215 V240 M475 215 Q452 254 377 258" marker-end="url(#path8-arr)" marker-start="url(#path8-arr)"></path></g><line stroke="#d5e0e5" stroke-dasharray="5 4" x1="20" x2="620" y1="112" y2="112"></line><g fill="#213b50" font-family="Arial,sans-serif" text-anchor="middle"><text font-size="13" font-weight="bold" x="45" y="22">WITHIN</text><text font-size="15" x="152" y="67">W(t−1)</text><text font-size="15" x="466" y="67">W(t)</text><text font-size="13" x="310" y="51">φᵢ</text><text font-size="12" x="493" y="22">ζᵢₜ</text><text font-size="13" font-weight="bold" x="52" y="137">BETWEEN</text><text font-size="16" x="145" y="191">μᵢ</text><text font-size="16" x="310" y="191">φᵢ</text><text font-size="16" x="475" y="191">log πᵢ</text><text font-size="13" x="310" y="261">CES-D baseline</text></g></svg><figcaption>Figura 8.5. Ricostruzione didattica delle equazioni 1–4 di Ong et al. (2025). In alto l’AR(1) within sullo scostamento; in basso i parametri individuali e le associazioni con i sintomi alla valutazione iniziale. Covarianze schematizzate; scale e distribuzioni definite nel testo.</figcaption></figure><h3 id="inerzia-variabilità-e-instabilità-leggere-le-equazioni">4.
 Inerzia, variabilità e instabilità: leggere le equazioni</h3><p>Per distinguere le proprietà servono tre quantità: la varianza
 stazionaria dello stato, la sua radice (ISD, intraindividual standard
 deviation) e la media quadratica delle differenze consecutive (MSSD,
@@ -812,19 +806,16 @@ propagazione dell’incertezza</h3><div class="article-quote">
 lower”<br/><small>Ong et al., Analysis Plan.</small>
 </div><p>Due catene, 5.000 iterazioni iniziali e 5.000 successive per catena,
 thinning 5. Se i conteggi sono per catena, questo corrisponde a circa
-2.000 draw conservati complessivi, non necessariamente a 2.000 draw
-indipendenti. Il PSR riportato è favorevole per il criterio adottato. Il
+2.000 estrazioni conservate complessive, non necessariamente a 2.000 estrazioni indipendenti. Il PSR riportato è favorevole per il criterio adottato. Il
 resoconto non permette di ricavare ESS, MCSE, grafici di mixing o un PPC
 dalla sola cifra. Verificare codice e output prima di esprimere un
 giudizio completo.</p><p>Gli autori usano 50 estrazioni posteriori congiunte dei parametri
 individuali, calcolando ISD e MSSD a ogni estrazione; regressioni
-successive aggregate con regole di imputazione multipla. L’idea è
-propagare l’incertezza dei parametri latenti invece di trattare una sola
-stima individuale come dato esatto. Non sono 50 nuovi campioni di 799
+successive aggregate con regole di imputazione multipla. L’obiettivo è tenere conto dell’incertezza dei parametri latenti anche nell’analisi successiva, anziché trattare la singola stima individuale come se fosse un valore noto senza errore. Non sono 50 nuovi campioni di 799
 persone. Il calcolo richiede che le estrazioni rispettino la condizione
 di stazionarietà delle formule. Il testo riporta 33 esclusioni per |φ| ≥
 1: non specifica in dettaglio la regola draw-per-draw. Chiedere come
-sono stati trattati draw instabili nei soggetti mantenuti e come è stata
+sono state trattate le estrazioni con parametri instabili nei soggetti mantenuti e come è stata
 inizializzata la serie.</p><div class="article-task">
 <strong>Domanda critica.</strong> Escludere chi ha stime non stazionarie
 migliora necessariamente la validità clinica?
@@ -835,8 +826,7 @@ Risposta ragionata
 <p>
 No. Le formule stazionarie non sono applicabili a quei valori, ma
 l’esclusione può selezionare persone con pattern specifici o stime poco
-precise. Occorre confrontare inclusi ed esclusi, valutare stabilità
-posterior e analisi di sensibilità con specificazioni alternative; non
+precise. Occorre confrontare inclusi ed esclusi, valutare stabilità a posteriori e analisi di sensibilità con specificazioni alternative; non
 basta eliminare casi difficili.
 </p>
 </details>
@@ -898,7 +888,7 @@ e variare φ è un contrasto di regressione che non corrisponde in
 generale a una variazione realizzabile su una traiettoria AR
 stazionaria, data la relazione deterministica. La collinearità non è
 necessariamente lineare perfetta, ma la geometria dei predittori rende
-delicata una lettura causale delle pendenze parziali.</p><p>Il modello 1 (solo media) ha R² = 0,33; il modello 3 (media e
+delicata una interpretazione causale delle pendenze parziali.</p><p>Il modello 1 (solo media) ha R² = 0,33; il modello 3 (media e
 inerzia) 0,34; il modello 8 0,35. Questi sono R² between delle
 regressioni sui sintomi, non la varianza within spiegata dal processo
 autoregressivo. L’incremento arrotondato di 0,01 tra modelli 1 e 3 è
@@ -922,10 +912,10 @@ invalida automaticamente i risultati, ma rende utile separare analisi
 confermative ed esplorative.</p><p><strong>Bilancio metodologico.</strong> Punti forti: scala temporale
 definita, campione ampio, separazione tra stato abituale e dinamica,
 propagazione dell’incertezza. Da approfondire: selezione per stabilità,
-distribuzione di T e missing, sensibilità delle prior, diagnostiche
+distribuzione di T e missing, sensibilità delle distribuzioni a priori, diagnostiche
 posteriori e predictive, confronto con modelli alternativi e
 generalizzabilità. Le conclusioni cliniche restano ipotesi da
-testare.</p></section><section class="chapter-section" id="griglia"><span class="eyebrow section-tag">Verifica · Griglia operativa</span><h2>8.10. Griglia riutilizzabile per la lettura di un
+testare.</p></section><section class="chapter-section" id="griglia"><span class="eyebrow section-tag">Verifica · Griglia operativa</span><h2>8.10. Griglia di lettura per un
 DSEM</h2><p>Prima di leggere il p-value o l’intervallo di un cross-lag,
 ricostruire la domanda, il lag e il livello. Compilare la griglia
 separando tre stati: informazione documentata, informazione non
@@ -967,7 +957,7 @@ dimostra che un controllo non sia stato effettuato.</p><div aria-label="Tabella 
 <tr class="odd">
 <td>Prior</td>
 <td>Famiglie, iperparametri, vincoli e sensibilità</td>
-<td>I dati informano la posterior?</td>
+<td>I dati informano la distribuzione a posteriori?</td>
 </tr>
 <tr class="even">
 <td>Catene</td>
@@ -1021,7 +1011,7 @@ tutto occorre recuperare la scala temporale e la specificazione
 mancanti.
 </p>
 </details>
-</div></section><section class="chapter-section" id="laboratorio"><span class="eyebrow section-tag">Applicazione · Laboratorio</span><h2>8.11. Esercitazione facoltativa: esplorare la dinamica</h2><div class="mini lab-guide"><div class="eyebrow">Percorso guidato · Solo argomenti del capitolo</div><h3>Esplora la dinamica a lag fisso</h3><p class="lead">Ora puoi esplorare i moduli 1–4 della guida: confronta i gap, leggi i quattro path salute–sonno, modifica inerzia e ampiezza degli shock una alla volta. Segui le consegne qui sotto. Il bias di Nickell è presentato tramite una formula approssimata: la centratura latente non garantisce assenza di ogni bias. I coefficienti incorporati sono stime a verosimiglianza marginale, non un nuovo fit bayesiano DSEM completo. La DS osservata del modulo 4 non coincide con la DS delle innovazioni.</p><div class="actions"><a class="secondary lab-link" href="laboratori/dsem_ema_guida.html" id="lab-open" rel="noopener" target="_blank">Apri il laboratorio originale ↗</a><a class="secondary" download="dsem_ema_guida.html" href="laboratori/dsem_ema_guida.html">Scarica HTML originale</a></div><p class="small">L’esercitazione è facoltativa. Bailón è un panel settimanale, non una EMA intensiva; le simulazioni non sono stime dei singoli partecipanti.</p></div><p><strong>File:</strong> <code>dsem_ema_guida.html</code>. Durata
+</div></section><section class="chapter-section" id="laboratorio"><span class="eyebrow section-tag">Applicazione · Laboratorio</span><h2>8.11. Esercitazione facoltativa: esplorare la dinamica</h2><div class="mini lab-guide"><div class="eyebrow">Percorso guidato · Solo argomenti del capitolo</div><h3>Esplora la dinamica a lag fisso</h3><p class="lead">Ora puoi esplorare i moduli 1–4 della guida: confronta i gap, leggi i quattro coefficienti dinamici salute–sonno, modifica inerzia e ampiezza degli shock una alla volta. Segui le consegne qui sotto. Il bias di Nickell è presentato tramite una formula approssimata: la centratura latente non garantisce l’assenza di qualsiasi distorsione. I coefficienti incorporati sono stime a verosimiglianza marginale, non una nuova stima bayesiana DSEM completo. La DS osservata del modulo 4 non coincide con la DS delle innovazioni.</p><div class="actions"><a class="secondary lab-link" href="laboratori/dsem_ema_guida.html" id="lab-open" rel="noopener" target="_blank">Apri il laboratorio originale ↗</a><a class="secondary" download="dsem_ema_guida.html" href="laboratori/dsem_ema_guida.html">Scarica HTML originale</a></div><p class="small">L’esercitazione è facoltativa. Bailón è un panel settimanale, non un’EMA intensiva; le simulazioni non sono stime dei singoli partecipanti.</p></div><p><strong>File:</strong> <code>dsem_ema_guida.html</code>. Durata
 orientativa: 20–25 minuti. Aprire il file nel browser. L’attività
 utilizza i risultati già incorporati e le simulazioni interattive; non
 esegue un nuovo fit.</p><div aria-label="Tabella scorrevole" class="tablewrap" role="region" tabindex="0"><table>
@@ -1038,7 +1028,7 @@ esegue un nuovo fit.</p><div aria-label="Tabella scorrevole" class="tablewrap" r
 <tbody>
 <tr class="odd">
 <td>1. Tempo, Gap e Nickell Bias</td>
-<td>Confrontare lag ingenuo e griglia; variare T e φ nel pannello del
+<td>Confrontare ritardo basato sulla semplice successione delle righe e griglia; variare T e φ nel pannello del
 bias. Annotare che la formula è un’approssimazione, non una correzione
 universale.</td>
 </tr>
@@ -1069,8 +1059,7 @@ descrittiva; non è una correlazione tra parametri latenti di
 volatilità.</p><h3 id="dal-diagramma-alla-sintassi-mplus">Dal diagramma alla sintassi
 Mplus</h3><p>Frammento illustrativo di un VAR(1) a due livelli con pendenze fisse
 e stima bayesiana. Si assume un file long con una riga per rilevazione e
-week espresso in settimane; i nomi vanno adattati al dataset
-preparato.</p><button class="secondary copy" type="button">Copia codice</button><pre><code>VARIABLE: CLUSTER = participant;
+week espresso in settimane; i nomi vanno adattati al insieme di dati preparato.</p><button class="secondary copy" type="button">Copia codice</button><pre><code>VARIABLE: CLUSTER = participant;
           LAGGED = health(1) sleep(1);
           TINTERVAL = week(1);
 ANALYSIS: TYPE = TWOLEVEL RANDOM; ESTIMATOR = BAYES;
@@ -1104,7 +1093,7 @@ altro lag.</div></div></fieldset><fieldset class="question" data-correct="0" id=
 φ?</legend><label class="choice"><input name="q6" type="radio" value="0"/><span>No: le varianze delle innovazioni sono 0,16 e 0,64; l’inerzia può contribuire alla varianza totale dello stato.</span></label><label class="choice"><input name="q6" type="radio" value="1"/><span>Sì: la volatilità coincide con il coefficiente autoregressivo.</span></label><label class="choice"><input name="q6" type="radio" value="2"/><span>Sì: la volatilità coincide sempre con la DS osservata.</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong><div>No: la varianza delle innovazioni è 0,16 rispetto a 0,64. Anche φ
 contribuisce alla varianza totale dello stato in condizioni di
 stazionarietà, quindi la DS osservata non identifica la volatilità
-residua.</div></div></fieldset><fieldset class="question" data-correct="1" id="q7"><legend>7. Un PSR vicino a 1 dimostra che il modello descrive bene le serie?</legend><label class="choice"><input name="q7" type="radio" value="0"/><span>Sì, è un indice di fit globale.</span></label><label class="choice"><input name="q7" type="radio" value="1"/><span>No: riguarda l’accordo delle catene; servono controlli predittivi.</span></label><label class="choice"><input name="q7" type="radio" value="2"/><span>Sì, se il campione supera 100 persone.</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong> Il PSR riguarda l’approssimazione numerica, non l’adeguatezza della specificazione.</div></fieldset><fieldset class="question" data-correct="0" id="q8"><legend>8. Con posterior SD 0,10 ed ESS 100, qual è la MCSE approssimata della media?</legend><label class="choice"><input name="q8" type="radio" value="0"/><span>0,010</span></label><label class="choice"><input name="q8" type="radio" value="1"/><span>0,10</span></label><label class="choice"><input name="q8" type="radio" value="2"/><span>1,00</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong> 0,10/√100=0,010. Non è la posterior SD né l’incertezza della pendenza.</div></fieldset><fieldset class="question" data-correct="2" id="q9"><legend>9. In un AR(1) stazionario con φ positivo, se π resta fissa e φ aumenta, che cosa succede?</legend><label class="choice"><input name="q9" type="radio" value="0"/><span>ISD e MSSD aumentano sempre insieme.</span></label><label class="choice"><input name="q9" type="radio" value="1"/><span>ISD diminuisce e MSSD aumenta.</span></label><label class="choice"><input name="q9" type="radio" value="2"/><span>ISD aumenta e MSSD diminuisce.</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong> ISD²=π/(1−φ²), mentre MSSD=2π/(1+φ). Sono proprietà diverse.</div></fieldset><fieldset class="question" data-correct="1" id="q10"><legend>10. Nello studio Ong et al. quale affermazione è corretta?</legend><label class="choice"><input name="q10" type="radio" value="0"/><span>La depressione è rilevata quotidianamente e predetta dal lag precedente.</span></label><label class="choice"><input name="q10" type="radio" value="1"/><span>Il legame tra indicatori dinamici e sintomi baseline è between.</span></label><label class="choice"><input name="q10" type="radio" value="2"/><span>Il trial randomizza l’inerzia.</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong> Le serie di affetto sono giornaliere; i sintomi baseline costituiscono un esito nella regressione tra persone, non un esito dinamico giornaliero.</div></fieldset><fieldset class="question" data-correct="0" id="q11"><legend>11. Il modello 8 riporta p=0,750 per MSSD. È prova di equivalenza?</legend><label class="choice"><input name="q11" type="radio" value="0"/><span>No: occorrono margini sostantivi e una procedura appropriata.</span></label><label class="choice"><input name="q11" type="radio" value="1"/><span>Sì: qualsiasi p&gt;0,05 dimostra assenza.</span></label><label class="choice"><input name="q11" type="radio" value="2"/><span>Sì, se R² è maggiore di zero.</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong> La mancata significatività è compatibile con effetti piccoli o imprecisi, non prova una specifica equivalenza.</div></fieldset><fieldset class="question" data-correct="2" id="q12"><legend>12. In una normale su φ con media 0,4 e SD 0,2, che cosa va controllato?</legend><label class="choice"><input name="q12" type="radio" value="0"/><span>La normalità rende tutti gli AR stabili.</span></label><label class="choice"><input name="q12" type="radio" value="1"/><span>La media garantisce che ogni persona sia stabile.</span></label><label class="choice"><input name="q12" type="radio" value="2"/><span>La distribuzione non vincolata assegna massa anche oltre ±1.</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong> Per quantità stazionarie occorrono vincoli appropriati o una valutazione trasparente delle realizzazioni non ammissibili.</div></fieldset><fieldset class="question" data-correct="1" id="q13"><legend>13. Se si vuole prevedere il giorno successivo per una persona nota, quale validazione è più adatta?</legend><label class="choice"><input name="q13" type="radio" value="0"/><span>Mescolare casualmente tutte le righe.</span></label><label class="choice"><input name="q13" type="radio" value="1"/><span>Stimare su periodi precedenti e valutare su blocchi futuri.</span></label><label class="choice"><input name="q13" type="radio" value="2"/><span>Usare gli stessi dati per fit e test.</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong> La validazione temporale evita leakage; la generalizzazione a persone nuove richiede separazione per soggetto.</div></fieldset><fieldset class="question" data-correct="2" id="q14"><legend>14. Un AR(1) ha φ=0,6 e π=0,16. La varianza dell’innovazione aggregata dopo 3 passi è?</legend><label class="choice"><input name="q14" type="radio" value="0"/><span>0,16</span></label><label class="choice"><input name="q14" type="radio" value="1"/><span>0,16 × 3 = 0,48</span></label><label class="choice"><input name="q14" type="radio" value="2"/><span>0,238336</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong> La somma è π(1+φ²+φ⁴), perché gli shock si propagano con pesi differenti.</div></fieldset><button class="secondary" id="quiz-reset">Azzera risposte</button><p><strong>Verso il capitolo 9.</strong> Una domanda rimane aperta: se
+residua.</div></div></fieldset><fieldset class="question" data-correct="1" id="q7"><legend>7. Un PSR vicino a 1 dimostra che il modello descrive bene le serie?</legend><label class="choice"><input name="q7" type="radio" value="0"/><span>Sì, è un indice di fit globale.</span></label><label class="choice"><input name="q7" type="radio" value="1"/><span>No: riguarda l’accordo delle catene; servono controlli predittivi.</span></label><label class="choice"><input name="q7" type="radio" value="2"/><span>Sì, se il campione supera 100 persone.</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong> Il PSR riguarda l’approssimazione numerica, non l’adeguatezza della specificazione.</div></fieldset><fieldset class="question" data-correct="0" id="q8"><legend>8. Con posterior SD 0,10 ed ESS 100, qual è la MCSE approssimata della media?</legend><label class="choice"><input name="q8" type="radio" value="0"/><span>0,010</span></label><label class="choice"><input name="q8" type="radio" value="1"/><span>0,10</span></label><label class="choice"><input name="q8" type="radio" value="2"/><span>1,00</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong> 0,10/√100=0,010. Non è la distribuzione a posteriori SD né l’incertezza della pendenza.</div></fieldset><fieldset class="question" data-correct="2" id="q9"><legend>9. In un AR(1) stazionario con φ positivo, se π resta fissa e φ aumenta, che cosa succede?</legend><label class="choice"><input name="q9" type="radio" value="0"/><span>ISD e MSSD aumentano sempre insieme.</span></label><label class="choice"><input name="q9" type="radio" value="1"/><span>ISD diminuisce e MSSD aumenta.</span></label><label class="choice"><input name="q9" type="radio" value="2"/><span>ISD aumenta e MSSD diminuisce.</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong> ISD²=π/(1−φ²), mentre MSSD=2π/(1+φ). Sono proprietà diverse.</div></fieldset><fieldset class="question" data-correct="1" id="q10"><legend>10. Nello studio Ong et al. quale affermazione è corretta?</legend><label class="choice"><input name="q10" type="radio" value="0"/><span>La depressione è rilevata quotidianamente e predetta dal lag precedente.</span></label><label class="choice"><input name="q10" type="radio" value="1"/><span>Il legame tra indicatori dinamici e sintomi baseline è between.</span></label><label class="choice"><input name="q10" type="radio" value="2"/><span>Il trial randomizza l’inerzia.</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong> Le serie di affetto sono giornaliere; i sintomi baseline costituiscono un esito nella regressione tra persone, non un esito dinamico giornaliero.</div></fieldset><fieldset class="question" data-correct="0" id="q11"><legend>11. Il modello 8 riporta p=0,750 per MSSD. È prova di equivalenza?</legend><label class="choice"><input name="q11" type="radio" value="0"/><span>No: occorrono margini sostantivi e una procedura appropriata.</span></label><label class="choice"><input name="q11" type="radio" value="1"/><span>Sì: qualsiasi p&gt;0,05 dimostra assenza.</span></label><label class="choice"><input name="q11" type="radio" value="2"/><span>Sì, se R² è maggiore di zero.</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong> La mancata significatività è compatibile con effetti piccoli o imprecisi, non prova una specifica equivalenza.</div></fieldset><fieldset class="question" data-correct="2" id="q12"><legend>12. In una normale su φ con media 0,4 e SD 0,2, che cosa va controllato?</legend><label class="choice"><input name="q12" type="radio" value="0"/><span>La normalità rende tutti gli AR stabili.</span></label><label class="choice"><input name="q12" type="radio" value="1"/><span>La media garantisce che ogni persona sia stabile.</span></label><label class="choice"><input name="q12" type="radio" value="2"/><span>La distribuzione non vincolata assegna massa anche oltre ±1.</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong> Per quantità stazionarie occorrono vincoli appropriati o una valutazione trasparente delle realizzazioni non ammissibili.</div></fieldset><fieldset class="question" data-correct="1" id="q13"><legend>13. Se si vuole prevedere il giorno successivo per una persona nota, quale validazione è più adatta?</legend><label class="choice"><input name="q13" type="radio" value="0"/><span>Mescolare casualmente tutte le righe.</span></label><label class="choice"><input name="q13" type="radio" value="1"/><span>Stimare su periodi precedenti e valutare su blocchi futuri.</span></label><label class="choice"><input name="q13" type="radio" value="2"/><span>Usare gli stessi dati per fit e test.</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong> La validazione temporale evita leakage; la generalizzazione a persone nuove richiede separazione per soggetto.</div></fieldset><fieldset class="question" data-correct="2" id="q14"><legend>14. Un AR(1) ha φ=0,6 e π=0,16. La varianza dell’innovazione aggregata dopo 3 passi è?</legend><label class="choice"><input name="q14" type="radio" value="0"/><span>0,16</span></label><label class="choice"><input name="q14" type="radio" value="1"/><span>0,16 × 3 = 0,48</span></label><label class="choice"><input name="q14" type="radio" value="2"/><span>0,238336</span></label><div aria-live="polite" class="feedback" hidden=""><strong></strong> La somma è π(1+φ²+φ⁴), perché gli shock si propagano con pesi differenti.</div></fieldset><button class="secondary" id="quiz-reset">Azzera risposte</button><p><strong>Verso il capitolo 9.</strong> Una domanda rimane aperta: se
 il coefficiente autoregressivo è stimato per un’ora, come possiamo
 descrivere la persistenza dopo mezz’ora o cinque ore? Il tempo continuo
 risponde a questa domanda attraverso un modello del processo
@@ -1146,7 +1135,7 @@ il fattore between. Per un indicatore con intercetta
 Nel modello più semplice si assumono errori di misura indipendenti dalle
 componenti latenti e non autocorrelati. Eventuali correlazioni residue o
 autocorrelazioni degli item vanno modellate. Il fattore within deve
-essere identificato e la scala mantenuta coerente nel tempo. I loadings
+essere identificato e la scala mantenuta coerente nel tempo. Le saturazioni fattoriali
 possono differire tra livelli (capitolo 5). Un solo item non consente in
 generale di separare liberamente ogni fonte di variabilità senza vincoli
 o informazione aggiuntiva.</p></div></details><details class="sheet" id="scheda-8d"><summary class="keep-summary">Scheda 8.D. Distribuzione dei parametri e pooling parziale</summary><div class="sheet-body"><p>Per una pendenza casuale β possiamo specificare, per esempio,
@@ -1169,12 +1158,11 @@ l’approssimazione di primo ordine del bias per T sufficientemente grande
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mrow><mo form="prefix" stretchy="true">(</mo><mn>1</mn><mo>+</mo><mi>ϕ</mi><mo form="postfix" stretchy="true">)</mo></mrow><mi>/</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>T</mi><mo>−</mo><mn>1</mn><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">- (1 + \phi)/(T - 1)</annotation></semantics></math>
 (Nickell, 1981). Con φ = 0,35 e T = 7, l’approssimazione è −0,225 e
 suggerisce una stima di circa 0,125. Con T così piccolo è solo
-illustrativa. Il problema è la correlazione indotta tra regressore
-lagged ed errore trasformato; non basta sottrarre meccanicamente il bias
+illustrativa. Il problema è la correlazione indotta tra predittore ritardato ed errore trasformato; non basta sottrarre meccanicamente il bias
 stimato per ottenere un DSEM corretto.</p></div></details><details class="sheet" id="scheda-8e"><summary class="keep-summary">Scheda 8.E. La regola di Bayes</summary><div class="sheet-body"><p>Sia θ l’insieme dei parametri (medie, coefficienti, varianze) e
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝒟</mi><annotation encoding="application/x-tex">\mathcal{D}</annotation></semantics></math>
 l’insieme dei dati. La regola di Bayes è:</p><p aria-label="Formula matematica" class="math-scroll" role="region" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>𝛉</mi><mo>∣</mo><mi>𝒟</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>p</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>𝒟</mi><mo>∣</mo><mi>𝛉</mi><mo form="postfix" stretchy="true">)</mo></mrow><mi>p</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>𝛉</mi><mo form="postfix" stretchy="true">)</mo></mrow></mrow><mrow><mi>p</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>𝒟</mi><mo form="postfix" stretchy="true">)</mo></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">p\left( \mathbf{\theta} \mid \mathcal{D} \right) = \frac{p\left( \mathcal{D} \mid \mathbf{\theta} \right)p\left( \mathbf{\theta} \right)}{p\left( \mathcal{D} \right)}</annotation></semantics></math></p><p>Il denominatore normalizza la distribuzione. Il numeratore contiene
-la verosimiglianza e la prior. Le distribuzioni a posteriori dei
+la verosimiglianza e la distribuzione a priori. Le distribuzioni a posteriori dei
 parametri individuali e di popolazione vengono stimate congiuntamente
 nel modello gerarchico. Un esempio semplificato rende intuitivo il
 pooling parziale: se una stima individuale
@@ -1189,7 +1177,7 @@ la media a posteriori individuale è:</p><p aria-label="Formula matematica" clas
 e
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>s</mi><mi>i</mi><mn>2</mn></msubsup><mo>=</mo><mn>0</mn><mo>,</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">s_{i}^{2} = 0,16</annotation></semantics></math>,
 il peso è 0,20 e la media a posteriori è 0,38. È un esempio con
-iperparametri noti, non la formula generale di stima di un DSEM.</p></div></details><details class="sheet" id="scheda-8f"><summary class="keep-summary">Scheda 8.F. Intervalli e diagnostiche</summary><div class="sheet-body"><p>Le catene MCMC generano valori dei parametri dalla distribuzione a
+iperparametri noti, non la formula generale di stima di un DSEM.</p></div></details><details class="sheet" id="scheda-8f"><summary class="keep-summary">Scheda 8.F. Intervalli e controlli diagnostici</summary><div class="sheet-body"><p>Le catene MCMC generano valori dei parametri dalla distribuzione a
 posteriori approssimata. Un intervallo credibile a code uguali usa i
 quantili 0,025 e 0,975 dei campioni posteriori. La quantità
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>β</mi><mo>&gt;</mo><mn>0</mn><mo>∣</mo><mi>𝒟</mi><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">P\left( \beta &gt; 0 \mid \mathcal{D} \right)</annotation></semantics></math>
@@ -1211,12 +1199,11 @@ misura</summary><div class="sheet-body"><h3 id="verosimiglianza-condizionale-e-i
 condizionale e inizializzazione</h3><p>Per una persona con serie completa, stato osservabile, media abituale
 μᵢ nota, AR(1) gaussiano e innovazioni indipendenti di varianza πᵢ, la
 densità condizionale rispetto allo stato iniziale si fattorizza:</p><p class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>W</mi><mrow><mi>i</mi><mn>2</mn></mrow></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>W</mi><mrow><mi>i</mi><msub><mi>T</mi><mi>i</mi></msub></mrow></msub><mo>∣</mo><msub><mi>W</mi><mrow><mi>i</mi><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>ϕ</mi><mi>i</mi></msub><mo>,</mo><msub><mi>π</mi><mi>i</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><munderover><mo>∏</mo><mrow><mi>t</mi><mo>=</mo><mn>2</mn></mrow><msub><mi>T</mi><mi>i</mi></msub></munderover><mi>p</mi><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>W</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>∣</mo><msub><mi>W</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>ϕ</mi><mi>i</mi></msub><mo>,</mo><msub><mi>π</mi><mi>i</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">p(W_{i2},\ldots,W_{iT_i}\mid W_{i1},\phi_i,\pi_i)=\prod_{t=2}^{T_i}p(W_{it}\mid W_{i,t-1},\phi_i,\pi_i).</annotation></semantics></math></p><p class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>ℓ</mo><mi>i</mi></msub><mo>=</mo><mi>−</mi><mfrac><mrow><msub><mi>T</mi><mi>i</mi></msub><mo>−</mo><mn>1</mn></mrow><mn>2</mn></mfrac><mo>log</mo><mrow><mo form="prefix" stretchy="true">(</mo><mn>2</mn><mi>π</mi><mspace width="0.167em"></mspace><msub><mi>π</mi><mi>i</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow><mo>−</mo><mfrac><mn>1</mn><mrow><mn>2</mn><msub><mi>π</mi><mi>i</mi></msub></mrow></mfrac><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>2</mn></mrow><msub><mi>T</mi><mi>i</mi></msub></munderover><msup><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>W</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>−</mo><msub><mi>ϕ</mi><mi>i</mi></msub><msub><mi>W</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo form="postfix" stretchy="true">)</mo></mrow><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\ell_i=-\frac{T_i-1}{2}\log(2\pi\,\pi_i)-\frac{1}{2\pi_i}\sum_{t=2}^{T_i}(W_{it}-\phi_i W_{i,t-1})^2.</annotation></semantics></math></p><p>Qui π senza indice nella costante 2π è il numero matematico, mentre
-πᵢ è la varianza delle innovazioni. Una likelihood non condizionale
+πᵢ è la varianza delle innovazioni. Una verosimiglianza congiunta
 include anche la densità di Wᵢ₁. In regime stazionario gaussiano, se
 |φᵢ| &lt; 1, essa è una normale di media zero e varianza πᵢ/(1−φᵢ²). La
 scelta della distribuzione iniziale influisce soprattutto sulle serie
-brevi. Non assumere stazionarietà soltanto perché si è usata una
-distribuzione iniziale stazionaria.</p><p>La derivata seconda negativa della log-verosimiglianza condizionale
+brevi. L’inizializzazione con la distribuzione invariante produce un processo stazionario se anche la legge di transizione è omogenea e coerente con tale distribuzione. Non basta, da sola, a giustificare la stazionarietà del processo psicologico reale.</p><p>La derivata seconda negativa della log-verosimiglianza condizionale
 rispetto a φᵢ, fissati μᵢ e πᵢ, è</p><p class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mfrac><mrow><msup><mi>∂</mi><mn>2</mn></msup><msub><mo>ℓ</mo><mi>i</mi></msub></mrow><mrow><mi>∂</mi><msubsup><mi>ϕ</mi><mi>i</mi><mn>2</mn></msubsup></mrow></mfrac><mo>=</mo><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>2</mn></mrow><msub><mi>T</mi><mi>i</mi></msub></munderover><msubsup><mi>W</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow><mn>2</mn></msubsup></mrow><msub><mi>π</mi><mi>i</mi></msub></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">-\frac{\partial^2\ell_i}{\partial\phi_i^2}=\frac{\sum_{t=2}^{T_i}W_{i,t-1}^2}{\pi_i}.</annotation></semantics></math></p><p>Questo termine è la curvatura osservata della parte condizionale. In
 aspettativa, sotto stazionarietà e tutte le ipotesi precedenti, vale
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>T</mi><mi>i</mi></msub><mo>−</mo><mn>1</mn><mo form="postfix" stretchy="true">)</mo></mrow><mi>/</mi><mrow><mo form="prefix" stretchy="true">(</mo><mn>1</mn><mo>−</mo><msubsup><mi>ϕ</mi><mi>i</mi><mn>2</mn></msubsup><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">(T_i-1)/(1-\phi_i^2)</annotation></semantics></math>.
@@ -1250,10 +1237,10 @@ di misura dinamico, se identificato; riprendi <a href="#scheda-8c">8.C</a> e il 
 pooling</summary><div class="sheet-body"><h3 id="dalla-gerarchia-alla-distribuzione-congiunta">Dalla gerarchia
 alla distribuzione congiunta</h3><p>Siano θᵢ i parametri individuali, ψ i parametri di popolazione
 (medie, varianze, covarianze), 𝒟ᵢ i dati della persona. Assumendo
-indipendenza tra persone condizionatamente al modello gerarchico,</p><p class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>𝛙</mi><mo>,</mo><msub><mi>𝛉</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>𝛉</mi><mi>J</mi></msub><mo>∣</mo><mi>𝒟</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>∝</mo><mi>p</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>𝛙</mi><mo form="postfix" stretchy="true">)</mo></mrow><munderover><mo>∏</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>J</mi></munderover><mi>p</mi><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>𝛉</mi><mi>i</mi></msub><mo>∣</mo><mi>𝛙</mi><mo form="postfix" stretchy="true">)</mo></mrow><mspace width="0.167em"></mspace><mi>p</mi><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>𝒟</mi><mi>i</mi></msub><mo>∣</mo><msub><mi>𝛉</mi><mi>i</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">p(\boldsymbol\psi,\boldsymbol\theta_1,\ldots,\boldsymbol\theta_J\mid\mathcal D)\propto p(\boldsymbol\psi)\prod_{i=1}^{J}p(\boldsymbol\theta_i\mid\boldsymbol\psi)\,p(\mathcal D_i\mid\boldsymbol\theta_i).</annotation></semantics></math></p><p>La prior su ψ è distinta dalla distribuzione degli effetti
+indipendenza tra persone condizionatamente al modello gerarchico,</p><p class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>𝛙</mi><mo>,</mo><msub><mi>𝛉</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>𝛉</mi><mi>J</mi></msub><mo>∣</mo><mi>𝒟</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>∝</mo><mi>p</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>𝛙</mi><mo form="postfix" stretchy="true">)</mo></mrow><munderover><mo>∏</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>J</mi></munderover><mi>p</mi><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>𝛉</mi><mi>i</mi></msub><mo>∣</mo><mi>𝛙</mi><mo form="postfix" stretchy="true">)</mo></mrow><mspace width="0.167em"></mspace><mi>p</mi><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>𝒟</mi><mi>i</mi></msub><mo>∣</mo><msub><mi>𝛉</mi><mi>i</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">p(\boldsymbol\psi,\boldsymbol\theta_1,\ldots,\boldsymbol\theta_J\mid\mathcal D)\propto p(\boldsymbol\psi)\prod_{i=1}^{J}p(\boldsymbol\theta_i\mid\boldsymbol\psi)\,p(\mathcal D_i\mid\boldsymbol\theta_i).</annotation></semantics></math></p><p>La distribuzione a priori di ψ è distinta dalla distribuzione degli effetti
 individuali data ψ. Se gli stati o le risposte mancanti sono latenti, il
 prodotto va esteso alla loro distribuzione e poi integrato per ottenere
-le posterior marginali. Un draw è una realizzazione congiunta di tutti i
+le distribuzioni a posteriori marginali. Un’estrazione a posteriori è una realizzazione congiunta di tutti i
 parametri; non scambiare o abbinare casualmente i draw di parametri
 correlati quando si calcola una quantità derivata.</p><h3 id="un-aggiornamento-normale-in-forma-chiusa">Un aggiornamento
 normale in forma chiusa</h3><p>Per una stima semplificata
@@ -1294,9 +1281,9 @@ completando il quadrato nell’esponente della densità si ottiene:</p><p class=
 </tr>
 </tbody>
 </table></div><p>Un intervallo molto vicino al bordo zero è sensibile agli
-arrotondamenti e alle scelte di prior. Qui la posterior è analitica; in
-un DSEM le prior possono non essere coniugate, la likelihood dipende da
-più parametri e i draw servono ad approssimare la distribuzione.
+arrotondamenti e alle scelte delle distribuzioni a priori. Qui la distribuzione a posteriori è analitica; in
+un DSEM le distribuzioni a priori possono non essere coniugate, la verosimiglianza dipende da
+più parametri e le estrazioni a posteriori servono ad approssimare la distribuzione.
 L’esempio non è un invito a modificare prior per ottenere una
 conclusione desiderata. Lo stesso meccanismo algebrico illustra il
 partial pooling con iperparametri noti (scheda 8.E), ma
@@ -1309,8 +1296,7 @@ mediane di due gruppi che differiscono di 0,40 sul log è
 non sono 0,40 punti di varianza in più. Per la SD delle innovazioni la
 trasformazione è
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><msub><mo>ℓ</mo><mi>i</mi></msub><mi>/</mi><mn>2</mn></mrow></msup><annotation encoding="application/x-tex">e^{\ell_i/2}</annotation></semantics></math>.
-Se si vuole descrivere l’eterogeneità sulla scala originale, usare i
-draw trasformati e non trasformare meccanicamente SD o varianze della
+Se si vuole descrivere l’eterogeneità sulla scala originale, usare le estrazioni trasformate e non trasformare meccanicamente SD o varianze della
 scala log.</p><p>Per un AR scalare si può definire
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mi>i</mi></msub><mo>=</mo><mo>tanh</mo><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>h</mi><mi>i</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\phi_i=\tanh(h_i)</annotation></semantics></math>,
 con
@@ -1320,14 +1306,14 @@ Garantisce
 la media di tanh non coincide con tanh della media. Un’alternativa è una
 normale troncata a (−1,1); la normalizzazione dipende dagli
 iperparametri, quindi non è equivalente alla normale non vincolata con
-draw eliminati a posteriori. In un VAR(1) serve una parametrizzazione
+estrazioni eliminate a posteriori. In un VAR(1) serve una parametrizzazione
 che garantisca il raggio spettrale &lt;1, se questo è richiesto. Vicino
 al bordo la varianza stazionaria può crescere enormemente anche con
 |φ|&lt;1; la finitezza del momento individuale non garantisce che il
 momento medio sulla popolazione sia finito. Controllare simulazioni
 dalla prior e dalla posterior.</p></div></details><details class="sheet" id="scheda-8i"><summary class="keep-summary">Scheda 8.I. Diagnostiche MCMC e verifica
 predittiva</summary><div class="sheet-body"><h3 id="r-hat-classico-derivazione-intuitiva">R-hat classico:
-derivazione intuitiva</h3><p>Per M catene, n draw conservati per catena, indichiamo con
+derivazione intuitiva</h3><p>Per M catene, n estrazioni conservate per catena, indichiamo con
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>θ</mi><mo accent="true">¯</mo></mover><mi>m</mi></msub><annotation encoding="application/x-tex">\overline\theta_m</annotation></semantics></math>
 e
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>s</mi><mi>m</mi><mn>2</mn></msubsup><annotation encoding="application/x-tex">s_m^2</annotation></semantics></math>
@@ -1358,7 +1344,7 @@ può ridurre autocorrelazione tra quelli conservati, ma non crea nuova
 informazione a parità di lavoro computazionale.</p><h3 id="posterior-predittiva-e-fit">Posterior predittiva e fit</h3><p>Sia
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>𝒟</mi><mrow><mi>r</mi><mi>e</mi><mi>p</mi></mrow></msup><annotation encoding="application/x-tex">\mathcal D^{rep}</annotation></semantics></math>
 una replica del disegno. La distribuzione predittiva è</p><p class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mrow><mo form="prefix" stretchy="true">(</mo><msup><mi>𝒟</mi><mrow><mi>r</mi><mi>e</mi><mi>p</mi></mrow></msup><mo>∣</mo><mi>𝒟</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mo>∫</mo><mi>p</mi><mrow><mo form="prefix" stretchy="true">(</mo><msup><mi>𝒟</mi><mrow><mi>r</mi><mi>e</mi><mi>p</mi></mrow></msup><mo>∣</mo><mi>𝛉</mi><mo form="postfix" stretchy="true">)</mo></mrow><mi>p</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>𝛉</mi><mo>∣</mo><mi>𝒟</mi><mo form="postfix" stretchy="true">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>𝛉</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">p(\mathcal D^{rep}\mid\mathcal D)=\int p(\mathcal D^{rep}\mid\boldsymbol\theta)p(\boldsymbol\theta\mid\mathcal D)\,d\boldsymbol\theta.</annotation></semantics></math></p><p>Dato un funzionale di discrepanza T(𝒟,θ), il PPP è</p><p class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo form="prefix" stretchy="false">{</mo><mi>T</mi><mrow><mo form="prefix" stretchy="true">(</mo><msup><mi>𝒟</mi><mrow><mi>r</mi><mi>e</mi><mi>p</mi></mrow></msup><mo>,</mo><mi>𝛉</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>≥</mo><mi>T</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>𝒟</mi><mo>,</mo><mi>𝛉</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>∣</mo><mi>𝒟</mi><mo form="postfix" stretchy="false">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">P\{T(\mathcal D^{rep},\boldsymbol\theta)\geq T(\mathcal D,\boldsymbol\theta)\mid\mathcal D\}.</annotation></semantics></math></p><p>Si approssima usando coppie di dati osservati e repliche generate
-agli stessi draw. Una discrepanza può essere l’autocorrelazione residua
+con le stesse estrazioni dei parametri. Una discrepanza può essere l’autocorrelazione residua
 a lag 2, la quota di valori al pavimento o il quantile della DS tra
 persone. È utile mostrare la distribuzione predittiva e dove cade il
 valore osservato, non soltanto un PPP. Il PPC usa gli stessi dati per
@@ -1387,8 +1373,8 @@ dati. A φ fisso entrambe crescono con π. L’identità
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mi>S</mi><mi>S</mi><msub><mi>D</mi><mi>i</mi></msub><mo>=</mo><mn>2</mn><mi>I</mi><mi>S</mi><msubsup><mi>D</mi><mi>i</mi><mn>2</mn></msubsup><mrow><mo form="prefix" stretchy="true">(</mo><mn>1</mn><mo>−</mo><msub><mi>ϕ</mi><mi>i</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">MSSD_i=2ISD_i^2(1-\phi_i)</annotation></semantics></math>
 impone una relazione non lineare fra tre regressori, da considerare
 nelle interpretazioni dei coefficienti parziali dell’articolo (§
-8.9).</p><h3 id="sintesi-di-draw-congiunti">Sintesi di draw congiunti</h3><p>Una trasformazione non lineare va applicata a ogni draw congiunto.
-Per esempio per s=1,…,S,</p><p class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>V</mi><mi>i</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>s</mi><mo form="postfix" stretchy="true">)</mo></mrow></msubsup><mo>=</mo><mfrac><mrow><mo>exp</mo><mrow><mo form="prefix" stretchy="true">(</mo><msubsup><mo>ℓ</mo><mi>i</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>s</mi><mo form="postfix" stretchy="true">)</mo></mrow></msubsup><mo form="postfix" stretchy="true">)</mo></mrow></mrow><mrow><mn>1</mn><mo>−</mo><msup><mrow><mo form="prefix" stretchy="true">(</mo><msubsup><mi>ϕ</mi><mi>i</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>s</mi><mo form="postfix" stretchy="true">)</mo></mrow></msubsup><mo form="postfix" stretchy="true">)</mo></mrow><mn>2</mn></msup></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">V_i^{(s)}=\frac{\exp(\ell_i^{(s)})}{1-(\phi_i^{(s)})^2}.</annotation></semantics></math></p><p>Calcolarne mediana, quantili e frequenza di draw non ammissibili. Non
+8.9).</p><h3 id="sintesi-di-draw-congiunti">Sintesi di estrazioni congiunte</h3><p>Per riassumere la distribuzione a posteriori di una quantità trasformata in modo non lineare, applichiamo la trasformazione a ogni estrazione congiunta dei parametri. Trasformare soltanto la media può dare un risultato diverso.
+Per esempio per s=1,…,S,</p><p class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>V</mi><mi>i</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>s</mi><mo form="postfix" stretchy="true">)</mo></mrow></msubsup><mo>=</mo><mfrac><mrow><mo>exp</mo><mrow><mo form="prefix" stretchy="true">(</mo><msubsup><mo>ℓ</mo><mi>i</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>s</mi><mo form="postfix" stretchy="true">)</mo></mrow></msubsup><mo form="postfix" stretchy="true">)</mo></mrow></mrow><mrow><mn>1</mn><mo>−</mo><msup><mrow><mo form="prefix" stretchy="true">(</mo><msubsup><mi>ϕ</mi><mi>i</mi><mrow><mo form="prefix" stretchy="true">(</mo><mi>s</mi><mo form="postfix" stretchy="true">)</mo></mrow></msubsup><mo form="postfix" stretchy="true">)</mo></mrow><mn>2</mn></msup></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">V_i^{(s)}=\frac{\exp(\ell_i^{(s)})}{1-(\phi_i^{(s)})^2}.</annotation></semantics></math></p><p>Calcolare la frequenza di estrazioni non ammissibili prima di applicare la formula. Mediana e quantili della varianza stazionaria possono essere calcolati sulle estrazioni con parametri stabili, dichiarando esplicitamente che si tratta di sintesi condizionate alla stabilità; non eliminare silenziosamente gli altri draw. Non
 calcolare
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
 dalla media di φ e dalla media di ℓ e chiamarlo media posterior di V.
@@ -1426,9 +1412,7 @@ Se le innovazioni sono gaussiane, l’intervallo predittivo condizionale
 approssimato è [−0,525; 1,389] per lo scostamento. Il punteggio atteso
 si ottiene aggiungendo μᵢ. L’intervallo riguarda lo stato futuro, non il
 coefficiente autoregressivo.</p><p>Nel DSEM stimato i parametri sono incerti. Per Y futuro, usando la
-legge della varianza totale,</p><p class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Var</mo><mrow><mo form="prefix" stretchy="true">(</mo><mi>Y</mi><mo>∣</mo><mi>𝒟</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><msub><mi>E</mi><mi>θ</mi></msub><mrow><mo form="prefix" stretchy="true">[</mo><mo>Var</mo><mrow><mo form="prefix" stretchy="true">(</mo><mi>Y</mi><mo>∣</mo><mi>θ</mi><mo>,</mo><mi>𝒟</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo form="postfix" stretchy="true">]</mo></mrow><mo>+</mo><msub><mo>Var</mo><mi>θ</mi></msub><mrow><mo form="prefix" stretchy="true">(</mo><mi>E</mi><mrow><mo form="prefix" stretchy="true">[</mo><mi>Y</mi><mo>∣</mo><mi>θ</mi><mo>,</mo><mi>𝒟</mi><mo form="postfix" stretchy="true">]</mo></mrow><mo form="postfix" stretchy="true">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\operatorname{Var}(Y\mid\mathcal D)=E_\theta[\operatorname{Var}(Y\mid\theta,\mathcal D)]+\operatorname{Var}_\theta(E[Y\mid\theta,\mathcal D]).</annotation></semantics></math></p><p>Il primo termine comprende l’innovazione (ed eventualmente l’errore
-di misura futuro), il secondo l’incertezza della previsione condizionale
-dovuta ai parametri/stati incerti. Occorre generare traiettorie future
+legge della varianza totale,</p><p class="math-scroll"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Var</mo><mrow><mo form="prefix" stretchy="true">(</mo><mi>Y</mi><mo>∣</mo><mi>𝒟</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><msub><mi>E</mi><mi>θ</mi></msub><mrow><mo form="prefix" stretchy="true">[</mo><mo>Var</mo><mrow><mo form="prefix" stretchy="true">(</mo><mi>Y</mi><mo>∣</mo><mi>θ</mi><mo>,</mo><mi>𝒟</mi><mo form="postfix" stretchy="true">)</mo></mrow><mo form="postfix" stretchy="true">]</mo></mrow><mo>+</mo><msub><mo>Var</mo><mi>θ</mi></msub><mrow><mo form="prefix" stretchy="true">(</mo><mi>E</mi><mrow><mo form="prefix" stretchy="true">[</mo><mi>Y</mi><mo>∣</mo><mi>θ</mi><mo>,</mo><mi>𝒟</mi><mo form="postfix" stretchy="true">]</mo></mrow><mo form="postfix" stretchy="true">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\operatorname{Var}(Y\mid\mathcal D)=E_\theta[\operatorname{Var}(Y\mid\theta,\mathcal D)]+\operatorname{Var}_\theta(E[Y\mid\theta,\mathcal D]).</annotation></semantics></math></p><p>Il primo termine comprende l’innovazione, l’eventuale errore di misura futuro e l’incertezza sullo stato corrente se non è incluso in θ. Il secondo esprime la variabilità della media predittiva al variare delle quantità comprese in θ. Se θ include lo stato corrente, anche la sua incertezza contribuisce al secondo termine. Occorre generare traiettorie future
 per ciascun draw e non solo propagare la media posterior. Per una
 persona nuova bisogna estrarre anche i suoi parametri dalla
 distribuzione between. I dati della persona nota consentono invece un
@@ -1446,7 +1430,7 @@ cross-lag). Definire in anticipo se l’orizzonte è un giorno, una
 settimana o il prossimo segnale. Non usare dati futuri per stimare il
 livello abituale prima della previsione (leakage); preprocessing,
 selezione del modello e stima devono rispettare l’ordine temporale.
-Separare blocchi futuri per la predizione entro persona o persone intere
+Separare blocchi futuri per la predizione all’interno della stessa persona o persone intere
 per generalizzazione. Valutare anche missing, rilevanza psicologica,
 costi degli errori e fattibilità clinica: un errore predittivo basso non
 valida da solo un sistema di allerta.</p></div></details></section><section class="chapter-section" id="riferimenti"><span class="eyebrow section-tag">Biblioteca · Riferimenti</span><h2>Riferimenti e materiali
